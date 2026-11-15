@@ -80,6 +80,7 @@ def normalize_skill_text(raw: bytes) -> str:
 
 
 def extract_frontmatter_block(text: str) -> str | None:
+    text = text.lstrip("\r\n")
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---\n", 4)

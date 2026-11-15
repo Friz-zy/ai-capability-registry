@@ -8,7 +8,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **business**: 4 skills
 - **capacity**: 1 skills
 - **change-management**: 1 skills
-- **code-review**: 10 skills
+- **code-review**: 11 skills
 - **compensation**: 2 skills
 - **competitive-intelligence**: 4 skills
 - **cpp**: 2 skills

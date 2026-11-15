@@ -9,9 +9,11 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **ci**: 2 skills
 - **cloudflare**: 1 skills
 - **competitive-intelligence**: 4 skills
+- **container**: 1 skills
 - **customer-support**: 5 skills
 - **deploy**: 2 skills
 - **deployment**: 9 skills
+- **docker**: 1 skills
 - **hosting**: 1 skills
 - **management**: 11 skills
 - **metrics**: 2 skills

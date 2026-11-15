@@ -17,4 +17,4 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **legal**: 9 skills
 - **policy**: 1 skills
 - **risk**: 5 skills
-- **security**: 68 skills
+- **security**: 70 skills

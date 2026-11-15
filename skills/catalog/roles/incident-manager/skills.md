@@ -9,12 +9,14 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **change-management**: 1 skills
 - **ci**: 2 skills
 - **cloudflare**: 1 skills
+- **container**: 1 skills
 - **customer-support**: 5 skills
 - **dashboard**: 1 skills
 - **data**: 17 skills
 - **dbt**: 2 skills
 - **deploy**: 2 skills
 - **deployment**: 9 skills
+- **docker**: 1 skills
 - **error-analysis**: 1 skills
 - **forecast**: 1 skills
 - **hosting**: 1 skills

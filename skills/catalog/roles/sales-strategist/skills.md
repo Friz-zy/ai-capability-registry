@@ -13,7 +13,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **business-marketing**: 4 skills
 - **call-prep**: 1 skills
 - **campaign**: 3 skills
-- **code-review**: 10 skills
+- **code-review**: 11 skills
 - **competitive-intelligence**: 4 skills
 - **content**: 10 skills
 - **cpp**: 2 skills

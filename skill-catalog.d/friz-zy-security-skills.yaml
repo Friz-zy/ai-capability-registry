@@ -1,0 +1,58 @@
+# Auto-synced by scripts/discover-skills.py.
+# Edit `enabled` and `keywords`; other fields are refreshed from discovered skills when exists=true.
+# `keywords` are auto-filled only for newly discovered skills, then preserved for manual curation.
+# `exists=false` means the skill was previously cataloged but is absent from current external sources.
+source: "friz-zy-security-skills"
+skills:
+  - id: "external/friz-zy-security-skills/skill-inspector"
+    exists: true
+    enabled: true
+    name: "skill-inspector"
+    description: "Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious."
+    source: "friz-zy-security-skills"
+    path: "external/friz-zy-security-skills/skill-inspector"
+    skill_file: "external/friz-zy-security-skills/skill-inspector/SKILL.md"
+    keywords:
+      - "agent-skills"
+      - "chain"
+      - "code"
+      - "code-review"
+      - "docker"
+      - "gate"
+      - "injection"
+      - "install"
+      - "install-gate"
+      - "mcp"
+      - "plugin-vetting"
+      - "podman"
+      - "prompt"
+      - "prompt-injection"
+      - "review"
+      - "scanner"
+      - "security"
+      - "skill-scanner"
+      - "skillspector"
+      - "supply"
+      - "supply-chain"
+      - "vetting"
+  - id: "external/friz-zy-security-skills/supply-chain-security-check"
+    exists: true
+    enabled: true
+    name: "supply-chain-security-check"
+    description: "Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP."
+    source: "friz-zy-security-skills"
+    path: "external/friz-zy-security-skills/supply-chain-security-check"
+    skill_file: "external/friz-zy-security-skills/supply-chain-security-check/SKILL.md"
+    keywords:
+      - "auditing"
+      - "container"
+      - "dependency"
+      - "linux"
+      - "lockfiles"
+      - "malicious"
+      - "packages"
+      - "sbom"
+      - "security"
+      - "supply-chain"
+      - "updates"
+      - "vulnerabilities"

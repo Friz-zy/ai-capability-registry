@@ -17,12 +17,13 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **claude-api**: 1 skills
 - **cli**: 1 skills
 - **cloudflare**: 1 skills
-- **code**: 2 skills
-- **code-review**: 10 skills
+- **code**: 3 skills
+- **code-review**: 11 skills
 - **command**: 2 skills
 - **communication**: 8 skills
 - **communication-writing**: 2 skills
 - **configuration**: 9 skills
+- **container**: 1 skills
 - **cpp**: 2 skills
 - **dbt**: 2 skills
 - **debug**: 1 skills
@@ -31,6 +32,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **deployment**: 9 skills
 - **devcontainer**: 3 skills
 - **development**: 59 skills
+- **docker**: 1 skills
 - **documentation**: 13 skills
 - **dotnet**: 1 skills
 - **engineering**: 12 skills
@@ -66,7 +68,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **reporting**: 10 skills
 - **requirements**: 4 skills
 - **rest-api**: 5 skills
-- **review**: 18 skills
+- **review**: 19 skills
 - **runbook**: 3 skills
 - **rust**: 4 skills
 - **semgrep**: 3 skills

@@ -14,6 +14,6 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **audit**: 13 skills
 - **authentication**: 1 skills
 - **compliance**: 10 skills
-- **security**: 68 skills
-- **supply-chain**: 1 skills
+- **security**: 70 skills
+- **supply-chain**: 3 skills
 - **threat-model**: 2 skills

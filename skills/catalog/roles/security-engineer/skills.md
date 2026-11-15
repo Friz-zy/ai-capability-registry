@@ -18,10 +18,10 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **risk**: 5 skills
 - **sarif**: 1 skills
 - **seatbelt**: 1 skills
-- **security**: 68 skills
+- **security**: 70 skills
 - **semgrep**: 3 skills
 - **static-analysis**: 6 skills
-- **supply-chain**: 1 skills
+- **supply-chain**: 3 skills
 - **threat-model**: 2 skills
 - **trailmark**: 3 skills
 - **yara**: 1 skills

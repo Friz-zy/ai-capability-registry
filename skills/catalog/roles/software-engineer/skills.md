@@ -12,7 +12,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **automation**: 13 skills
 - **brainstorming**: 4 skills
 - **changelog**: 1 skills
-- **code-review**: 10 skills
+- **code-review**: 11 skills
 - **communication**: 8 skills
 - **communication-writing**: 2 skills
 - **configuration**: 9 skills
@@ -45,7 +45,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **reporting**: 10 skills
 - **requirements**: 4 skills
 - **rest-api**: 5 skills
-- **review**: 18 skills
+- **review**: 19 skills
 - **runbook**: 3 skills
 - **rust**: 4 skills
 - **semgrep**: 3 skills

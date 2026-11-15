@@ -62,6 +62,8 @@ For an unassigned subagent, this route selects skill catalogs only; it does not 
 - **Technical Writer** (`technical-writer`) -> `documents`, `operations`, `research`, `product`, `customer_success`
 - **HR Manager** (`hr-manager`) -> `people`, `operations`
 - **Engineering Manager** (`engineering-manager`) -> `people`, `operations`, `engineering`, `product`
+- **Junior Bulk Reader** (`bulk-reader`) -> `core`, `research`, `documents`
+- **Junior Boilerplate Writer** (`boilerplate-writer`) -> `core`, `engineering`, `documents`
 
 ### Tasks (entry points)
 

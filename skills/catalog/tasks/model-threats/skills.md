@@ -13,6 +13,6 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **architecture**: 6 skills
 - **authentication**: 1 skills
 - **risk**: 5 skills
-- **security**: 68 skills
+- **security**: 70 skills
 - **threat-model**: 2 skills
 - **validation**: 11 skills

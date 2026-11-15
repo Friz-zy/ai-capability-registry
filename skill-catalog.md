@@ -2,8 +2,8 @@
 
 This is a generated human-readable view. Edit `enabled` and `keywords` in `skill-catalog.d/*.yaml`.
 
-Total: 413 skills across 34 categories
-Enabled: 308; Disabled: 105
+Total: 415 skills across 34 categories
+Enabled: 310; Disabled: 105
 
 ## Ai
 
@@ -1789,6 +1789,16 @@ Iteratively reviews and fixes Claude Code skill quality issues until they meet s
 
 File: `external/trailofbits-skills/plugins/skill-improver/skills/skill-improver/SKILL.md`
 
+### skill-inspector
+Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/skill-inspector`
+**Keywords:** `agent-skills`, `chain`, `code`, `code-review`, `docker`, `gate`, `injection`, `install`, `install-gate`, `mcp`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
+
 ### skill-installer
 Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).
 
@@ -2428,6 +2438,16 @@ Generates minimal macOS Seatbelt sandbox configurations. Use when sandboxing, is
 **Source:** trailofbits-skills
 
 File: `external/trailofbits-skills/plugins/seatbelt-sandboxer/skills/seatbelt-sandboxer/SKILL.md`
+
+### supply-chain-security-check
+Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/supply-chain-security-check`
+**Keywords:** `auditing`, `container`, `dependency`, `linux`, `lockfiles`, `malicious`, `packages`, `sbom`, `security`, `supply-chain`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
 
 ## Developer Tools
 

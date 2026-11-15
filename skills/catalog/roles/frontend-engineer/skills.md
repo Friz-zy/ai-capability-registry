@@ -10,8 +10,8 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **brand**: 7 skills
 - **claude-api**: 1 skills
 - **cli**: 1 skills
-- **code**: 2 skills
-- **code-review**: 10 skills
+- **code**: 3 skills
+- **code-review**: 11 skills
 - **command**: 2 skills
 - **creative-media**: 10 skills
 - **dbt**: 2 skills

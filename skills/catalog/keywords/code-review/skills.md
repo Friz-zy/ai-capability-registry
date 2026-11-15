@@ -48,6 +48,11 @@ Analyze git repositories to build a security ownership topology (people-to-file)
 
 File: `external/openai-skills/skills/.curated/security-ownership-map/SKILL.md`
 
+### skill-inspector
+Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
+
+File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
+
 ### verification-before-completion
 Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
 

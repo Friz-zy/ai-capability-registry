@@ -9,8 +9,8 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **angular**: 10 skills
 - **claude-api**: 1 skills
 - **cli**: 1 skills
-- **code**: 2 skills
-- **code-review**: 10 skills
+- **code**: 3 skills
+- **code-review**: 11 skills
 - **command**: 2 skills
 - **dbt**: 2 skills
 - **devcontainer**: 3 skills
@@ -22,6 +22,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **github**: 5 skills
 - **ios**: 1 skills
 - **jupyter**: 2 skills
+- **linux**: 1 skills
 - **macos**: 1 skills
 - **next**: 2 skills
 - **pages**: 1 skills

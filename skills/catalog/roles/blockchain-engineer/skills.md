@@ -12,7 +12,8 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **blockchain**: 8 skills
 - **burp**: 1 skills
 - **cairo**: 1 skills
-- **code-review**: 10 skills
+- **chain**: 1 skills
+- **code-review**: 11 skills
 - **codeql**: 1 skills
 - **compliance**: 10 skills
 - **cosmos**: 1 skills
@@ -37,7 +38,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **rust**: 4 skills
 - **sarif**: 1 skills
 - **seatbelt**: 1 skills
-- **security**: 68 skills
+- **security**: 70 skills
 - **semgrep**: 3 skills
 - **smart-contracts**: 16 skills
 - **solana**: 1 skills
@@ -45,7 +46,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **static-analysis**: 6 skills
 - **status-report**: 2 skills
 - **substrate**: 1 skills
-- **supply-chain**: 1 skills
+- **supply-chain**: 3 skills
 - **system-design**: 1 skills
 - **tech-debt**: 2 skills
 - **threat-model**: 2 skills

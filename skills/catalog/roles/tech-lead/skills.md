@@ -19,9 +19,10 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **ci**: 2 skills
 - **claude-api**: 1 skills
 - **cloudflare**: 1 skills
-- **code-review**: 10 skills
+- **code-review**: 11 skills
 - **codeql**: 1 skills
 - **compliance**: 10 skills
+- **container**: 1 skills
 - **cpp**: 2 skills
 - **cryptography**: 6 skills
 - **debug**: 1 skills
@@ -29,6 +30,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **deploy**: 2 skills
 - **deployment**: 9 skills
 - **development**: 59 skills
+- **docker**: 1 skills
 - **dotnet**: 1 skills
 - **dwarf**: 1 skills
 - **engineering**: 12 skills
@@ -41,7 +43,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **incident**: 2 skills
 - **langsmith**: 1 skills
 - **malware**: 1 skills
-- **mcp**: 1 skills
+- **mcp**: 2 skills
 - **netlify**: 1 skills
 - **next**: 2 skills
 - **nextflow**: 1 skills
@@ -62,13 +64,13 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **rust**: 4 skills
 - **sarif**: 1 skills
 - **seatbelt**: 1 skills
-- **security**: 68 skills
+- **security**: 70 skills
 - **semgrep**: 3 skills
 - **sentry**: 2 skills
 - **skill-creator**: 7 skills
 - **static-analysis**: 6 skills
 - **status-report**: 2 skills
-- **supply-chain**: 1 skills
+- **supply-chain**: 3 skills
 - **system-design**: 1 skills
 - **tech-debt**: 2 skills
 - **testing**: 27 skills

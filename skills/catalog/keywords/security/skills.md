@@ -268,6 +268,11 @@ Identifies error-prone APIs, dangerous configurations, and footgun designs that 
 
 File: `external/trailofbits-skills/plugins/sharp-edges/skills/sharp-edges/SKILL.md`
 
+### skill-inspector
+Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
+
+File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
+
 ### solana-vulnerability-scanner
 Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs.
 
@@ -287,6 +292,11 @@ File: `external/trailofbits-skills/plugins/building-secure-contracts/skills/subs
 Identifies dependencies at heightened risk of exploitation or takeover. Use when assessing supply chain attack surface, evaluating dependency health, or scoping security engagements.
 
 File: `external/trailofbits-skills/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md`
+
+### supply-chain-security-check
+Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
+
+File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
 
 ### testing-handbook-generator
 Meta-skill that analyzes the Trail of Bits Testing Handbook (appsec.guide) and generates Claude Code skills for security testing tools and techniques. Use when creating new skills based on handbook content.

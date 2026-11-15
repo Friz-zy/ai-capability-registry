@@ -27,12 +27,12 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **planning**: 19 skills
 - **policy**: 1 skills
 - **product**: 8 skills
-- **review**: 18 skills
+- **review**: 19 skills
 - **risk**: 5 skills
 - **roadmap**: 1 skills
 - **sarif**: 1 skills
 - **seatbelt**: 1 skills
-- **security**: 68 skills
+- **security**: 70 skills
 - **semgrep**: 3 skills
 - **signature-request**: 1 skills
 - **spec**: 5 skills
@@ -41,7 +41,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **stakeholder**: 1 skills
 - **static-analysis**: 6 skills
 - **statistics**: 1 skills
-- **supply-chain**: 1 skills
+- **supply-chain**: 3 skills
 - **threat-model**: 2 skills
 - **trailmark**: 3 skills
 - **user-research**: 3 skills

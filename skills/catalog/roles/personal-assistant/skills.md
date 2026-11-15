@@ -31,7 +31,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **reporting**: 10 skills
 - **requirements**: 4 skills
 - **research**: 15 skills
-- **review**: 18 skills
+- **review**: 19 skills
 - **summarization**: 6 skills
 - **user-research**: 3 skills
 - **validation**: 11 skills

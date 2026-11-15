@@ -450,3 +450,43 @@ skills:
       arbitrary_exec: review_required
       reviewed: true
     enabled: true
+
+  - id: friz-zy-security-skills
+    name: Friz-zy Security Skills
+    description: Security-focused agent skills from Friz-zy.
+    source:
+      type: git
+      repo: https://github.com/Friz-zy/security-skills
+      subdir: .
+      external_path: external/friz-zy-security-skills
+    category:
+      - security
+      - supply-chain
+    trust:
+      level: trusted
+      curated: false
+      reviewed: true
+      reason: user_requested_source_manual_review_caution
+    activation:
+      keywords:
+        - security
+        - supply chain
+        - skillspector
+    compatibility:
+      - kilo-code
+      - claude-code
+      - codex-cli
+    artifacts:
+      prompt: SKILL.md
+      examples: examples/
+      scripts: scripts/
+    version:
+      tag: null
+      commit: 287e15d6f7f5a626d100244857c2af4cf08b78fe
+      pinned: true
+    security_score:
+      signed_releases: unknown
+      maintainer_reputation: unknown
+      arbitrary_exec: review_required
+      reviewed: true
+    enabled: true
