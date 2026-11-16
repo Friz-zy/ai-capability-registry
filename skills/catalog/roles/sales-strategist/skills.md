@@ -30,13 +30,13 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **lead-generation**: 1 skills
 - **link**: 1 skills
 - **marketing**: 17 skills
-- **metrics**: 2 skills
+- **metrics**: 3 skills
 - **outreach**: 1 skills
 - **pipeline**: 4 skills
 - **planning**: 19 skills
 - **product**: 8 skills
 - **python**: 6 skills
-- **refactor**: 4 skills
+- **refactor**: 10 skills
 - **refactoring**: 2 skills
 - **research**: 15 skills
 - **rest-api**: 5 skills
@@ -44,6 +44,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **runbook**: 3 skills
 - **rust**: 4 skills
 - **sales**: 10 skills
+- **schema**: 2 skills
 - **semgrep**: 3 skills
 - **seo**: 1 skills
 - **spec**: 5 skills
@@ -54,3 +55,4 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **system-design**: 1 skills
 - **tech-debt**: 2 skills
 - **user-research**: 3 skills
+- **webhooks**: 1 skills

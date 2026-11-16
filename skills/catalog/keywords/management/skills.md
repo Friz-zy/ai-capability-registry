@@ -3,6 +3,11 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### ansible-automation
+Write, review, refactor, and validate Ansible playbooks, roles, inventories, handlers, templates, variables, and automation pipelines. Use for repeatable server configuration, package/service management, rolling updates, privilege escalation, Ansible Vault, collection dependencies, ansible-lint, check mode and idempotency testing.
+
+File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
+
 ### close-management
 Manage the month-end close process with task sequencing, dependencies, and status tracking. Use when planning the close calendar, tracking close progress, identifying blockers, or sequencing close activities by day.
 

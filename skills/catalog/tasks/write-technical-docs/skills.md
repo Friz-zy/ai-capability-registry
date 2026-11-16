@@ -14,7 +14,7 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **architecture**: 6 skills
 - **debugging**: 7 skills
-- **deployment**: 9 skills
+- **deployment**: 11 skills
 - **documentation**: 13 skills
 - **rest-api**: 5 skills
 - **writing**: 5 skills

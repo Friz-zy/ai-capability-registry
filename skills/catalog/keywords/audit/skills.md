@@ -38,6 +38,16 @@ Track compliance requirements and audit readiness. Trigger with "compliance", "a
 
 File: `external/anthropic-knowledge-work-plugins/operations/skills/compliance-tracking/SKILL.md`
 
+### gitops-delivery
+Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
+
+File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
+
+### kubernetes-security
+Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
+
+File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
+
 ### reconciliation
 Reconcile accounts by comparing GL balances to subledgers, bank statements, or third-party data. Use when performing bank reconciliations, GL-to-subledger recs, intercompany reconciliations, or identifying and categorizing reconciling items.
 

@@ -12,6 +12,6 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **architecture**: 6 skills
 - **documentation**: 13 skills
-- **migration**: 2 skills
+- **migration**: 3 skills
 - **planning**: 19 skills
-- **review**: 19 skills
+- **review**: 29 skills

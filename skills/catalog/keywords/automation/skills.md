@@ -3,6 +3,11 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### ansible-automation
+Write, review, refactor, and validate Ansible playbooks, roles, inventories, handlers, templates, variables, and automation pipelines. Use for repeatable server configuration, package/service management, rolling updates, privilege escalation, Ansible Vault, collection dependencies, ansible-lint, check mode and idempotency testing.
+
+File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
+
 ### dispatching-parallel-agents
 Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
 
@@ -17,6 +22,11 @@ File: `external/anthropic-knowledge-work-plugins/marketing/skills/email-sequence
 Draws 4 Tarot cards to inject entropy into planning when prompts are vague, ambiguous, or casually delegated. Interprets the spread to guide next steps. Use when the user says 'let fate decide', 'YOLO', 'whatever', 'idk', or other nonchalant phrases, makes Yu-Gi-Oh references, or when you are about to arbitrarily pick between multiple reasonable approaches. Prefer over ask-questions-if-underspecified when the user's tone is casual or playful rather than precision-seeking.
 
 File: `external/trailofbits-skills/plugins/let-fate-decide/skills/let-fate-decide/SKILL.md`
+
+### linux-systemd-services
+Write, review, harden, test and troubleshoot systemd service, socket, timer and mount units on Linux. Use for unit dependencies, service identities, credentials, filesystem sandboxing, resource limits, restart policies, journald, service activation, upgrade and rollback. Use ansible-automation to distribute units across hosts.
+
+File: `external/friz-zy-devops-skills/linux-systemd-services/SKILL.md`
 
 ### openai-playwright
 Use when the task requires automating a real browser from the terminal (navigation, form

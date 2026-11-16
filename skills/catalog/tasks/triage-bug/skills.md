@@ -12,8 +12,8 @@ Triage, reproduce, diagnose, fix, regression test, and release a defect or regre
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
 - **debugging**: 7 skills
-- **deployment**: 9 skills
+- **deployment**: 11 skills
 - **error-analysis**: 1 skills
 - **incident**: 2 skills
 - **status-report**: 2 skills
-- **testing**: 27 skills
+- **testing**: 29 skills

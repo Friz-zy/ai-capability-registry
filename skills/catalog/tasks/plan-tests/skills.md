@@ -13,6 +13,6 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **planning**: 19 skills
 - **requirements**: 4 skills
-- **testing**: 27 skills
+- **testing**: 29 skills
 - **testing-strategy**: 1 skills
-- **validation**: 11 skills
+- **validation**: 14 skills

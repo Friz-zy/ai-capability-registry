@@ -11,9 +11,9 @@ Review security controls, secrets, dependencies, authn/authz, vulnerabilities, a
 ## Keywords
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
-- **audit**: 13 skills
+- **audit**: 15 skills
 - **authentication**: 1 skills
 - **compliance**: 10 skills
-- **security**: 70 skills
+- **security**: 74 skills
 - **supply-chain**: 3 skills
 - **threat-model**: 2 skills

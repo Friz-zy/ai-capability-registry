@@ -13,7 +13,7 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **ci**: 2 skills
 - **cloudflare**: 1 skills
-- **deployment**: 9 skills
+- **deployment**: 11 skills
 - **incident**: 2 skills
 - **netlify**: 1 skills
 - **render**: 1 skills

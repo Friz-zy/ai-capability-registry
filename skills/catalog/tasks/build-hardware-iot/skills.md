@@ -11,4 +11,4 @@ Build, debug, and integrate firmware, embedded hardware, IoT devices, and device
 ## Keywords
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
-- **integration**: 9 skills
+- **integration**: 11 skills

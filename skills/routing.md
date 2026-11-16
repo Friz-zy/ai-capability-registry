@@ -74,7 +74,7 @@ For an unassigned subagent, this route selects skill catalogs only; it does not 
 - **Test and Validate** (`test-validate`) -> `fuzzing`, `testing`, `testing-strategy`, `validation`
 - **Security Audit or Threat Model** (`security-audit`) -> `codeql`, `cryptography`, `sarif`, `semgrep`, `static-analysis`, `supply-chain`, `threat-model`
 - **Build Frontend or UI** (`build-frontend`) -> `accessibility`, `angular`, `design-system`, `frontend`, `react`, `ui`, `web`
-- **Build Backend or Integration** (`build-backend`) -> `aspnet`, `dotnet`, `rest-api`
+- **Build Backend or Integration** (`build-backend`) -> `aspnet`, `dotnet`, `rest-api`, `webhooks`
 - **Deploy or Release** (`deploy-release`) -> `changelog`, `ci`, `cloudflare`, `deployment`, `netlify`, `render`, `vercel`
 - **Analyze Data or Metrics** (`analyze-data`) -> `analytics`, `dashboard`, `data`, `forecast`, `metrics`, `sql`, `statistics`, `visualization`
 - **Research and Brief** (`research-brief`) -> `knowledge`, `pdf`, `research`, `summarization`
@@ -97,11 +97,11 @@ For an unassigned subagent, this route selects skill catalogs only; it does not 
 - **Plan Go To Market Launch** (`plan-launch`) -> `campaign`, `content`, `customer-support`, `marketing`, `planning`, `sales`
 - **Triage and Fix a Bug** (`triage-bug`) -> `debugging`, `deployment`, `error-analysis`, `incident`, `status-report`, `testing`
 - **Reduce Technical Debt** (`reduce-technical-debt`) -> `architecture`, `migration`, `optimization`, `refactoring`, `tech-debt`, `testing`
-- **Design an API** (`design-api`) -> `documentation`, `rest-api`, `testing`
-- **Develop an Integration** (`develop-integration`) -> `data`, `incident`, `integration`, `rest-api`
+- **Design an API** (`design-api`) -> `documentation`, `rest-api`, `schema`, `testing`
+- **Develop an Integration** (`develop-integration`) -> `data`, `incident`, `integration`, `rest-api`, `webhooks`
 - **Review Architecture** (`review-architecture`) -> `architecture`, `review`, `risk`, `security`, `system-design`
 - **Write an ADR** (`write-adr`) -> `architecture`, `documentation`, `migration`, `planning`, `review`
-- **Provision Infrastructure** (`provision-infrastructure`) -> `ci`, `deployment`
+- **Provision Infrastructure** (`provision-infrastructure`) -> `ci`, `deployment`, `iam`, `terraform`
 - **Engineer Internal Platform** (`engineer-platform`) -> `ci`, `deployment`, `documentation`, `process`
 - **Review Security** (`review-security`) -> `audit`, `authentication`, `compliance`, `security`, `supply-chain`, `threat-model`
 - **Model Threats** (`model-threats`) -> `architecture`, `authentication`, `risk`, `security`, `threat-model`, `validation`
@@ -121,4 +121,4 @@ For an unassigned subagent, this route selects skill catalogs only; it does not 
 - **Optimize Costs** (`optimize-costs`) -> `finance`, `metrics`, `optimization`
 - **Select Vendor** (`select-vendor`) -> `competitive-intelligence`, `contract`, `risk`, `vendor`
 - **Plan Hiring** (`plan-hiring`) -> `compensation`, `interviewing`, `onboarding`, `people`, `recruiting`
-- **Improve Team Process** (`improve-team-process`) -> `management`, `metrics`, `planning`, `process`, `reporting`
+- **Improve Team Process** (`improve-team-process`) -> `delivery`, `management`, `metrics`, `planning`, `process`, `reporting`

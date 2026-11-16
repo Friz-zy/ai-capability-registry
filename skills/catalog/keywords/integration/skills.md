@@ -28,6 +28,16 @@ Guide users through creating a new plugin from scratch in a cowork session. Use 
 
 File: `external/anthropic-knowledge-work-plugins/cowork-plugin-management/skills/create-cowork-plugin/SKILL.md`
 
+### integration-reliability-testing
+Design and implement deterministic integration, contract, end-to-end, performance and resilience tests for applications and distributed systems. Use for Testcontainers, real dependencies, retries/timeouts, failover, idempotency, concurrency, fault injection, load thresholds and release gates.
+
+File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
+
+### kubernetes-operators
+Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliation controllers using Kubebuilder/controller-runtime or equivalent. Use for API schemas, defaulting/validation webhooks, conditions/status, finalizers, owner references, RBAC, watch predicates, leader election, retries and envtest/kind integration tests.
+
+File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
+
 ### mcp-builder
 Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
 

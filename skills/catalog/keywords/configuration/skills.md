@@ -3,6 +3,11 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### ansible-automation
+Write, review, refactor, and validate Ansible playbooks, roles, inventories, handlers, templates, variables, and automation pipelines. Use for repeatable server configuration, package/service management, rolling updates, privilege escalation, Ansible Vault, collection dependencies, ansible-lint, check mode and idempotency testing.
+
+File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
+
 ### cowork-plugin-customizer
 Customize a Claude Code plugin for a specific organization's tools and workflows. Use when: customize plugin, set up plugin, configure plugin, tailor plugin, adjust plugin settings, customize plugin connectors, customize plugin skill, tweak plugin, modify plugin configuration.
 

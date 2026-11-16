@@ -3,6 +3,11 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### ci-cd-pipelines
+Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
+
+File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
+
 ### deploy-checklist
 Pre-deployment verification checklist. Use when about to ship a release, deploying a change with database migrations or feature flags, verifying CI status and approvals before going to production, or documenting rollback triggers ahead of time.
 
@@ -17,6 +22,11 @@ File: `external/vercel-agent-skills/skills/deploy-to-vercel/SKILL.md`
 Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
 
 File: `external/superpowers-skills/skills/finishing-a-development-branch/SKILL.md`
+
+### kubernetes-workloads
+Create, refactor, review, and validate deployable Kubernetes workload YAML, Helm charts, and Kustomize overlays. Use for choosing Deployment/StatefulSet/DaemonSet/Job/CronJob, Services and traffic entry, startup/readiness/liveness probes, resource sizing, config and volumes, topology placement, rollout strategies, Helm values, and pre-deploy validation.
+
+File: `external/friz-zy-devops-skills/kubernetes-workloads/SKILL.md`
 
 ### openai-cloudflare-deploy
 Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform

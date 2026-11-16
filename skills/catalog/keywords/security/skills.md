@@ -58,6 +58,16 @@ cargo-fuzz is the de facto fuzzing tool for Rust projects using Cargo. Use for f
 
 File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md`
 
+### ci-cd-pipelines
+Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
+
+File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
+
+### cloud-iam-security
+Design, review and test least-privilege cloud IAM policies and workload identities, primarily AWS IAM/STS, EKS Pod Identity/IRSA and CI OIDC, with equivalent Azure/GCP controls. Use for trust policies, role assumption, permissions boundaries, ABAC, cross-account access, access analyzer, credential lifecycle and negative authorization tests.
+
+File: `external/friz-zy-devops-skills/cloud-iam-security/SKILL.md`
+
 ### code-maturity-assessor
 Systematic code maturity assessment using Trail of Bits' 9-category framework. Analyzes codebase for arithmetic safety, auditing practices, access controls, complexity, decentralization, documentation, MEV risks, low-level code, and testing. Produces professional scorecard with evidence-based ratings and actionable recommendations.
 
@@ -102,6 +112,11 @@ File: `external/trailofbits-skills/plugins/trailmark/skills/crypto-protocol-diag
 Annotates codebases with dimensional analysis comments documenting units, dimensions, and decimal scaling. Use when someone asks to annotate units in a codebase, perform a dimensional analysis, or find vulnerabilities in a DeFi protocol, offchain code, or other blockchain-related codebase with arithmetic. Prevents dimensional mismatches and catches formula bugs early.
 
 File: `external/trailofbits-skills/plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md`
+
+### dockerfile
+Create, review, fix, and optimize Dockerfiles/Containerfiles and .dockerignore files. Use for base images, deterministic dependencies, multi-stage builds, BuildKit caching and secrets, image size, non-root users, file ownership, entrypoints, and Dockerfile security.
+
+File: `external/friz-zy-devops-skills/dockerfile/SKILL.md`
 
 ### entry-point-analyzer
 Analyzes smart contract codebases to identify state-changing entry points for security auditing. Detects externally callable functions that modify state, categorizes them by access level (public, admin, role-restricted, contract-only), and generates structured audit reports. Excludes view/pure/read-only functions. Use when auditing smart contracts (Solidity, Vyper, Solana/Rust, Move, TON, CosmWasm) or when asked to find entry points, audit flows, external functions, access control patterns, or privileged operations.
@@ -162,6 +177,11 @@ File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/harnes
 Detects fail-open insecure defaults (hardcoded secrets, weak auth, permissive security) that allow apps to run insecurely in production. Use when auditing security, reviewing config management, or analyzing environment variable handling.
 
 File: `external/trailofbits-skills/plugins/insecure-defaults/skills/insecure-defaults/SKILL.md`
+
+### kubernetes-security
+Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
+
+File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
 
 ### last30days
 Researches a topic from the last 30 days on Reddit, X, and the web. Surfaces real community discussions with engagement metrics and synthesizes findings into actionable insights. Use when the user wants to know what people are saying about a topic right now.

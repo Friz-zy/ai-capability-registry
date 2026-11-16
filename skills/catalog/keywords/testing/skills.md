@@ -8,6 +8,11 @@ Write unit and integration tests for Angular v20+ applications using Vitest or J
 
 File: `external/kilo-marketplace-skills/skills/angular-testing/SKILL.md`
 
+### ansible-automation
+Write, review, refactor, and validate Ansible playbooks, roles, inventories, handlers, templates, variables, and automation pipelines. Use for repeatable server configuration, package/service management, rolling updates, privilege escalation, Ansible Vault, collection dependencies, ansible-lint, check mode and idempotency testing.
+
+File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
+
 ### audit-support
 Support SOX 404 compliance with control testing methodology, sample selection, and documentation standards. Use when generating testing workpapers, selecting audit samples, classifying control deficiencies, or preparing for internal or external audits.
 
@@ -37,6 +42,11 @@ File: `external/superpowers-skills/skills/finishing-a-development-branch/SKILL.m
 Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me".
 
 File: `external/kilo-marketplace-skills/skills/grill-me/SKILL.md`
+
+### integration-reliability-testing
+Design and implement deterministic integration, contract, end-to-end, performance and resilience tests for applications and distributed systems. Use for Testcontainers, real dependencies, retries/timeouts, failover, idempotency, concurrency, fault injection, load thresholds and release gates.
+
+File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
 
 ### mutation-testing
 Configures mewt or muton mutation testing campaigns — scopes targets, tunes timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton, mutation testing, or wants to configure or optimize a mutation testing campaign.

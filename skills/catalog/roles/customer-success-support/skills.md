@@ -10,7 +10,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **documentation**: 13 skills
 - **knowledge**: 4 skills
 - **link**: 1 skills
-- **metrics**: 2 skills
+- **metrics**: 3 skills
 - **planning**: 19 skills
 - **product**: 8 skills
 - **research**: 15 skills

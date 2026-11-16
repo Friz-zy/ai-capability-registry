@@ -3,16 +3,16 @@
 ## Keywords
 Select only directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
-- **access**: 1 skills
+- **access**: 2 skills
 - **analysis**: 27 skills
 - **architecture**: 6 skills
-- **automation**: 13 skills
+- **automation**: 15 skills
 - **brainstorming**: 4 skills
 - **changelog**: 1 skills
 - **code-review**: 11 skills
 - **communication**: 8 skills
 - **communication-writing**: 2 skills
-- **configuration**: 9 skills
+- **configuration**: 10 skills
 - **content**: 10 skills
 - **cpp**: 2 skills
 - **debug**: 1 skills
@@ -23,21 +23,22 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **docx**: 2 skills
 - **engineering**: 12 skills
 - **error-analysis**: 1 skills
+- **filesystem**: 1 skills
 - **incident**: 2 skills
-- **integration**: 9 skills
-- **management**: 11 skills
-- **migration**: 2 skills
+- **integration**: 11 skills
+- **management**: 12 skills
+- **migration**: 3 skills
 - **optimization**: 5 skills
 - **organization**: 1 skills
 - **pdf**: 5 skills
 - **planning**: 19 skills
 - **pptx**: 2 skills
 - **python**: 6 skills
-- **refactor**: 4 skills
+- **refactor**: 10 skills
 - **refactoring**: 2 skills
 - **reporting**: 10 skills
 - **requirements**: 4 skills
-- **review**: 19 skills
+- **review**: 29 skills
 - **runbook**: 3 skills
 - **rust**: 4 skills
 - **semgrep**: 3 skills
@@ -47,7 +48,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **summarization**: 6 skills
 - **system-design**: 1 skills
 - **tech-debt**: 2 skills
-- **validation**: 11 skills
+- **validation**: 14 skills
 - **workflow**: 20 skills
 - **writing**: 5 skills
 - **xlsx**: 2 skills

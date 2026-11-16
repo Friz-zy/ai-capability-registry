@@ -28,6 +28,11 @@ Safely analyzes and cleans up local git branches and worktrees by categorizing t
 
 File: `external/trailofbits-skills/plugins/git-cleanup/skills/git-cleanup/SKILL.md`
 
+### gitops-delivery
+Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
+
+File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
+
 ### openai-gh-address-comments
 Help address review/issue comments on the open GitHub PR for the current branch using gh
 

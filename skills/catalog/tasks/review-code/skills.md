@@ -12,7 +12,7 @@ Review diffs, pull requests, architecture changes, and implementation quality.
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
 - **code-review**: 11 skills
-- **review**: 19 skills
+- **review**: 29 skills
 - **static-analysis**: 6 skills
-- **testing**: 27 skills
+- **testing**: 29 skills
 - **threat-model**: 2 skills

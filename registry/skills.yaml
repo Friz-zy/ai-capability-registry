@@ -490,3 +490,42 @@ skills:
       arbitrary_exec: review_required
       reviewed: true
     enabled: true
+
+  - id: friz-zy-devops-skills
+    name: Friz-zy DevOps Skills
+    description: DevOps and infrastructure agent skills from Friz-zy.
+    source:
+      type: git
+      repo: https://github.com/Friz-zy/devops-skills
+      subdir: .
+      external_path: external/friz-zy-devops-skills
+    category:
+      - devops
+      - infrastructure
+    trust:
+      level: trusted
+      curated: false
+      reviewed: true
+      reason: user_requested_source_manual_review_caution
+    activation:
+      keywords:
+        - devops
+        - infrastructure
+    compatibility:
+      - kilo-code
+      - claude-code
+      - codex-cli
+    artifacts:
+      prompt: SKILL.md
+      examples: examples/
+      scripts: scripts/
+    version:
+      tag: null
+      commit: a57d99ffb16bf94efc392e5666ebde3b671c43d8
+      pinned: true
+    security_score:
+      signed_releases: unknown
+      maintainer_reputation: unknown
+      arbitrary_exec: review_required
+      reviewed: true
+    enabled: true

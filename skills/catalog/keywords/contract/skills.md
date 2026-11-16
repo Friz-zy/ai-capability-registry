@@ -3,6 +3,16 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### database-migrations
+Design, review, test and execute safe database schema/data migrations for relational applications. Use for zero-downtime expand/contract, SQL DDL locks, index creation, backfills, migration tools, multi-version application compatibility and recovery.
+
+File: `external/friz-zy-devops-skills/database-migrations/SKILL.md`
+
+### integration-reliability-testing
+Design and implement deterministic integration, contract, end-to-end, performance and resilience tests for applications and distributed systems. Use for Testcontainers, real dependencies, retries/timeouts, failover, idempotency, concurrency, fault injection, load thresholds and release gates.
+
+File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
+
 ### review-contract
 Review a contract against your organization's negotiation playbook — flag deviations, generate redlines, provide business impact analysis. Use when reviewing vendor or customer agreements, when you need clause-by-clause analysis against standard positions, or when preparing a negotiation strategy with prioritized redlines and fallback positions.
 

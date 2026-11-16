@@ -33,3 +33,6 @@
 [submodule "external/friz-zy-security-skills"]
 	path = external/friz-zy-security-skills
 	url = https://github.com/Friz-zy/security-skills
+[submodule "external/friz-zy-devops-skills"]
+	path = external/friz-zy-devops-skills
+	url = https://github.com/Friz-zy/devops-skills

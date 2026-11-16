@@ -14,7 +14,7 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **call-prep**: 1 skills
 - **content**: 10 skills
-- **contract**: 4 skills
+- **contract**: 6 skills
 - **crm**: 8 skills
 - **documentation**: 13 skills
 - **sales**: 10 skills
