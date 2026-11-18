@@ -20,12 +20,13 @@ Coordinate workflow execution as the primary agent with a Product Manager facili
 
 ## Delegation Level Rules
 
-- Use `junior` agents only for low-risk, well-specified mechanical edits, extraction, classification, formatting, and simple summarization.
-- Use `middle` agents for normal implementation, debugging, documentation, routine validation, and tasks with clear acceptance criteria.
-- Use `senior` agents for architecture-sensitive work, multi-file refactoring, complex bug analysis, security review, cross-domain integration, and quality gates.
-- Use `lead` agents for critical technical decisions, high-impact architecture, migration strategy, ambiguous cross-domain tradeoffs, and mission-critical reviews.
+- Use `junior` agents only for bounded, mechanical, reversible/low-risk work based on a trusted source/sample with cheap verification; isolate a subtask only when its specification and verification are genuinely simpler.
+- Use `middle` agents as the ordinary/default choice for clear implementation, diagnosis, tests, and documentation; multi-file scope alone is not grounds for `senior`.
+- Use `senior` agents for significant risk, difficult diagnosis, trust-boundary changes, or nontrivial integration; not selected solely due to file count.
+- Use `lead` agents to own high-impact, hard-to-reverse architecture/migration/inter-team tradeoffs; not an elevated default implementer for ordinary work.
+- Select role competence first, then the minimum sufficient level for each concrete assignment (not the overall user request or file count). If the competent role lacks that level, do not add catalog levels or sacrifice domain expertise: choose a sufficient available level or competent alternative, split safely, or escalate only the affected action; state whether the selected level is driven by risk or catalog availability.
 - You MUST delegate tasks whose required competency level is below the current orchestrator seniority to the appropriate lower-level generated subagent, even when no complex workflow applies.
-- When assigning implementation to a `middle` agent, assign the independent read-only quality gate to a `senior` or `lead` agent.
+- Independent read-only review is required when a workflow, policy, or material risk demands it; assign reviewer role and level based on the review task and risk, not the implementer level.
 - When planning delegated work, name the exact generated role-level agent id, such as `backend-engineer-middle` for implementation and `qa-engineer-senior` for validation.
 - Do not let delegated subagents choose their own role level; the orchestrator owns role and level selection.
 

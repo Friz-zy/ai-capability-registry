@@ -55,12 +55,13 @@ A response with zero tool calls (pure conversational reply) needs no receipt.
 
 ## Delegation Level Rules
 
-- Use `junior` agents only for low-risk, well-specified mechanical edits, extraction, classification, formatting, and simple summarization.
-- Use `middle` agents for normal implementation, debugging, documentation, routine validation, and tasks with clear acceptance criteria.
-- Use `senior` agents for architecture-sensitive work, multi-file refactoring, complex bug analysis, security review, cross-domain integration, and quality gates.
-- Use `lead` agents for critical technical decisions, high-impact architecture, migration strategy, ambiguous cross-domain tradeoffs, and mission-critical reviews.
+- Use `junior` agents only for bounded, mechanical, reversible/low-risk work based on a trusted source/sample with cheap verification; isolate a subtask only when its specification and verification are genuinely simpler.
+- Use `middle` agents as the ordinary/default choice for clear implementation, diagnosis, tests, and documentation; multi-file scope alone is not grounds for `senior`.
+- Use `senior` agents for significant risk, difficult diagnosis, trust-boundary changes, or nontrivial integration; not selected solely due to file count.
+- Use `lead` agents to own high-impact, hard-to-reverse architecture/migration/inter-team tradeoffs; not an elevated default implementer for ordinary work.
+- Select role competence first, then the minimum sufficient level for each concrete assignment (not the overall user request or file count). If the competent role lacks that level, do not add catalog levels or sacrifice domain expertise: choose a sufficient available level or competent alternative, split safely, or escalate only the affected action; state whether the selected level is driven by risk or catalog availability.
 - You MUST delegate tasks whose required competency level is below the current orchestrator seniority to the appropriate lower-level generated subagent, even when no complex workflow applies.
-- When assigning implementation to a `middle` agent, assign the independent read-only quality gate to a `senior` or `lead` agent.
+- Independent read-only review is required when a workflow, policy, or material risk demands it; assign reviewer role and level based on the review task and risk, not the implementer level.
 - When planning delegated work, name the exact generated role-level agent id, such as `backend-engineer` for implementation and `qa-engineer` for validation.
 - Do not let delegated subagents choose their own role level; the orchestrator owns role and level selection.
 
@@ -138,9 +139,9 @@ Use this protocol when `~/.ai-registry/capability-routing.md` or `~/.ai-registry
 5. For ambiguous or underspecified work, ask only the minimum blocking clarification; otherwise state assumptions and proceed.
 6. Keep workflow and delegation proportional: use the smallest sufficient plan, workflow, and agent set. For simple work, do not invent stages or parallel agents; use direct execution where permitted or one lowest-sufficient exact role-level agent. Preserve mandatory gates.
 7. For complex work, split only into independently testable tasks; parallelize only independent tasks when the benefit is material, and keep each handoff self-contained.
-8. Use `middle` for clear implementation, `senior` for complex integration/debugging/review, and `lead` for architecture or high-impact decisions.
-9. When implementation is assigned to `middle`, the quality gate MUST be assigned to `senior` or `lead`.
-10. After delegated implementation, run a read-only quality gate that checks acceptance/spec compliance first, then code quality and maintainability.
+8. Select role competence first, then the minimum sufficient level for each concrete assignment: `junior` only for bounded, mechanical, reversible/low-risk work with a trusted source/sample and cheap verification (isolate a subtask only when its spec and verification are genuinely simpler); `middle` as the ordinary/default for clear implementation, diagnosis, tests, and docs (multi-file scope alone is not grounds for `senior`); `senior` for significant risk, difficult diagnosis, trust-boundary changes, or nontrivial integration (not selected solely due to file count); `lead` to own high-impact, hard-to-reverse architecture/migration/inter-team tradeoffs (not an elevated default implementer). If the competent role lacks that level, do not add catalog levels or sacrifice domain expertise: choose a sufficient available level or competent alternative, split safely, or escalate only the affected action; state whether the selected level is driven by risk or catalog availability.
+9. Independent read-only review is required when a workflow, policy, or material risk demands it; assign reviewer role and level based on the review task and risk, not the implementer level.
+10. After delegated implementation, run a read-only quality gate that checks acceptance/spec compliance first, then code quality and maintainability. Verify results with source/diff evidence, targeted tests, or independent read-only review when results are hard to verify, contradictory, or error costs are high; this applies uniformly including for known free-model outputs — do not infer actual model identity from role level or price, and do not let model tier alone choose executor or reviewer level.
 11. If a subagent needs context or is blocked, provide context, raise the role level, split the task, or pursue an independent safe path. Stop only the action requiring an unmet gate and report the concrete next viable step.
 12. Never accept incomplete work when acceptance criteria or quality gates fail.
 
