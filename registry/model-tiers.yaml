@@ -119,26 +119,31 @@ providers:
             level: medium
       senior:
         models:
-          # GPT-6 Sol is the higher-capability counterpart to the former Terra tier.
-          - model_id: gpt-6-sol
-            openrouter_id: openai/gpt-6-sol
+          # Standard rates are shown; above 272K input tokens, OpenAI charges $4/$15.
+          # Artificial Analysis v5.0.1 Max is 57; the v4.1 coding_index remains null.
+          - model_id: gpt-6.2-sol
+            openrouter_id: openai/gpt-6.2-sol
+            context: 1050000
+            max_output: 128000
             pricing_per_million_tokens: { input: 2.00, output: 10.00 }
             coding_index: null
             capabilities: [improved_coding, improved_factuality, improved_computer_use, improved_collaboration, improved_caching, improved_alignment]
             level: medium
       lead:
         models:
-          # GPT-6.1 Sol is the replacement lead default; provider metadata is not yet verified.
+          # Retained as a separate provider lookup stub; replacement defaults use GPT-6.2 Sol.
           - model_id: gpt-6.1-sol
             openrouter_id: openai/gpt-6.1-sol
             coding_index: null
             level: medium
-          - model_id: gpt-6-astra
-            openrouter_id: openai/gpt-6-astra
-            context: 1048576
+          # Standard rates are shown; above 272K input tokens, OpenAI charges $16/$60.
+          # Artificial Analysis v5.0.1 Max is 62; the v4.1 coding_index remains null.
+          - model_id: gpt-6.2-astra
+            openrouter_id: openai/gpt-6.2-astra
+            context: 1050000
             max_output: 128000
-            pricing_per_million_tokens: { input: 10.00, output: 50.00 }
-            coding_index: 53
+            pricing_per_million_tokens: { input: 8.00, output: 40.00 }
+            coding_index: null
             level: medium
 
   - id: google
@@ -720,8 +725,10 @@ providers:
             pricing_per_million_tokens: { input: 5.00, output: 25.00 }
             coding_index: 56
             level: high
-          - model_id: openai/gpt-6-sol
-            openrouter_id: openai/gpt-6-sol
+          - model_id: openai/gpt-6.2-sol
+            openrouter_id: openai/gpt-6.2-sol
+            context: 1050000
+            max_output: 128000
             pricing_per_million_tokens: { input: 2.00, output: 10.00 }
             coding_index: null
             capabilities: [improved_coding, improved_factuality, improved_computer_use, improved_collaboration, improved_caching, improved_alignment]
@@ -827,23 +834,25 @@ providers:
             pricing_per_million_tokens: { input: 5.00, output: 25.00 }
             coding_index: 56
             level: max
-          - model_id: openai/gpt-6-sol
-            openrouter_id: openai/gpt-6-sol
+          - model_id: openai/gpt-6.2-sol
+            openrouter_id: openai/gpt-6.2-sol
+            context: 1050000
+            max_output: 128000
             pricing_per_million_tokens: { input: 2.00, output: 10.00 }
             coding_index: null
             capabilities: [improved_coding, improved_factuality, improved_computer_use, improved_collaboration, improved_caching, improved_alignment]
             level: medium
-          # GPT-6.1 Sol is the replacement lead default; provider metadata is not yet verified.
+          # Retained as a separate provider lookup stub; replacement defaults use GPT-6.2 Sol.
           - model_id: openai/gpt-6.1-sol
             openrouter_id: openai/gpt-6.1-sol
             coding_index: null
             level: medium
-          - model_id: openai/gpt-6-astra
-            openrouter_id: openai/gpt-6-astra
-            context: 1048576
+          - model_id: openai/gpt-6.2-astra
+            openrouter_id: openai/gpt-6.2-astra
+            context: 1050000
             max_output: 128000
-            pricing_per_million_tokens: { input: 10.00, output: 50.00 }
-            coding_index: 53
+            pricing_per_million_tokens: { input: 8.00, output: 40.00 }
+            coding_index: null
             level: medium
           - model_id: google/gemini-3.1-pro-preview
             openrouter_id: google/gemini-3.1-pro-preview
@@ -1040,19 +1049,19 @@ recommended_defaults:
       model: gpt-6-luna
       level: max
     openai-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     codex:
       model: gpt-6-luna
       level: max
     codex-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     zai-codex:
       model: zai-coding-plan/glm-5.3
       level: max
     zai-codex-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     kilo-zai-codex:
       model: zai-coding-plan/glm-5.3
@@ -1098,25 +1107,25 @@ recommended_defaults:
       model: claude-opus-4-8
       level: max
     openai:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     openai-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: medium
     codex:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     codex-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: medium
     zai-codex:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     zai-codex-critical:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: medium
     kilo-zai-codex:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     google:
       model: gemini-3.1-pro-preview
@@ -1149,7 +1158,7 @@ recommended_defaults:
       model: opencode-go/kimi-k3
       level: high
     openrouter:
-      model: gpt-6.1-sol
+      model: gpt-6.2-sol
       level: low
     z-ai-coding:
       model: zai-coding-plan/glm-5.3

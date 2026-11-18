@@ -488,7 +488,7 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                         self.assertIn(f'model = "{expected_configuration["model"]}"', content)
 
     def test_gpt6_catalog_entries_match_published_metadata(self):
-        """GPT-6 Luna and Sol keep the published IDs, prices, and capabilities."""
+        """GPT-6.2 models keep their published IDs, limits, prices, and capabilities."""
         model_tiers_registry = self.generator.load_registry("model-tiers")
         providers_by_id = {provider["id"]: provider for provider in model_tiers_registry["providers"]}
 
@@ -513,10 +513,21 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                 "capabilities": expected_capabilities,
                 "level": "medium",
             },
-            "gpt-6-sol": {
-                "openrouter_id": "openai/gpt-6-sol",
+            "gpt-6.2-sol": {
+                "openrouter_id": "openai/gpt-6.2-sol",
+                "context": 1050000,
+                "max_output": 128000,
                 "pricing_per_million_tokens": "{ input: 2.00, output: 10.00 }",
+                "coding_index": None,
                 "capabilities": expected_capabilities,
+                "level": "medium",
+            },
+            "gpt-6.2-astra": {
+                "openrouter_id": "openai/gpt-6.2-astra",
+                "context": 1050000,
+                "max_output": 128000,
+                "pricing_per_million_tokens": "{ input: 8.00, output: 40.00 }",
+                "coding_index": None,
                 "level": "medium",
             },
         }
@@ -532,13 +543,77 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                             for key in expected_model_metadata
                         },
                     )
-                    self.assertNotIn("context", catalog_model)
-                    self.assertNotIn("max_output", catalog_model)
+                    if model_id != "gpt-6-luna":
+                        self.assertEqual(1050000, catalog_model["context"])
+                        self.assertEqual(128000, catalog_model["max_output"])
+                    else:
+                        self.assertNotIn("context", catalog_model)
+                        self.assertNotIn("max_output", catalog_model)
                 self.assertEqual(direct_model["openrouter_id"], openrouter_model["openrouter_id"])
         self.assertNotIn("gpt-6-luna-pro", openai_models)
         self.assertNotIn("gpt-6-sol-pro", openai_models)
+        self.assertNotIn("gpt-6-sol", openai_models)
+        self.assertNotIn("gpt-6-astra", openai_models)
         self.assertNotIn("openai/gpt-6-luna-pro", openrouter_models)
         self.assertNotIn("openai/gpt-6-sol-pro", openrouter_models)
+        self.assertNotIn("openai/gpt-6-sol", openrouter_models)
+        self.assertNotIn("openai/gpt-6-astra", openrouter_models)
+
+    def test_recommended_defaults_use_gpt_6_2_sol_instead_of_gpt_6_1_sol(self):
+        """Sol defaults migrate in every approved slot while Luna stays unchanged."""
+        recommended_defaults = self.generator.load_registry("model-tiers")["recommended_defaults"]
+
+        expected_sol_slots = {
+            "senior": ("openai-critical", "codex-critical", "zai-codex-critical"),
+            "lead": (
+                "openai",
+                "openai-critical",
+                "codex",
+                "codex-critical",
+                "zai-codex",
+                "zai-codex-critical",
+                "kilo-zai-codex",
+                "openrouter",
+            ),
+        }
+        for tier, presets in expected_sol_slots.items():
+            for preset in presets:
+                with self.subTest(tier=tier, preset=preset):
+                    self.assertEqual("gpt-6.2-sol", recommended_defaults[tier][preset]["model"])
+
+        all_defaults = [
+            default
+            for tier_defaults in recommended_defaults.values()
+            for default in tier_defaults.values()
+        ]
+        self.assertNotIn("gpt-6.1-sol", [default["model"] for default in all_defaults])
+
+        expected_luna_defaults = {
+            "junior": {
+                "openai": ("gpt-6-luna", "low"),
+                "openai-critical": ("gpt-6-luna", "medium"),
+                "codex": ("gpt-6-luna", "low"),
+                "codex-critical": ("gpt-6-luna", "low"),
+            },
+            "middle": {
+                "openai": ("gpt-6-luna", "medium"),
+                "openai-critical": ("gpt-6-luna", "high"),
+                "codex": ("gpt-6-luna", "medium"),
+                "codex-critical": ("gpt-6-luna", "high"),
+                "openrouter": ("openai/gpt-6-luna", "medium"),
+            },
+            "senior": {
+                "openai": ("gpt-6-luna", "max"),
+                "codex": ("gpt-6-luna", "max"),
+                "openrouter": ("gpt-6-luna", "max"),
+            },
+        }
+        for tier, presets in expected_luna_defaults.items():
+            for preset, expected_configuration in presets.items():
+                with self.subTest(tier=tier, preset=preset):
+                    actual_configuration = recommended_defaults[tier][preset]
+                    self.assertEqual(expected_configuration[0], actual_configuration["model"])
+                    self.assertEqual(expected_configuration[1], actual_configuration["level"])
 
     def test_gpt6_1_sol_catalog_entries_are_lookup_stubs(self):
         """GPT-6.1 Sol remains unverified while its provider IDs are cataloged."""
