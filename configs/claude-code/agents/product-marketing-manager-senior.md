@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "product-marketing-manager-senior"
 description: "senior Product Marketing Manager. Translate product value into positioning, launch messaging, and market-facing readiness."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

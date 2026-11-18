@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Mobile and Desktop Engineer. Build and review app functionality across mobile and desktop native and cross-platform stacks."
 mode: subagent
-model: "opencode-go/moonshotai/kimi-k3"
+model: "opencode-go/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-analyst-senior"
 description: "senior Data Analyst. Turn data into clear analysis, metrics, dashboards, and decisions."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

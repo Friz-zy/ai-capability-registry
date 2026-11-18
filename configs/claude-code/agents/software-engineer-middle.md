@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "software-engineer-middle"
 description: "middle Software Engineer. Implement reliable software changes with clear reasoning, small diffs, tests, and maintainable design."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "security-engineer-senior"
 description: "senior Security Engineer. Identify, explain, and help remediate security risks in authorized systems."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

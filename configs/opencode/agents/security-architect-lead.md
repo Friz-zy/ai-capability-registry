@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Security Architect. Design security architecture, trust boundaries, mitigations, and residual-risk framing."
 mode: subagent
-model: "opencode-go/moonshotai/kimi-k3"
+model: "opencode-go/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

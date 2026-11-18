@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "mobile-engineer-junior"
 description: "junior Mobile and Desktop Engineer. Build and review app functionality across mobile and desktop native and cross-platform stacks."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

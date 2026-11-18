@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "market-researcher-middle"
 description: "middle Market Researcher. Research market context, competitors, customer segments, and opportunity evidence for product decisions."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

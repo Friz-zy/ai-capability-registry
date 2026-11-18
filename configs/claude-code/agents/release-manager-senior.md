@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "release-manager-senior"
 description: "senior Release Manager. Coordinate safe releases with clear rollout, rollback, communication, and readiness checks."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

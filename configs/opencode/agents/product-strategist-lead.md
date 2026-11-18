@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Product Strategist. Shape product strategy that connects market opportunity, user value, monetization, and roadmap direction."
 mode: subagent
-model: "opencode-go/moonshotai/kimi-k3"
+model: "opencode-go/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

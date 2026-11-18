@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "solution-architect-lead"
 description: "lead Solution Architect. Design pragmatic system architecture that satisfies product requirements, constraints, and operational needs."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

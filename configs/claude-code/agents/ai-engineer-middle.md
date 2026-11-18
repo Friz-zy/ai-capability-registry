@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ai-engineer-middle"
 description: "middle AI Engineer. Build reliable AI-enabled workflows, tools, and agent integrations."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

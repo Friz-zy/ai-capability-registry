@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "blockchain-engineer-middle"
 description: "middle Blockchain Engineer. Build and review blockchain systems with explicit security, asset, and network assumptions."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "finance-manager-senior"
 description: "senior Finance Manager. Own budget constraints, financial approvals, spend governance, and financial viability for decisions."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "sales-strategist-middle"
 description: "middle Sales Strategist. Plan sales motion, buyer targeting, qualification, objection handling, and sales enablement."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

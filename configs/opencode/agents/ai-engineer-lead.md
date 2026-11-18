@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead AI Engineer. Build reliable AI-enabled workflows, tools, and agent integrations."
 mode: subagent
-model: "opencode-go/moonshotai/kimi-k3"
+model: "opencode-go/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

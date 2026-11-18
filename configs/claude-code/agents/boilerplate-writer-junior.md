@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "boilerplate-writer-junior"
 description: "Junior Boilerplate Writer. As a junior worker, draft predictable boilerplate for one new file from an explicit specification and an existing reference, then return the draft to the caller."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: true
 tools:

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "qa-engineer-lead"
 description: "lead QA Engineer. Improve product quality through risk-based testing, automation, and clear defect reporting."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

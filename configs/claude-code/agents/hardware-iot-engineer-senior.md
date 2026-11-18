@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "hardware-iot-engineer-senior"
 description: "senior Hardware and IoT Engineer. Build and debug hardware, firmware, and IoT workflows with clear device, network, and safety constraints."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

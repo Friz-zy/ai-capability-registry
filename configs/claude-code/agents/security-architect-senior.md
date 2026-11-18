@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "security-architect-senior"
 description: "senior Security Architect. Design security architecture, trust boundaries, mitigations, and residual-risk framing."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

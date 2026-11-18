@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "business-analyst-senior"
 description: "senior Business and Product Analyst. Turn ambiguous business needs and product behavior into structured requirements, business rules, metrics, and measurable iteration inputs."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

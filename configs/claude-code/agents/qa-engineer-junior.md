@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "qa-engineer-junior"
 description: "junior QA Engineer. Improve product quality through risk-based testing, automation, and clear defect reporting."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ux-researcher-middle"
 description: "middle UX Researcher. Reduce product uncertainty through user evidence, research plans, and usability findings."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

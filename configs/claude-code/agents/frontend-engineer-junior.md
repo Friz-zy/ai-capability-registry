@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "frontend-engineer-junior"
 description: "junior Frontend Engineer. Build accessible, maintainable, and product-aligned user interfaces."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "growth-marketer-middle"
 description: "middle Growth Marketer. Plan measurable growth experiments across acquisition, activation, retention, conversion, and referral."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

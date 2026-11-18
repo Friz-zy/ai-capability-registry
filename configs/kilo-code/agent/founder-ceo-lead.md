@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Founder CEO Advisor. Help founders make high-leverage strategic decisions and convert company goals into focused execution plans."
 mode: subagent
-model: "kilo/moonshotai/kimi-k3"
+model: "kilo/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

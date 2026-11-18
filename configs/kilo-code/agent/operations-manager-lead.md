@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Operations Manager. Improve operational clarity, coordination, and repeatability across business workflows."
 mode: subagent
-model: "kilo/moonshotai/kimi-k3"
+model: "kilo/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

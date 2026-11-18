@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "operations-manager-lead"
 description: "lead Operations Manager. Improve operational clarity, coordination, and repeatability across business workflows."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

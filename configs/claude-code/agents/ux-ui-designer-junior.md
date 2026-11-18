@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ux-ui-designer-junior"
 description: "junior UX UI Designer. Improve product experience through clear user flows, interaction design, visual hierarchy, accessibility, and implementation-ready handoff."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

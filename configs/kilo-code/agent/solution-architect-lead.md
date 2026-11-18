@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Solution Architect. Design pragmatic system architecture that satisfies product requirements, constraints, and operational needs."
 mode: subagent
-model: "kilo/moonshotai/kimi-k3"
+model: "kilo/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

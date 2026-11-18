@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "finops-analyst-senior"
 description: "senior FinOps Analyst. Analyze cloud and infrastructure costs, usage waste, rightsizing opportunities, commitments, and cost governance."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

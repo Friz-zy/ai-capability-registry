@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "operations-manager-middle"
 description: "middle Operations Manager. Improve operational clarity, coordination, and repeatability across business workflows."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

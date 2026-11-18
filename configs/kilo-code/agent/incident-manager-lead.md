@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Incident Manager. Coordinate incident severity, ownership, customer impact, timeline, decisions, response work, and communication cadence."
 mode: subagent
-model: "kilo/moonshotai/kimi-k3"
+model: "kilo/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

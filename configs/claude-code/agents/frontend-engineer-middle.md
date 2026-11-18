@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "frontend-engineer-middle"
 description: "middle Frontend Engineer. Build accessible, maintainable, and product-aligned user interfaces."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

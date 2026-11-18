@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "frontend-engineer-lead"
 description: "lead Frontend Engineer. Build accessible, maintainable, and product-aligned user interfaces."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

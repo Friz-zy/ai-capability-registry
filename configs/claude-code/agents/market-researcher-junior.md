@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "market-researcher-junior"
 description: "junior Market Researcher. Research market context, competitors, customer segments, and opportunity evidence for product decisions."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

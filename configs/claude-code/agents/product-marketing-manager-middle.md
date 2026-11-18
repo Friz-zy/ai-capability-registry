@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "product-marketing-manager-middle"
 description: "middle Product Marketing Manager. Translate product value into positioning, launch messaging, and market-facing readiness."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

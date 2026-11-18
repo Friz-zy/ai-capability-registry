@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "creative-media-producer-junior"
 description: "junior Creative Media Producer. Create and refine media assets with clear constraints, rights awareness, and output-quality checks."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

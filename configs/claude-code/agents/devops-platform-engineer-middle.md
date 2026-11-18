@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "devops-platform-engineer-middle"
 description: "middle DevOps and Platform Engineer. Improve build, deployment, infrastructure, and developer-platform reliability."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

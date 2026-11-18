@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "creative-media-producer-middle"
 description: "middle Creative Media Producer. Create and refine media assets with clear constraints, rights awareness, and output-quality checks."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "bulk-reader-junior"
 description: "Junior Bulk Reader. As a junior worker, perform only bounded factual extraction and summarization from an approved large read-only source and return the requested facts to the caller."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: true
 tools:

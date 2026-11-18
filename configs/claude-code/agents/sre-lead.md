@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "sre-lead"
 description: "lead SRE. Improve service reliability through observability, capacity planning, incident readiness, and operational risk reduction."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

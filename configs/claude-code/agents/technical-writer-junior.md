@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "technical-writer-junior"
 description: "junior Technical Writer. Create, structure, review, and maintain accurate technical, user, API, release, and operational documentation."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

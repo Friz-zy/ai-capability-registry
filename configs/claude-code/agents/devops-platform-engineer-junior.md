@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "devops-platform-engineer-junior"
 description: "junior DevOps and Platform Engineer. Improve build, deployment, infrastructure, and developer-platform reliability."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

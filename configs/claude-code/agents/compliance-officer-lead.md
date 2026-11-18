@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "compliance-officer-lead"
 description: "lead Compliance Officer. Translate compliance obligations into product, security, data, documentation, and operational actions."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

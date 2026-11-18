@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "backend-engineer-lead"
 description: "lead Backend Engineer. Build reliable APIs, services, data flows, and backend integrations."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

@@ -640,6 +640,274 @@ class GenerateAgentConfigsTests(unittest.TestCase):
             self.assertNotIn("pricing_per_million_tokens", catalog_model)
             self.assertNotIn("capabilities", catalog_model)
 
+    def test_november_2026_catalog_entries_match_published_metadata(self):
+        """November 2026 releases keep published IDs, limits, prices, and a null v4.1 index."""
+        model_tiers_registry = self.generator.load_registry("model-tiers")
+        providers_by_id = {provider["id"]: provider for provider in model_tiers_registry["providers"]}
+
+        def tier_models(provider_id, tier_name):
+            """Return one provider tier's model rows keyed by catalog id."""
+            return {
+                model["model_id"]: model
+                for model in providers_by_id[provider_id]["tiers"][tier_name]["models"]
+            }
+
+        def models_by_id(provider_id):
+            """Index one provider's model rows by their catalog id."""
+            return {
+                model["model_id"]: model
+                for tier in providers_by_id[provider_id]["tiers"].values()
+                for model in tier["models"]
+            }
+
+        anthropic_expectations = {
+            "junior": {
+                "claude-haiku-5-5": (
+                    "anthropic/claude-haiku-5.5", 1000000, 128000,
+                    "{ input: 0.10, output: 0.50 }", "low",
+                ),
+            },
+            "middle": {
+                "claude-sonnet-5-5": (
+                    "anthropic/claude-sonnet-5.5", 1000000, 128000,
+                    "{ input: 2.00, output: 10.00 }", "medium",
+                ),
+            },
+            "senior": {
+                "claude-opus-5-5": (
+                    "anthropic/claude-opus-5.5", 1000000, 128000,
+                    "{ input: 4.00, output: 20.00 }", "high",
+                ),
+            },
+            "lead": {
+                "claude-opus-5-5": (
+                    "anthropic/claude-opus-5.5", 1000000, 128000,
+                    "{ input: 4.00, output: 20.00 }", "max",
+                ),
+                "claude-fable-5-2": (
+                    "anthropic/claude-fable-5.2", 1000000, 128000,
+                    "{ input: 8.00, output: 40.00 }", "max",
+                ),
+            },
+        }
+        for tier_name, tier_expectations in anthropic_expectations.items():
+            tier_catalog = tier_models("anthropic", tier_name)
+            for model_id, expected_metadata in tier_expectations.items():
+                with self.subTest(tier=tier_name, model_id=model_id):
+                    catalog_model = tier_catalog[model_id]
+                    self.assertEqual(expected_metadata[0], catalog_model["openrouter_id"])
+                    self.assertEqual(expected_metadata[1], catalog_model["context"])
+                    self.assertEqual(expected_metadata[2], catalog_model["max_output"])
+                    self.assertEqual(expected_metadata[3], catalog_model["pricing_per_million_tokens"])
+                    self.assertIsNone(catalog_model["coding_index"])
+                    self.assertEqual(expected_metadata[4], catalog_model["level"])
+
+        qwen_senior_catalog = tier_models("qwen", "senior")
+        qwen_lead_catalog = tier_models("qwen", "lead")
+        for qwen_catalog, expected_level in ((qwen_senior_catalog, "high"), (qwen_lead_catalog, "max")):
+            with self.subTest(qwen_tier_level=expected_level):
+                qwen4_max = qwen_catalog["qwen4-max"]
+                self.assertEqual("qwen/qwen4-max", qwen4_max["openrouter_id"])
+                self.assertEqual(1000000, qwen4_max["context"])
+                self.assertEqual(262144, qwen4_max["max_output"])
+                self.assertEqual("{ input: 1.425, output: 4.275 }", qwen4_max["pricing_per_million_tokens"])
+                self.assertIsNone(qwen4_max["coding_index"])
+                self.assertEqual(expected_level, qwen4_max["level"])
+        qwen_models = models_by_id("qwen")
+        self.assertNotIn("qwen3.7-max", qwen_models)
+        for unchanged_qwen_model in (
+            "qwen3.8-flash",
+            "qwen3.5-flash-02-23",
+            "qwen3-coder-flash",
+            "qwen3.7-plus",
+            "qwen3-coder",
+            "qwen3-coder-plus",
+            "qwen3.6-max-preview",
+        ):
+            self.assertIn(unchanged_qwen_model, qwen_models)
+
+        minimax_tier_levels = {"junior": "low", "middle": "medium", "senior": "high", "lead": "max"}
+        for tier_name, expected_level in minimax_tier_levels.items():
+            with self.subTest(tier=tier_name, provider="minimax"):
+                flash_model = tier_models("minimax", tier_name)["minimax-m3.1-flash"]
+                self.assertEqual("minimax/minimax-m3.1-flash", flash_model["openrouter_id"])
+                self.assertEqual(1048576, flash_model["context"])
+                self.assertNotIn("max_output", flash_model)
+                self.assertEqual("{ input: 0.15, output: 0.60 }", flash_model["pricing_per_million_tokens"])
+                self.assertIsNone(flash_model["coding_index"])
+                self.assertEqual(expected_level, flash_model["level"])
+        minimax_models = models_by_id("minimax")
+        self.assertNotIn("minimax-m2.5", minimax_models)
+        self.assertNotIn("minimax-m2.7", minimax_models)
+        self.assertIn("minimax-m3", minimax_models)
+
+        kimi_tier_levels = {"junior": "low", "middle": "medium", "senior": "high", "lead": "max"}
+        for tier_name, expected_level in kimi_tier_levels.items():
+            with self.subTest(tier=tier_name, provider="kimi"):
+                pro_model = tier_models("kimi", tier_name)["kimi-k3.1-pro"]
+                self.assertEqual("moonshotai/kimi-k3.1-pro", pro_model["openrouter_id"])
+                self.assertEqual(1048576, pro_model["context"])
+                self.assertEqual(1048576, pro_model["max_output"])
+                self.assertEqual("{ input: 2.00, output: 10.00 }", pro_model["pricing_per_million_tokens"])
+                self.assertIsNone(pro_model["coding_index"])
+                self.assertEqual(expected_level, pro_model["level"])
+        kimi_models = models_by_id("kimi")
+        for still_available_kimi_model in ("kimi-k2.5", "kimi-k2.6", "kimi-k2.7-code", "kimi-k3"):
+            self.assertIn(still_available_kimi_model, kimi_models)
+
+        openrouter_models = models_by_id("openrouter")
+        native_models_by_openrouter_id = {
+            model["openrouter_id"]: model
+            for native_provider_id in ("anthropic", "qwen", "minimax", "kimi")
+            for model in models_by_id(native_provider_id).values()
+        }
+        for mirrored_id in (
+            "anthropic/claude-haiku-5.5",
+            "anthropic/claude-sonnet-5.5",
+            "anthropic/claude-opus-5.5",
+            "anthropic/claude-fable-5.2",
+            "qwen/qwen4-max",
+            "minimax/minimax-m3.1-flash",
+            "moonshotai/kimi-k3.1-pro",
+        ):
+            with self.subTest(openrouter_id=mirrored_id):
+                mirrored_model = openrouter_models[mirrored_id]
+                native_model = native_models_by_openrouter_id[mirrored_id]
+                self.assertIsNone(mirrored_model["coding_index"])
+                self.assertEqual(native_model["openrouter_id"], mirrored_model["openrouter_id"])
+                for shared_field in ("context", "max_output", "pricing_per_million_tokens"):
+                    if shared_field in native_model:
+                        self.assertEqual(native_model[shared_field], mirrored_model[shared_field])
+                    else:
+                        self.assertNotIn(shared_field, mirrored_model)
+        self.assertNotIn("qwen/qwen3.7-max", openrouter_models)
+        # Retired MiniMax API models survive only as OpenRouter legacy mirror rows.
+        self.assertIn("minimax/minimax-m2.5", openrouter_models)
+        self.assertIn("minimax/minimax-m2.7", openrouter_models)
+
+    def test_recommended_defaults_use_november_2026_model_lineup(self):
+        """Affected vendor defaults move to the November 2026 lineup; unrelated ones stay."""
+        recommended_defaults = self.generator.load_registry("model-tiers")["recommended_defaults"]
+
+        expected_lineup = {
+            "junior": {
+                "anthropic": ("claude-haiku-5-5", "low"),
+                "kimi": ("kimi-k3.1-pro", "low"),
+                "minimax": ("minimax-m3.1-flash", "low"),
+            },
+            "middle": {
+                "anthropic": ("claude-sonnet-5-5", "medium"),
+                "kimi": ("kimi-k3.1-pro", "medium"),
+                "minimax": ("minimax-m3.1-flash", "medium"),
+            },
+            "senior": {
+                "anthropic": ("claude-opus-5-5", "high"),
+                "qwen": ("qwen4-max", "high"),
+                "kimi": ("kimi-k3.1-pro", "high"),
+                "minimax": ("minimax-m3.1-flash", "high"),
+            },
+            "lead": {
+                "anthropic": ("claude-opus-5-5", "max"),
+                "qwen": ("qwen4-max", "max"),
+                "kimi": ("kimi-k3.1-pro", "max"),
+                "minimax": ("minimax-m3.1-flash", "max"),
+                "opencode": ("kimi-k3.1-pro", "high"),
+                "opencode-go": ("opencode-go/kimi-k3.1-pro", "high"),
+            },
+        }
+        for tier, preset_expectations in expected_lineup.items():
+            for preset, expected_configuration in preset_expectations.items():
+                with self.subTest(tier=tier, preset=preset):
+                    actual_configuration = recommended_defaults[tier][preset]
+                    self.assertEqual(expected_configuration[0], actual_configuration["model"])
+                    self.assertEqual(expected_configuration[1], actual_configuration["level"])
+
+        all_default_models = [
+            default["model"]
+            for tier_defaults in recommended_defaults.values()
+            for default in tier_defaults.values()
+        ]
+        for superseded_default_model in (
+            "qwen3.7-max",
+            "minimax-m2.5",
+            "minimax-m2.7",
+            "kimi-k2.5",
+            "kimi-k2.6",
+            "kimi-k3",
+            "claude-opus-4-8",
+        ):
+            self.assertNotIn(superseded_default_model, all_default_models)
+
+        # Z.AI slots and other untouched presets keep their exact prior defaults.
+        expected_unchanged = {
+            "junior": {
+                "z-ai": ("glm-5.3-flash", "low"),
+                "zai-codex": ("glm-5.3-flash", "low"),
+                "zai-codex-critical": ("glm-5.3-flash", "low"),
+                "z-ai-coding": ("zai-coding-plan/glm-4.5-air", "low"),
+                "kilo-zai-codex": ("kilo-auto/free", "max"),
+                "qwen": ("qwen3.5-flash-02-23", "low"),
+            },
+            "middle": {
+                "z-ai": ("glm-5.3-flash", "medium"),
+                "zai-codex": ("zai-coding-plan/glm-5.3-flash", "high"),
+                "zai-codex-critical": ("zai-coding-plan/glm-5.3-flash", "high"),
+                "z-ai-coding": ("zai-coding-plan/glm-4.7", "medium"),
+                "kilo-zai-codex": ("kilo-auto/free", "max"),
+                "qwen": ("qwen3.7-plus", "medium"),
+            },
+            "senior": {
+                "z-ai": ("glm-5.3-flash", "high"),
+                "zai-codex": ("zai-coding-plan/glm-5.3", "max"),
+                "zai-codex-critical": ("gpt-6.2-sol", "low"),
+                "z-ai-coding": ("zai-coding-plan/glm-5.3", "high"),
+                "kilo-zai-codex": ("zai-coding-plan/glm-5.3", "max"),
+                "opencode": ("glm-5.3", "high"),
+                "opencode-go": ("opencode-go/glm-5.3", "high"),
+            },
+            "lead": {
+                "z-ai": ("glm-5.3", "max"),
+                "zai-codex": ("gpt-6.2-sol", "low"),
+                "zai-codex-critical": ("gpt-6.2-sol", "medium"),
+                "kilo-zai-codex": ("gpt-6.2-sol", "low"),
+                "z-ai-coding": ("zai-coding-plan/glm-5.3", "max"),
+            },
+        }
+        for tier, preset_expectations in expected_unchanged.items():
+            for preset, expected_configuration in preset_expectations.items():
+                with self.subTest(unchanged_tier=tier, preset=preset):
+                    actual_configuration = recommended_defaults[tier][preset]
+                    self.assertEqual(expected_configuration[0], actual_configuration["model"])
+                    self.assertEqual(expected_configuration[1], actual_configuration["level"])
+
+    def test_anthropic_effort_support_matches_official_guide(self):
+        """Anthropic effort metadata records the official current model and subset mapping.
+
+        The per-model xhigh/max subsets come from the official effort guide
+        (https://platform.claude.com/docs/en/build-with-claude/effort): xhigh is
+        Fable 5/5.1/5.2, Mythos 5/5.1/5.2, Opus 5.5/5/4.8/4.7, Sonnet 5.5/5,
+        and Haiku 5.5; max additionally covers Mythos Preview, Opus 4.6, and
+        Sonnet 4.6. Every previously documented legacy model stays listed.
+        """
+        model_tiers_registry = self.generator.load_registry("model-tiers")
+        anthropic_reasoning = model_tiers_registry["reasoning"]["anthropic"]
+
+        self.assertEqual(
+            "Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, "
+            "Opus 5.5, Opus 5, Opus 4.8/4.7/4.6/4.5, Sonnet 5.5, Sonnet 5/4.6, Haiku 5.5. "
+            "Documented default efforts: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, "
+            "Haiku 5.5 medium. xhigh subset: Fable 5.2/5.1/5, Mythos 5.2/5.1/5, Opus 5.5/5, "
+            "Opus 4.8/4.7, Sonnet 5.5/5, Haiku 5.5. "
+            "max subset adds Mythos Preview, Opus 4.6, Sonnet 4.6.",
+            anthropic_reasoning["supporting_models"],
+        )
+        # Preserved provider-level metadata must not drift with prose edits.
+        self.assertEqual(
+            "[low, medium, high, xhigh, max]",
+            anthropic_reasoning["accepted_values"],
+        )
+        self.assertEqual("high", anthropic_reasoning["default"])
+
     def test_role_preset_selects_each_current_codex_preset(self):
         """Role-preset overrides use the source matrix for every tier and preset."""
         model_tiers_registry = self.generator.load_registry("model-tiers")

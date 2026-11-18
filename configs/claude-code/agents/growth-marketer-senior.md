@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "growth-marketer-senior"
 description: "senior Growth Marketer. Plan measurable growth experiments across acquisition, activation, retention, conversion, and referral."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

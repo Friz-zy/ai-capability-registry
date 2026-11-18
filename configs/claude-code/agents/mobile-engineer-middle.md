@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "mobile-engineer-middle"
 description: "middle Mobile and Desktop Engineer. Build and review app functionality across mobile and desktop native and cross-platform stacks."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

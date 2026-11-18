@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "technical-writer-senior"
 description: "senior Technical Writer. Create, structure, review, and maintain accurate technical, user, API, release, and operational documentation."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

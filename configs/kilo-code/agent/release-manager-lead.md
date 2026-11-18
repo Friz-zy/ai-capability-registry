@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Release Manager. Coordinate safe releases with clear rollout, rollback, communication, and readiness checks."
 mode: subagent
-model: "kilo/moonshotai/kimi-k3"
+model: "kilo/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

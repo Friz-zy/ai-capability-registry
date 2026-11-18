@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "qa-engineer-middle"
 description: "middle QA Engineer. Improve product quality through risk-based testing, automation, and clear defect reporting."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "hardware-iot-engineer-middle"
 description: "middle Hardware and IoT Engineer. Build and debug hardware, firmware, and IoT workflows with clear device, network, and safety constraints."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

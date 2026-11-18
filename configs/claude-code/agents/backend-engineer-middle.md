@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "backend-engineer-middle"
 description: "middle Backend Engineer. Build reliable APIs, services, data flows, and backend integrations."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

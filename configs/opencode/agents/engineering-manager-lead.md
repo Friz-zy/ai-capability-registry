@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 description: "lead Engineering Manager. Improve engineering effectiveness, delivery health, staffing fit, process quality, and cross-functional operating model."
 mode: subagent
-model: "opencode-go/moonshotai/kimi-k3"
+model: "opencode-go/moonshotai/kimi-k3.1-pro"
 variant: "high"
 thinking:
   type: "enabled"

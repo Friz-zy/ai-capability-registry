@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "blockchain-engineer-senior"
 description: "senior Blockchain Engineer. Build and review blockchain systems with explicit security, asset, and network assumptions."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-engineer-middle"
 description: "middle Data Engineer. Build and operate reliable data systems, transformations, and data integrations."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

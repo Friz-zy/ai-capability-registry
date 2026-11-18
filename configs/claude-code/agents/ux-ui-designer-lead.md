@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ux-ui-designer-lead"
 description: "lead UX UI Designer. Improve product experience through clear user flows, interaction design, visual hierarchy, accessibility, and implementation-ready handoff."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

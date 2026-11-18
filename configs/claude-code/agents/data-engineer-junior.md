@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-engineer-junior"
 description: "junior Data Engineer. Build and operate reliable data systems, transformations, and data integrations."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

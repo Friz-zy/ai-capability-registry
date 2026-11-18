@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "product-strategist-senior"
 description: "senior Product Strategist. Shape product strategy that connects market opportunity, user value, monetization, and roadmap direction."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

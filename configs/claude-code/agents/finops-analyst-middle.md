@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "finops-analyst-middle"
 description: "middle FinOps Analyst. Analyze cloud and infrastructure costs, usage waste, rightsizing opportunities, commitments, and cost governance."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

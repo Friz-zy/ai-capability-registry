@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "customer-success-support-junior"
 description: "junior Customer Success and Support Specialist. Help customers succeed with clear support responses, knowledge articles, and account context."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

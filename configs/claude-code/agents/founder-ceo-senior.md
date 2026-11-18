@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "founder-ceo-senior"
 description: "senior Founder CEO Advisor. Help founders make high-leverage strategic decisions and convert company goals into focused execution plans."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

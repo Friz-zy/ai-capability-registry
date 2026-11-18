@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "devops-platform-engineer-senior"
 description: "senior DevOps and Platform Engineer. Improve build, deployment, infrastructure, and developer-platform reliability."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

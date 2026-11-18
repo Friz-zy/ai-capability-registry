@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "engineering-manager-senior"
 description: "senior Engineering Manager. Improve engineering effectiveness, delivery health, staffing fit, process quality, and cross-functional operating model."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

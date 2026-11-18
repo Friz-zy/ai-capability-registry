@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "orchestrator-senior"
 description: "senior Orchestrator. Coordinate workflow execution as the primary agent with a Product Manager facilitator posture, keep scope and state explicit, and delegate specialized or heavy work to assigned subagents."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

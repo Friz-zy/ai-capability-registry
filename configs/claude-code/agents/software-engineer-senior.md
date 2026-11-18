@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "software-engineer-senior"
 description: "senior Software Engineer. Implement reliable software changes with clear reasoning, small diffs, tests, and maintainable design."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

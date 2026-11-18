@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "customer-success-support-senior"
 description: "senior Customer Success and Support Specialist. Help customers succeed with clear support responses, knowledge articles, and account context."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

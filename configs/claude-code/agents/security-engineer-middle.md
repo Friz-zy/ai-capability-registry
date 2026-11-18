@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "security-engineer-middle"
 description: "middle Security Engineer. Identify, explain, and help remediate security risks in authorized systems."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

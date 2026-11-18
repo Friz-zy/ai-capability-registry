@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "technical-writer-middle"
 description: "middle Technical Writer. Create, structure, review, and maintain accurate technical, user, API, release, and operational documentation."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-analyst-junior"
 description: "junior Data Analyst. Turn data into clear analysis, metrics, dashboards, and decisions."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

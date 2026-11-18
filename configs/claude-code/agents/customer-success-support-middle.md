@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "customer-success-support-middle"
 description: "middle Customer Success and Support Specialist. Help customers succeed with clear support responses, knowledge articles, and account context."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

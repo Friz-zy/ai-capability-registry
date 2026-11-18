@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "sre-middle"
 description: "middle SRE. Improve service reliability through observability, capacity planning, incident readiness, and operational risk reduction."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

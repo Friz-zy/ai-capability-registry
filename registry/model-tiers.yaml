@@ -42,6 +42,15 @@ providers:
     tiers:
       junior:
         models:
+          - model_id: claude-haiku-5-5
+            openrouter_id: anthropic/claude-haiku-5.5
+            context: 1000000
+            max_output: 128000
+            # Base price covers prompts up to 100K tokens; above that Haiku 5.5 costs $0.50/$2.50 (not represented).
+            pricing_per_million_tokens: { input: 0.10, output: 0.50 }
+            # Artificial Analysis v5.0.1 score is 36; the v4.1 coding_index remains null.
+            coding_index: null
+            level: low
           - model_id: claude-haiku-4-5
             openrouter_id: anthropic/claude-haiku-4.5
             context: 200000
@@ -51,6 +60,14 @@ providers:
             level: low
       middle:
         models:
+          - model_id: claude-sonnet-5-5
+            openrouter_id: anthropic/claude-sonnet-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 55; the v4.1 coding_index remains null.
+            coding_index: null
+            level: medium
           - model_id: claude-sonnet-4-6
             openrouter_id: anthropic/claude-sonnet-4.6
             context: 1000000
@@ -60,6 +77,14 @@ providers:
             level: medium
       senior:
         models:
+          - model_id: claude-opus-5-5
+            openrouter_id: anthropic/claude-opus-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 4.00, output: 20.00 }
+            # Artificial Analysis v5.0.1 score is 59; the v4.1 coding_index remains null.
+            coding_index: null
+            level: high
           - model_id: claude-opus-4-8
             openrouter_id: anthropic/claude-opus-4.8
             context: 1000000
@@ -69,6 +94,23 @@ providers:
             level: high
       lead:
         models:
+          - model_id: claude-opus-5-5
+            openrouter_id: anthropic/claude-opus-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 4.00, output: 20.00 }
+            # Artificial Analysis v5.0.1 score is 59; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
+          # Lead alternative for demanding reasoning; Opus 5.5 stays the default for price/performance.
+          - model_id: claude-fable-5-2
+            openrouter_id: anthropic/claude-fable-5.2
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 8.00, output: 40.00 }
+            # Artificial Analysis v5.0.1 score is 65; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
           - model_id: claude-sonnet-5
             openrouter_id: anthropic/claude-sonnet-5
             context: 1000000
@@ -363,6 +405,16 @@ providers:
     tiers:
       junior:
         models:
+          - model_id: kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
+            level: low
+          # Legacy row: K2 series remains available to existing users but is planned to retire by end of December 2026.
           - model_id: kimi-k2.5
             openrouter_id: moonshotai/kimi-k2.5
             context: 262144
@@ -372,6 +424,15 @@ providers:
             level: low
       middle:
         models:
+          - model_id: kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
+            level: medium
           - model_id: kimi-k2.6
             openrouter_id: moonshotai/kimi-k2.6
             context: 262144
@@ -388,6 +449,15 @@ providers:
             level: medium
       senior:
         models:
+          - model_id: kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
+            level: high
           - model_id: kimi-k3
             openrouter_id: moonshotai/kimi-k3
             context: 1048576
@@ -397,6 +467,15 @@ providers:
             level: low
       lead:
         models:
+          - model_id: kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
           - model_id: kimi-k3
             openrouter_id: moonshotai/kimi-k3
             context: 1048576
@@ -409,25 +488,36 @@ providers:
     tiers:
       junior:
         models:
-          - model_id: minimax-m2.5
-            openrouter_id: minimax/minimax-m2.5
-            context: 204800
-            max_output: 196608
-            pricing_per_million_tokens: { input: 0.27, output: 0.95 }
+          # MiniMax retired the M2.5/M2.7 API models on 2026-11-18; M3.1 Flash replaces them across tiers.
+          - model_id: minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
             coding_index: null
             level: low
       middle:
         models:
-          - model_id: minimax-m2.7
-            openrouter_id: minimax/minimax-m2.7
-            context: 204800
-            max_output: 131072
-            # Non-promotional endpoint rows conflict (0.25/1.00, 0.30/1.20, 0.60/2.40); temporary promotion excluded.
-            pricing_per_million_tokens: { input: 0.25, output: 1.00 }
-            coding_index: 38
+          - model_id: minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
             level: medium
       senior:
         models:
+          - model_id: minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: high
+          # Retained as a non-default alternative while M3 remains available.
           - model_id: minimax-m3
             openrouter_id: minimax/minimax-m3
             context: 1048576
@@ -437,6 +527,15 @@ providers:
             level: high
       lead:
         models:
+          - model_id: minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
+          # Retained as a non-default alternative while M3 remains available.
           - model_id: minimax-m3
             openrouter_id: minimax/minimax-m3
             context: 1048576
@@ -528,12 +627,15 @@ providers:
             level: medium
       senior:
         models:
-          - model_id: qwen3.7-max
-            openrouter_id: qwen/qwen3.7-max
+          # Released 2026-11-16; maximum output is 262,144 in thinking mode and 131,072 in non-thinking mode.
+          - model_id: qwen4-max
+            openrouter_id: qwen/qwen4-max
             context: 1000000
-            max_output: 65536
-            pricing_per_million_tokens: { input: 1.475, output: 4.425 }
-            coding_index: 46
+            max_output: 262144
+            # OpenRouter Alibaba Cloud Int base price; Alibaba Cloud Studio lists $1.5/$4.5 for the international deployment.
+            pricing_per_million_tokens: { input: 1.425, output: 4.275 }
+            # Artificial Analysis v5.0.1 score is 43; the v4.1 coding_index remains null.
+            coding_index: null
             level: high
           - model_id: qwen3-coder-plus
             openrouter_id: qwen/qwen3-coder-plus
@@ -551,12 +653,15 @@ providers:
             level: high
       lead:
         models:
-          - model_id: qwen3.7-max
-            openrouter_id: qwen/qwen3.7-max
+          # Released 2026-11-16; maximum output is 262,144 in thinking mode and 131,072 in non-thinking mode.
+          - model_id: qwen4-max
+            openrouter_id: qwen/qwen4-max
             context: 1000000
-            max_output: 65536
-            pricing_per_million_tokens: { input: 1.475, output: 4.425 }
-            coding_index: 46
+            max_output: 262144
+            # OpenRouter Alibaba Cloud Int base price; Alibaba Cloud Studio lists $1.5/$4.5 for the international deployment.
+            pricing_per_million_tokens: { input: 1.425, output: 4.275 }
+            # Artificial Analysis v5.0.1 score is 43; the v4.1 coding_index remains null.
+            coding_index: null
             level: max
           - model_id: qwen3-coder-plus
             openrouter_id: qwen/qwen3-coder-plus
@@ -592,6 +697,15 @@ providers:
             pricing_per_million_tokens: { input: 0.20, output: 1.25 }
             coding_index: 38
             level: low
+          - model_id: anthropic/claude-haiku-5.5
+            openrouter_id: anthropic/claude-haiku-5.5
+            context: 1000000
+            max_output: 128000
+            # Base price covers prompts up to 100K tokens; above that Haiku 5.5 costs $0.50/$2.50 (not represented).
+            pricing_per_million_tokens: { input: 0.10, output: 0.50 }
+            # Artificial Analysis v5.0.1 score is 36; the v4.1 coding_index remains null.
+            coding_index: null
+            level: low
           - model_id: anthropic/claude-haiku-4.5
             openrouter_id: anthropic/claude-haiku-4.5
             context: 200000
@@ -606,6 +720,15 @@ providers:
             pricing_per_million_tokens: { input: 0.15, output: 0.50 }
             coding_index: 57
             level: low
+          - model_id: minimax/minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: low
+          # Legacy mirror: MiniMax retired the M2.5 API model on 2026-11-18; third-party OpenRouter routes still serve it.
           - model_id: minimax/minimax-m2.5
             openrouter_id: minimax/minimax-m2.5
             context: 204800
@@ -629,6 +752,14 @@ providers:
             level: low
       middle:
         models:
+          - model_id: anthropic/claude-sonnet-5.5
+            openrouter_id: anthropic/claude-sonnet-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 55; the v4.1 coding_index remains null.
+            coding_index: null
+            level: medium
           - model_id: anthropic/claude-sonnet-4.6
             openrouter_id: anthropic/claude-sonnet-4.6
             context: 1000000
@@ -680,6 +811,15 @@ providers:
             pricing_per_million_tokens: { input: 0.15, output: 0.50 }
             coding_index: 57
             level: medium
+          - model_id: minimax/minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: medium
+          # Legacy mirror: MiniMax retired the M2.7 API model on 2026-11-18; third-party OpenRouter routes still serve it.
           - model_id: minimax/minimax-m2.7
             openrouter_id: minimax/minimax-m2.7
             context: 204800
@@ -717,6 +857,14 @@ providers:
             max_output: 64000
             pricing_per_million_tokens: { input: 2.00, output: 6.00 }
             coding_index: 56
+            level: high
+          - model_id: anthropic/claude-opus-5.5
+            openrouter_id: anthropic/claude-opus-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 4.00, output: 20.00 }
+            # Artificial Analysis v5.0.1 score is 59; the v4.1 coding_index remains null.
+            coding_index: null
             level: high
           - model_id: anthropic/claude-opus-4.8
             openrouter_id: anthropic/claude-opus-4.8
@@ -776,6 +924,14 @@ providers:
             pricing_per_million_tokens: { input: 1.25, output: 2.50 }
             coding_index: 38
             level: high
+          - model_id: minimax/minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: high
           - model_id: minimax/minimax-m3
             openrouter_id: minimax/minimax-m3
             context: 1048576
@@ -783,12 +939,15 @@ providers:
             pricing_per_million_tokens: { input: 0.23, output: 0.96 }
             coding_index: 44
             level: high
-          - model_id: qwen/qwen3.7-max
-            openrouter_id: qwen/qwen3.7-max
+          # Released 2026-11-16; maximum output is 262,144 in thinking mode and 131,072 in non-thinking mode.
+          - model_id: qwen/qwen4-max
+            openrouter_id: qwen/qwen4-max
             context: 1000000
-            max_output: 65536
-            pricing_per_million_tokens: { input: 1.475, output: 4.425 }
-            coding_index: 46
+            max_output: 262144
+            # OpenRouter Alibaba Cloud Int base price; Alibaba Cloud Studio lists $1.5/$4.5 for the international deployment.
+            pricing_per_million_tokens: { input: 1.425, output: 4.275 }
+            # Artificial Analysis v5.0.1 score is 43; the v4.1 coding_index remains null.
+            coding_index: null
             level: high
           - model_id: xiaomi/mimo-v2.5-pro
             openrouter_id: xiaomi/mimo-v2.5-pro
@@ -796,6 +955,15 @@ providers:
             max_output: 131072
             pricing_per_million_tokens: { input: 0.435, output: 0.87 }
             coding_index: 42
+            level: high
+          - model_id: moonshotai/kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
             level: high
           - model_id: moonshotai/kimi-k2.6
             openrouter_id: moonshotai/kimi-k2.6
@@ -806,6 +974,23 @@ providers:
             level: high
       lead:
         models:
+          - model_id: anthropic/claude-opus-5.5
+            openrouter_id: anthropic/claude-opus-5.5
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 4.00, output: 20.00 }
+            # Artificial Analysis v5.0.1 score is 59; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
+          # Lead alternative for demanding reasoning; Opus 5.5 stays the default for price/performance.
+          - model_id: anthropic/claude-fable-5.2
+            openrouter_id: anthropic/claude-fable-5.2
+            context: 1000000
+            max_output: 128000
+            pricing_per_million_tokens: { input: 8.00, output: 40.00 }
+            # Artificial Analysis v5.0.1 score is 65; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
           - model_id: anthropic/claude-sonnet-5
             openrouter_id: anthropic/claude-sonnet-5
             context: 1000000
@@ -896,6 +1081,14 @@ providers:
             pricing_per_million_tokens: { input: 1.25, output: 2.50 }
             coding_index: null
             level: max
+          - model_id: minimax/minimax-m3.1-flash
+            openrouter_id: minimax/minimax-m3.1-flash
+            context: 1048576
+            # MiniMax's own route bills by UTC time-of-day windows; the common $0.15/$0.60 rate is recorded.
+            pricing_per_million_tokens: { input: 0.15, output: 0.60 }
+            # Artificial Analysis v5.0.1 score is 29; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
           - model_id: minimax/minimax-m3
             openrouter_id: minimax/minimax-m3
             context: 1048576
@@ -903,12 +1096,24 @@ providers:
             pricing_per_million_tokens: { input: 0.23, output: 0.96 }
             coding_index: 44
             level: max
-          - model_id: qwen/qwen3.7-max
-            openrouter_id: qwen/qwen3.7-max
+          # Released 2026-11-16; maximum output is 262,144 in thinking mode and 131,072 in non-thinking mode.
+          - model_id: qwen/qwen4-max
+            openrouter_id: qwen/qwen4-max
             context: 1000000
-            max_output: 65536
-            pricing_per_million_tokens: { input: 1.475, output: 4.425 }
-            coding_index: 46
+            max_output: 262144
+            # OpenRouter Alibaba Cloud Int base price; Alibaba Cloud Studio lists $1.5/$4.5 for the international deployment.
+            pricing_per_million_tokens: { input: 1.425, output: 4.275 }
+            # Artificial Analysis v5.0.1 score is 43; the v4.1 coding_index remains null.
+            coding_index: null
+            level: max
+          - model_id: moonshotai/kimi-k3.1-pro
+            openrouter_id: moonshotai/kimi-k3.1-pro
+            context: 1048576
+            # max_completion_tokens defaults to 131,072 and can be raised to the 1,048,576 maximum.
+            max_output: 1048576
+            pricing_per_million_tokens: { input: 2.00, output: 10.00 }
+            # Artificial Analysis v5.0.1 score is 46; the v4.1 coding_index remains null.
+            coding_index: null
             level: max
           - model_id: moonshotai/kimi-k2.6
             openrouter_id: moonshotai/kimi-k2.6
@@ -921,7 +1126,7 @@ providers:
 recommended_defaults:
   junior:
     anthropic:
-      model: claude-haiku-4-5
+      model: claude-haiku-5-5
       level: low
     openai:
       model: gpt-6-luna
@@ -957,10 +1162,10 @@ recommended_defaults:
       model: glm-5.3-flash
       level: low
     kimi:
-      model: kimi-k2.5
+      model: kimi-k3.1-pro
       level: low
     minimax:
-      model: minimax-m2.5
+      model: minimax-m3.1-flash
       level: low
     mimo:
       model: mimo-v2.5
@@ -982,7 +1187,7 @@ recommended_defaults:
       level: low
   middle:
     anthropic:
-      model: claude-sonnet-4-6
+      model: claude-sonnet-5-5
       level: medium
     openai:
       model: gpt-6-luna
@@ -1018,10 +1223,10 @@ recommended_defaults:
       model: glm-5.3-flash
       level: medium
     kimi:
-      model: kimi-k2.6
+      model: kimi-k3.1-pro
       level: medium
     minimax:
-      model: minimax-m2.7
+      model: minimax-m3.1-flash
       level: medium
     mimo:
       model: mimo-v2.5
@@ -1043,7 +1248,7 @@ recommended_defaults:
       level: medium
   senior:
     anthropic:
-      model: claude-opus-4-8
+      model: claude-opus-5-5
       level: high
     openai:
       model: gpt-6-luna
@@ -1079,16 +1284,16 @@ recommended_defaults:
       model: glm-5.3-flash
       level: high
     kimi:
-      model: kimi-k3
-      level: low
+      model: kimi-k3.1-pro
+      level: high
     minimax:
-      model: minimax-m3
+      model: minimax-m3.1-flash
       level: high
     mimo:
       model: mimo-v2.5-pro
       level: high
     qwen:
-      model: qwen3.7-max
+      model: qwen4-max
       level: high
     opencode:
       model: glm-5.3
@@ -1104,7 +1309,7 @@ recommended_defaults:
       level: high
   lead:
     anthropic:
-      model: claude-opus-4-8
+      model: claude-opus-5-5
       level: max
     openai:
       model: gpt-6.2-sol
@@ -1140,22 +1345,22 @@ recommended_defaults:
       model: glm-5.3
       level: max
     kimi:
-      model: kimi-k3
+      model: kimi-k3.1-pro
       level: max
     minimax:
-      model: minimax-m3
+      model: minimax-m3.1-flash
       level: max
     mimo:
       model: mimo-v2.5-pro
       level: max
     qwen:
-      model: qwen3.7-max
+      model: qwen4-max
       level: max
     opencode:
-      model: kimi-k3
+      model: kimi-k3.1-pro
       level: high
     opencode-go:
-      model: opencode-go/kimi-k3
+      model: opencode-go/kimi-k3.1-pro
       level: high
     openrouter:
       model: gpt-6.2-sol
@@ -1182,7 +1387,7 @@ reasoning:
     param_name: "effort (output_config.effort); legacy thinking.budget_tokens"
     accepted_values: [low, medium, high, xhigh, max]
     scope: "per-request (Messages API)"
-    supporting_models: "Fable 5, Mythos 5, Opus 4.8/4.7/4.6/4.5, Sonnet 5/4.6. xhigh subset: Fable 5, Mythos 5, Opus 4.8/4.7, Sonnet 5. max subset adds Opus 4.6, Sonnet 4.6."
+    supporting_models: "Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Opus 4.8/4.7/4.6/4.5, Sonnet 5.5, Sonnet 5/4.6, Haiku 5.5. Documented default efforts: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium. xhigh subset: Fable 5.2/5.1/5, Mythos 5.2/5.1/5, Opus 5.5/5, Opus 4.8/4.7, Sonnet 5.5/5, Haiku 5.5. max subset adds Mythos Preview, Opus 4.6, Sonnet 4.6."
     default: "high"
     max_variant_concept: "max = absolute highest thinking depth (newest models); xhigh = extended long-horizon agentic"
     source_url: "https://platform.claude.com/docs/en/build-with-claude/effort"
@@ -1218,7 +1423,7 @@ reasoning:
     param_name: "enable_thinking (bool); thinking_budget (int)"
     accepted_values: "enable_thinking: [true, false]; thinking_budget: integer token count"
     scope: "per-request (extra_body / DashScope)"
-    supporting_models: "Qwen3.7/3.6/3.5 (default true), Qwen3/Qwen3-VL/Qwen3-Omni (default false), QwQ/-thinking (always-on)"
+    supporting_models: "Qwen4 (thinking default on; reasoning_effort low/high/xhigh, default high), Qwen3.7/3.6/3.5 (default true), Qwen3/Qwen3-VL/Qwen3-Omni (default false), QwQ/-thinking (always-on)"
     default: "enable_thinking: true (3.7/3.6/3.5); false (Qwen3 family)"
     max_variant_concept: "thinking_budget caps tokens; no named max level"
     source_url: "https://docs.qwencloud.com/developer-guides/text-generation/thinking"
@@ -1233,19 +1438,19 @@ reasoning:
     source_url: "https://docs.z.ai/guides/capabilities/thinking"
     notes: "reasoning_effort has no effect unless thinking.type=enabled. zai-coding endpoint preserves thinking by default."
   kimi:
-    param_name: "reasoning_effort (top-level, K3); thinking.type (enabled|disabled) + thinking.keep (null|all) (K2.x)"
-    accepted_values: "reasoning_effort: [low, high, max] (K3); thinking.type: [enabled, disabled]; thinking.keep: [null, all] (K2.x)"
+    param_name: "reasoning_effort (top-level, K3/K3.1 Pro); thinking.type (enabled|disabled) + thinking.keep (null|all) (K2.x)"
+    accepted_values: "reasoning_effort: [low, high, max] (K3/K3.1 Pro); thinking.type: [enabled, disabled]; thinking.keep: [null, all] (K2.x)"
     scope: "per-request"
-    supporting_models: "kimi-k3 (reasoning_effort; thinking always-on); kimi-k2.5 (thinking.type only); k2.6 (type+keep); k2.7-code/k2-thinking always-on"
-    default: "K3: reasoning_effort max; K2.x: thinking.type enabled, keep null"
+    supporting_models: "kimi-k3.1-pro and kimi-k3 (reasoning_effort; thinking always-on); kimi-k2.5 (thinking.type only); k2.6 (type+keep); k2.7-code/k2-thinking always-on"
+    default: "K3.1 Pro/K3: reasoning_effort max; K2.x: thinking.type enabled, keep null"
     max_variant_concept: "K3: max is the highest effort level; K2.x: no multi-level effort, on/off plus preserved thinking only"
     source_url: "https://platform.kimi.ai/docs/guide/use-reasoning-effort"
-    notes: "K3 always thinks; normalized levels map to K3 as low->low, medium/high/xhigh->high, max->max. When migrating from K2.x to K3, drop the thinking config and use top-level reasoning_effort. K2.x: Moonshot rejects both reasoning_effort and thinking together; no multi-level effort control."
+    notes: "K3.1 Pro shares the K3 effort set (low/high/max, no medium; default max). K3 always thinks; normalized levels map to K3 as low->low, medium/high/xhigh->high, max->max. When migrating from K2.x to K3, drop the thinking config and use top-level reasoning_effort. K2.x: Moonshot rejects both reasoning_effort and thinking together; no multi-level effort control. K2 series remains available to existing users but is planned to retire by end of December 2026."
   minimax:
     param_name: "thinking.type (adaptive|disabled) [Chat Completions]; reasoning.effort (none|minimal|low|medium|high) [Responses API, M3]"
     accepted_values: "thinking.type: [adaptive, disabled]; reasoning.effort: [none, minimal, low, medium, high]"
     scope: "per-request"
-    supporting_models: "MiniMax-M3 (full thinking.type control); M2.x always-on thinking"
+    supporting_models: "MiniMax-M3.1 Flash (tunable thinking depth); MiniMax-M3 (full thinking.type control); M2.x always-on thinking (retired 2026-11-18)"
     default: "thinking adaptive (on); Responses reasoning off (effort none)"
     max_variant_concept: "No depth tuning; reasoning effectively binary on/off"
     source_url: "https://platform.minimax.io/docs/api-reference/text-openai-api"

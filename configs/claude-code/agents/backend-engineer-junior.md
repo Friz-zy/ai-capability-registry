@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "backend-engineer-junior"
 description: "junior Backend Engineer. Build reliable APIs, services, data flows, and backend integrations."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

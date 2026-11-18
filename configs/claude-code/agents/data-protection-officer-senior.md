@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-protection-officer-senior"
 description: "senior Data Protection Officer. Evaluate privacy obligations, personal data processing, retention, consent, and data subject impact."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

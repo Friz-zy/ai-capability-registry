@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "hr-manager-lead"
 description: "lead HR Manager. Own HR process constraints, interview governance, employment process requirements, and people-operation risk controls."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

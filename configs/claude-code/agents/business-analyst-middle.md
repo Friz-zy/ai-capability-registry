@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "business-analyst-middle"
 description: "middle Business and Product Analyst. Turn ambiguous business needs and product behavior into structured requirements, business rules, metrics, and measurable iteration inputs."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

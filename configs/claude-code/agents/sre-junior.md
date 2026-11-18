@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "sre-junior"
 description: "junior SRE. Improve service reliability through observability, capacity planning, incident readiness, and operational risk reduction."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

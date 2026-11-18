@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "creative-media-producer-senior"
 description: "senior Creative Media Producer. Create and refine media assets with clear constraints, rights awareness, and output-quality checks."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

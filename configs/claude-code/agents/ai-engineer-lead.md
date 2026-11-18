@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ai-engineer-lead"
 description: "lead AI Engineer. Build reliable AI-enabled workflows, tools, and agent integrations."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

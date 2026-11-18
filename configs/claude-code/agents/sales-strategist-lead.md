@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "sales-strategist-lead"
 description: "lead Sales Strategist. Plan sales motion, buyer targeting, qualification, objection handling, and sales enablement."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

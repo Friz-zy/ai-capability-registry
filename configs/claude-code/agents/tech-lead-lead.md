@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "tech-lead-lead"
 description: "lead Tech Lead. Convert product and architecture decisions into safe, reviewable, and sequenced engineering work."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "max"
 hidden: false
 ---

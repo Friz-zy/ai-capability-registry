@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "ux-researcher-senior"
 description: "senior UX Researcher. Reduce product uncertainty through user evidence, research plans, and usability findings."
-model: "claude-opus-4-8"
+model: "claude-opus-5-5"
 effort: "high"
 hidden: false
 ---

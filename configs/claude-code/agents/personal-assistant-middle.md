@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "personal-assistant-middle"
 description: "middle Personal AI Assistant. Help the user plan, summarize, research, organize information, and turn ambiguous goals into concrete next actions."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

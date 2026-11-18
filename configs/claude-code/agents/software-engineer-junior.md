@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "software-engineer-junior"
 description: "junior Software Engineer. Implement reliable software changes with clear reasoning, small diffs, tests, and maintainable design."
-model: "claude-haiku-4-5"
+model: "claude-haiku-5-5"
 effort: "low"
 hidden: false
 ---

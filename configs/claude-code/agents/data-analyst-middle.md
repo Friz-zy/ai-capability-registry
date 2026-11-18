@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "data-analyst-middle"
 description: "middle Data Analyst. Turn data into clear analysis, metrics, dashboards, and decisions."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---

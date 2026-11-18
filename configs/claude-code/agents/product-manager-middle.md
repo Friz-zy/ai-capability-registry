@@ -2,7 +2,7 @@
 generated_by: "scripts/generate-agent-configs.py"
 name: "product-manager-middle"
 description: "middle Product Manager. Turn user needs and company strategy into clear product decisions, specs, and measurable outcomes."
-model: "claude-sonnet-4-6"
+model: "claude-sonnet-5-5"
 effort: "medium"
 hidden: false
 ---
