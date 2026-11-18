@@ -10,6 +10,8 @@ Skills may be agent-native or registry-indexed. Treat both as one capability poo
 
 If a prompt, role file, or parent handoff provides a registry role, task, or explicit skill catalog path, use only that assigned capability scope. Do not reselect workflow, role, or task. Read the assigned role catalog first; read the task catalog only when a task id or task catalog path is explicit.
 
+If a parent handoff already assigns a canonical skill name/path, use that exact `SKILL.md` directly and bypass all discovery; this takes precedence over the role catalog read above. The `skills=none` receipt value remains governed by the unchanged orchestrator rule.
+
 If no registry role, task, or catalog path is assigned, read `skills/routing.md` only to select relevant skills. This does not change assigned role, workflow, parent instructions, expected outputs, or handoff scope.
 
 ## Skill Selection Protocol

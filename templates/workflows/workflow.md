@@ -6,7 +6,7 @@
 2. Read `routing.md` when no workflow is already assigned, then match by task first, then role, category, and tags.
 3. Read only the selected workflow markdown guide and YAML manifest.
 4. Follow the workflow instructions.
-5. Delegate each stage to subagents assigned a role selected from the role catalog in `../roles/roles.md`; do not list the `../roles/` directory to discover roles. Include expected outputs, acceptance criteria, and handoff instructions; each subagent MUST read `../roles/<role-id>.md`, assume that role, and follow its instructions.
+5. Delegate each stage to subagents assigned a role selected from the role catalog in `../roles/roles.md`; do not list the `../roles/` directory to discover roles. Include goal, scope/bounds, expected outputs, acceptance criteria, assigned canonical skill reference(s) or an explicit justified none, and required checks; each subagent MUST read `../roles/<role-id>.md`, assume that role, and follow its instructions.
 6. Validate gates before advancing, request targeted revisions when needed, and resolve role conflicts through the YAML manifest.
 7. Communicate with the user, including needed clarifications and consolidated results.
 8. If no workflow applies, follow the no-workflow fallback below.

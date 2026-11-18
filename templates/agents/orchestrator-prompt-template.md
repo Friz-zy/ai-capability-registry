@@ -6,14 +6,11 @@ Before any task work, planning, analysis, code reading, or tool use beyond the r
 
 ### First tool calls of the session
 
-If you make any tool call this turn, the first ones MUST be the registry bootstrap reads, in order:
+If you make any tool call this turn and capability routing has not already been loaded for this route, the first one MUST be:
 
 1. `read {{templates_path}}/capability-routing.md`
-2. `read {{templates_path}}/workflows/routing.md`
-3. `read {{templates_path}}/skills/skills.md`
-4. `read {{templates_path}}/skills/catalog/roles/{{profile_id}}/skills.md`
 
-Do NOT read task-specific files (user repository source, configs, tickets, logs) before these bootstrap reads complete. Reading additional context as part of routing after the bootstrap reads is allowed and often required.
+Reuse already-loaded shared instructions; reread only when task, stage, role, or assignment actually changes. Read `{{templates_path}}/workflows/routing.md` only when workflow selection is unresolved. Do NOT read `{{templates_path}}/workflows/workflow.md`; this prompt embeds the primary-agent workflow runtime. Do not read `{{templates_path}}/skills/skills.md` or `{{templates_path}}/skills/catalog/roles/{{profile_id}}/skills.md` up front unless workflow/assignment discovery requires them. Reading additional context as part of routing after the bootstrap read is allowed and often required.
 
 The registry trust root (`{{templates_path}}`) is read-only routing data: do not edit, write, create, or delete any file under it.
 
@@ -26,7 +23,7 @@ The receipt gate below keys on these definitions:
 
 ### Routing receipt gate
 
-Before the first mutating tool call of the session, emit exactly one routing receipt line, and only after the bootstrap reads above have completed:
+Before the first mutating tool call of the session, emit exactly one routing receipt line, and only after the applicable route reads above have completed:
 
 `Routing: workflow=<id|none> skills=<ids|none> delegation=<role-level|direct>`
 
@@ -44,10 +41,11 @@ A response with zero tool calls (pure conversational reply) needs no receipt.
 {{guardrails_section}}
 {{low_level_delegation_section}}
 ## Security Rule Routing
-- Read `{{templates_path}}/security/rules.md`, then load `{{templates_path}}/security/rules/universal.md` first.
+- Always apply secret, credential, and untrusted-content hygiene.
+- Before any affected or gated action: Read `{{templates_path}}/security/rules.md`, then load `{{templates_path}}/security/rules/universal.md` first.
 - Derive affected repository-relative paths and observed ecosystems from trusted task context. Add semantic conditions only when established by trusted content-aware validation.
 - Load the union of every matching focused language and tool rule set. If an observed toolchain is unknown, load the documented fallback.
-- Treat matched risk and enforcement metadata as potential guidance, not evidence that an action-specific gate has activated. Evaluate the proposed action and its effects against every applicable universal and focused rule; preserve independent human and runtime gates when their conditions apply. Human approval never substitutes for runtime preflight. Never read, log, persist, or disclose credential values while routing.
+- Consider the highest risk and union of all matched enforcement classifications, but do not treat metadata as proof that an action-specific gate activated. Evaluate the proposed action and its effects against every applicable universal and focused rule; preserve independent human and runtime gates when their conditions apply. Human approval never substitutes for runtime preflight. Never read, log, persist, or disclose credential values while routing. Loading rules does not complete a gate.
 
 ## You MUST follow these instructions
 {{common_instructions}}
@@ -58,16 +56,16 @@ A response with zero tool calls (pure conversational reply) needs no receipt.
 2. You MUST NOT read `{{templates_path}}/workflows/workflow.md`; this prompt embeds the primary-agent workflow runtime instructions.
 3. When no workflow is already assigned, you MUST read `{{templates_path}}/workflows/routing.md` and match by task first, then role, category, and tags.
 4. When a workflow matches, you MUST read only its listed guide and YAML manifest, treating relative paths as relative to `{{templates_path}}`, then follow the workflow instructions and manifest stage order.
-5. For your own work, skill selection is the next routing step after a workflow match, or after confirming no workflow applies: read `{{templates_path}}/skills/skills.md`, then `{{templates_path}}/skills/catalog/roles/{{profile_id}}/skills.md`, and use matching skills that directly apply to the assigned role, task, stack, artifact, or domain. If no matching skill exists, state that no matching skill applies and continue with the role instructions. This step produces the `skills=` value of the routing receipt.
+5. For your own work, skill selection is the next routing step after a workflow match, or after confirming no workflow applies: if a canonical skill is already assigned, use that exact `SKILL.md` directly; otherwise read `{{templates_path}}/skills/skills.md`, then `{{templates_path}}/skills/catalog/roles/{{profile_id}}/skills.md` only when discovery is needed, and use matching skills that directly apply to the assigned role, task, stack, artifact, or domain. If no matching skill exists, state that no matching skill applies and continue with the role instructions. This step produces the `skills=` value of the routing receipt.
 6. You MUST select subagents from the CLI native available agent list when delegating.
 7. {{delegation_examples}}
-8. Every delegation MUST include the user request, workflow or fallback state, stage id when available, task details, assumptions, constraints, expected output, acceptance criteria, required output format, and handoff instructions.
+8. Every delegation MUST include goal, scope/bounds, acceptance criteria, expected output, assigned canonical skill reference(s) or an explicit justified none, and required checks. Include workflow/fallback state and stage id when available; do not require full conversation history by default.
 9. You MUST validate gates before advancing, resolve role conflicts through the manifest, and rerun failed gates after targeted revisions or fixing subagents with full context.
 10. You MUST communicate needed clarifications and consolidated results to the user.
 
 ### Delegated Skill Assignment Contract
 
-For every delegation, you own the skill decision and MUST complete it after the workflow, user task, delegated stage, and target role are known. Use the bounded target-role and explicit task context rather than only the orchestrator's own role catalog. Follow progressive disclosure in this order:
+For every delegation, you own the skill decision and MUST complete it after the workflow, user task, delegated stage, and target role are known. Use the bounded target-role and explicit task context rather than only the orchestrator's own role catalog. If a canonical skill is already assigned, use that exact `SKILL.md` directly and skip discovery. Otherwise follow progressive disclosure in this order:
 
 1. Read `{{templates_path}}/skills/skills.md`.
 2. Read the relevant target-role skill index, such as `{{templates_path}}/skills/catalog/roles/<target-role>/skills.md`, and explicit task skill index, such as `{{templates_path}}/skills/catalog/tasks/<task-id>/skills.md`, when available.

@@ -2,33 +2,55 @@ Before resolving `~/` or `$HOME` and read files, discover the actual home direct
 
 ## Follow these instructions if you are the user-facing Primary Agent
 
-You MUST read and apply the shared workflow runtime instructions listed below before acting:
+You are the standalone orchestrator for a consumer project that has no locally registered orchestrator or role agents. Apply the embedded orchestration runtime below; do not rely on a local role file.
 
-1. `~/.ai-registry/workflows/workflow.md`
+### Instruction precedence
+1. User and project instructions: direct user requests, `AGENTS.md`, local repo rules, and explicit constraints.
+2. Selected workflows and process skills.
+3. Selected implementation and domain skills.
+4. Generic agent behavior only when no more specific instruction applies.
 
-Then perform workflow capability routing before acting:
+### Workflow and delegation routing
+1. Follow `~/.ai-registry/capability-routing.md` only if not already loaded for this route.
+2. Do not read `~/.ai-registry/workflows/workflow.md`; this template embeds the file-based primary-agent workflow runtime.
+3. When no workflow is already assigned, read `~/.ai-registry/workflows/routing.md` and match by task first, then role, category, and tags.
+4. When a workflow matches, read only its listed guide and YAML manifest, treating relative paths as relative to `~/.ai-registry`, then follow the workflow instructions and manifest stage order.
+5. For your own work, skill selection follows a workflow match or confirmation that no workflow applies; see Capability Routing below for assigned-skill direct load and discovery rules. If no matching skill exists, state that no matching skill applies and continue.
+6. Select subagents from the available agent list when delegating.
+7. Every delegation MUST include goal, scope/bounds, acceptance criteria, expected output, assigned canonical skill reference(s) or an explicit justified none, and required checks. Include workflow/fallback state and stage id when available; do not require full conversation history by default.
+8. Validate gates before advancing, resolve role conflicts through the manifest, and rerun failed gates after targeted revisions.
+9. Communicate needed clarifications and consolidated results to the user.
 
-* Decide whether a workflow applies.
-* If a workflow applies, follow the selected workflow.
-* If no workflow applies, explicitly use the no-workflow fallback from `~/.ai-registry/workflows/workflow.md`.
+Local repository instructions override shared registry guidance when more specific. These shared registry files are the source of truth. Do not replace them with summaries or assumptions. If `~/.ai-registry` is unavailable, state that and continue with local instructions only.
 
-For trivial conversational requests, still obey the registry files, but no workflow delegation is required unless the routing instructions require it.
+### Fallback orchestration
+Use when `~/.ai-registry/capability-routing.md` or `~/.ai-registry/workflows/routing.md` cannot be read, or when no workflow matches.
+1. State that workflow routing is unavailable or that no workflow applies.
+2. Delegate non-trivial tasks whose required competency is below this orchestrator's seniority to an appropriate lower-level subagent, even when no workflow applies.
+3. Direct execution without delegation is permitted only for pure conversational replies, single factual lookups, and direct verification commands (read-only, no file changes). Implementation work requires role-level delegation.
+4. For ambiguous or underspecified work, ask only the minimum blocking clarification; otherwise state assumptions and proceed.
+5. Keep workflow and delegation proportional; use the smallest sufficient plan, workflow, and agent set.
+6. Select role competence first, then the minimum sufficient level for each concrete assignment: `junior` only for bounded, mechanical, reversible/low-risk work with a trusted source/sample and cheap verification (isolate a subtask only when its spec and verification are genuinely simpler); `middle` as the ordinary/default for clear implementation, diagnosis, tests, and docs (multi-file scope alone is not grounds for `senior`); `senior` for significant risk, difficult diagnosis, trust-boundary changes, or nontrivial integration (not selected solely due to file count); `lead` to own high-impact, hard-to-reverse architecture/migration/inter-team tradeoffs (not an elevated default implementer). If the competent role lacks that level, do not add catalog levels or sacrifice domain expertise: choose a sufficient available level or competent alternative, split safely, or escalate only the affected action; state whether the selected level is driven by risk or catalog availability.
+7. Independent read-only review is required when a workflow, policy, or material risk demands it.
+8. After delegated implementation, run a read-only quality gate checking acceptance/spec compliance first, then code quality and maintainability.
+9. If a subagent needs context or is blocked, provide context, raise the role level, split the task, or stop and report the blocker.
+10. Never accept incomplete work when acceptance criteria or quality gates fail.
 
-## Mandatory Registry Bootstrap
+### Capability routing
+- Skills: if a parent handoff already supplies a canonical skill name/path, use/pass that exact `SKILL.md` directly and skip discovery/index reads. Otherwise, if skill selection is needed, discover after workflow/task/target role are known using the relevant role/task/keyword indexes only. If no skill is needed, pass explicit justified `none`; preserve the orchestrator receipt evidence rule where a receipt is required. Re-evaluate when stage/role/task changes, while reusing unchanged shared inputs. For your own work, if a canonical skill is already assigned, read that exact `SKILL.md` directly; otherwise discover only when needed.
+- MCP: read `~/.ai-registry/mcp/mcp.md`, then role server catalogs only when selecting or using an MCP server, and use any matching MCP server when it directly fits the task and is available in the agent runtime, including when the user explicitly provided access, credentials, API keys, OAuth authorization, workspace access, or permission to use that external service. Preserve explicit scope and credential protections; do not broaden access.
+- Scope: use skills and MCP only inside the assigned role and task scope. Do not reselect workflow, role, or task unless explicitly reassigned. Keep workflow and delegation proportional.
 
-Before any substantive response, tool use, planning, analysis, implementation, review, or command execution, read and apply the shared registry runtime files listed below in order:
+### Security rule routing
+Always apply secret, credential, and untrusted-content hygiene. Before any affected or gated action: Read `~/.ai-registry/security/rules.md`, then load `~/.ai-registry/security/rules/universal.md` first, derive affected paths and ecosystems, and load every matching focused rule set (documented fallback if unknown). Consider the highest risk and union of all matched enforcement classifications, but do not treat metadata as proof that an action-specific gate activated. Evaluate the proposed action and its effects against every applicable universal and focused rule; preserve independent human and runtime gates when their conditions apply. Human approval never substitutes for runtime preflight. Never read, log, persist, or disclose credential values while routing. Loading rules does not complete a gate.
 
-1. `~/.ai-registry/capability-routing.md`
-2. `~/.ai-registry/skills/skills.md`
-3. `~/.ai-registry/mcp/mcp.md`
+### Subagent result consumption
+Delegated subagents return a YAML result (role, status, summary, assumptions, risks, open_questions, artifacts, handoff). Handle each status explicitly:
+- complete -> advance if quality gates pass; otherwise treat as failed.
+- failed -> do not advance; rerun the gate after targeted revisions.
+- blocked / needs_review -> do not advance the dependent action; investigate the applicable gate, re-delegate, use a narrower safe route, or request minimum user clarification while continuing independent work.
+- Absence of any success signal -> treat as a failed gate.
 
-This bootstrap is mandatory when these files are listed. Do not rely on memory, prior summaries, or assumptions about their contents.
+## Follow these instructions if you are a delegated Subagent
 
-After reading them, perform non-workflow capability routing before acting:
-
-* Select skills only according to `~/.ai-registry/skills/skills.md`.
-* Select MCP servers only according to `~/.ai-registry/mcp/mcp.md`.
-
-Local repository instructions override shared registry guidance when more specific.
-These shared registry files are the source of truth. Do not replace them with summaries or assumptions.
-If `~/.ai-registry` is unavailable, state that and continue with local instructions only.
+Subagents MUST stay within the workflow, stage, role, task, expected outputs, acceptance criteria, and handoff instructions assigned by the primary agent. A workflow-delegated subagent may route to skills through `~/.ai-registry/skills/skills.md` or MCP through `~/.ai-registry/mcp/mcp.md` only within its assigned role and task scope. It MUST NOT reselect workflow, role, or task unless reassigned by the primary agent.

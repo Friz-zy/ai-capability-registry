@@ -155,7 +155,7 @@ Use `AGENTS.full-registry.md.template` to connect another repository to a shared
 cp ~/.ai-registry/AGENTS.full-registry.md.template /path/to/project/AGENTS.md
 ```
 
-The full-registry template is intentionally only a bootloader. It tells agents to read and follow `capability-routing.md`, start with `workflows/workflow.md`, use `workflows/routing.md` only when workflow selection is needed, load workflow-selected roles from `roles/`, then let those roles route to skills and MCP only when needed. More specific local repository instructions still override shared guidance.
+The full-registry template embeds a standalone orchestrator route for consumer projects that have no locally registered orchestrator or role agents. It preserves local instruction precedence, no-workflow fallback, stage and role delegation through the shared registry, skill and MCP discovery rules, and unavailable-registry behavior. It is not only a bootloader, and it does not paste a harness-specific receipt or bootstrap. More specific local repository instructions still override shared guidance.
 
 Root templates are available for narrower setups:
 
