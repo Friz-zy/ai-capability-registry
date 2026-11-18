@@ -39,6 +39,8 @@ DEFAULT_MODEL_PREFIXES: dict[str, str] = {
     "opencode": "opencode-go",
 }
 
+KILO_NATIVE_MODEL_NAMESPACE = "kilo-auto/"
+
 DEFAULT_PRESETS: dict[str, str] = {
     "codex": "openai",
     "claude-code": "anthropic",
@@ -622,7 +624,7 @@ def rendered_model_id(
     model_id: str,
     model_prefix: str,
     profile_id: str,
-    force_provider_qualified: bool = False,
+    cli_id: str,
 ) -> str:
     """Resolve the final model id written to generated agent configs.
 
@@ -631,15 +633,17 @@ def rendered_model_id(
         model_id: Model id from recommended defaults.
         model_prefix: Normalized outer provider prefix.
         profile_id: Profile id used for precise errors.
-        force_provider_qualified: Whether to keep the native model provider
-            even when the outer prefix is disabled.
+        cli_id: Target CLI, used to resolve its native namespaces.
 
     Returns:
         Raw model id, native ``provider/model``, or outer
         ``prefix/provider/model`` according to CLI needs.
     """
     if not model_prefix:
-        if force_provider_qualified:
+        if cli_id == "kilo-code" and model_id.startswith(KILO_NATIVE_MODEL_NAMESPACE):
+            # Auto models are served by Kilo, not by a direct subscription provider.
+            return prefixed_model_id(model_id, "kilo")
+        if cli_id in DEFAULT_MODEL_PREFIXES:
             return provider_qualified_model(model_tiers_registry, model_id, profile_id)
         return model_id
     qualified_model_id = provider_qualified_model(model_tiers_registry, model_id, profile_id)
@@ -1999,7 +2003,7 @@ def generate_agent_configs(
                 bare_model_id,
                 model_prefix,
                 profile_id,
-                cli_id in DEFAULT_MODEL_PREFIXES,
+                cli_id,
             )
         prompt = render_role_prompt(
             profile,
@@ -2053,7 +2057,7 @@ def generate_agent_configs(
             primary_bare_model_id,
             model_prefix,
             primary_profile_id,
-            cli_id in DEFAULT_MODEL_PREFIXES,
+            cli_id,
         )
         # Codex exposes reasoning as a global/profile setting only. Emit it for the
         # primary config when the primary model is a direct OpenAI model (native openai

@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -454,7 +455,7 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                         str(expected_configuration["model"]),
                         options["model_prefix"],
                         worker_id,
-                        cli_id in self.generator.DEFAULT_MODEL_PREFIXES,
+                        cli_id,
                     )
                     content = self.agent_content(
                         cli_id,
@@ -696,7 +697,7 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                             expected_model,
                             model_prefix,
                             str(backend_profile["id"]),
-                            cli_id in self.generator.DEFAULT_MODEL_PREFIXES,
+                            cli_id,
                         )
                         self.assertIn(f'model: "{rendered_model}"', content)
                         provider_id = self.generator.native_reasoning_provider(
@@ -713,6 +714,62 @@ class GenerateAgentConfigsTests(unittest.TestCase):
                             )
                         else:
                             self.assertNotIn("variant:", content)
+
+    def test_rendered_kilo_auto_namespace_is_cli_specific(self):
+        """Only Kilo Code adds its native namespace when the outer prefix is empty."""
+        model_tiers_registry = self.generator.load_registry("model-tiers")
+        for cli_id, prefix, model_id, expected in (
+            ("kilo-code", "", "kilo-auto/free", "kilo/kilo-auto/free"),
+            ("kilo-code", "", "kilo/kilo-auto/free", "kilo/kilo-auto/free"),
+            ("kilo-code", "kilo", "kilo-auto/free", "kilo/kilo-auto/free"),
+            ("kilo-code", "custom", "kilo-auto/free", "custom/kilo-auto/free"),
+            ("kilo-code", "", "zai-coding-plan/glm-5.3", "zai-coding-plan/glm-5.3"),
+            ("kilo-code", "", "zai-coding-plan/glm-5.3-flash", "zai-coding-plan/glm-5.3-flash"),
+            ("kilo-code", "", "gpt-6.2-sol", "openai/gpt-6.2-sol"),
+            ("opencode", "", "kilo-auto/free", "kilo-auto/free"),
+            ("codex", "", "kilo-auto/free", "kilo-auto/free"),
+        ):
+            with self.subTest(cli_id=cli_id, prefix=prefix, model_id=model_id):
+                self.assertEqual(
+                    self.generator.rendered_model_id(
+                        model_tiers_registry, model_id, prefix, "backend-engineer", cli_id
+                    ),
+                    expected,
+                )
+
+    def test_mixed_kilo_presets_with_empty_model_prefix(self):
+        """Keep Kilo Auto Free namespaced without wrapping direct subscription models."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            subprocess.run(
+                [
+                    sys.executable, "scripts/generate-agent-configs.py",
+                    "--cli", "kilo-code", "--preset", "kilo-zai-codex", "--model-prefix", "",
+                    "--role-preset", "orchestrator=zai-codex",
+                    "--role-preset",
+                    "*-architect,founder-ceo,product-strategist,tech-lead,security-engineer,"
+                    "data-protection-officer,compliance-officer,finance-manager,release-manager,"
+                    "incident-manager,blockchain-engineer=zai-codex-critical",
+                    "--output", temporary_directory, "--templates-path", str(ROOT),
+                ],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            models = set()
+            for path in (Path(temporary_directory) / "agent").glob("*.md"):
+                frontmatter = path.read_text(encoding="utf-8").split("---", 2)[1]
+                model = re.search(r'^model: "([^"]+)"$', frontmatter, re.MULTILINE)
+                if model:
+                    models.add(model[1])
+                    if model[1] == "kilo/kilo-auto/free":
+                        self.assertNotRegex(frontmatter, r"(?m)^\s*(variant|providerOptions):")
+            self.assertEqual(models, {
+                "kilo/kilo-auto/free",
+                "zai-coding-plan/glm-5.3",
+                "zai-coding-plan/glm-5.3-flash",
+                "openai/gpt-6.2-sol",
+            })
 
     def test_kilo_zai_codex_auto_free_junior_middle_emit_no_reasoning_options(self):
         """Auto Free junior and middle agents keep the bare rendered id without reasoning fields.
