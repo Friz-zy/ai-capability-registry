@@ -1,6 +1,6 @@
 id: technical-debt-refactoring
 name: Technical Debt Refactoring Workflow
-description: Workflow for inventorying technical debt, planning behavior-preserving refactoring, validating regression risk, and releasing safely.
+description: Workflow for inventorying technical debt, planning behavior-preserving refactoring, validating regression risk, and releasing safely. Produces plans and verification evidence requirements; plan-only requests end at Validation & Release stage. Actual implementation/verification, if requested, is performed in the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app as product context warrants), carrying the refactoring artifacts produced here.
 entry_conditions:
   - User wants refactoring, technical debt reduction, modernization, cleanup, or maintainability improvement.
   - Observable behavior should be preserved unless explicitly changed.
@@ -23,7 +23,7 @@ conflict_resolution:
 stages:
   - id: debt_inventory
     name: Debt Inventory
-    coordinator_goal: Identify debt items, affected modules, behavior contract, and business or engineering risk.
+    coordinator_goal: Identify debt items, affected modules, behavior contract, and business or engineering risk. Produce specification for refactoring.
     roles:
       - tech-lead
       - solution-architect
@@ -36,16 +36,20 @@ stages:
       - affected_modules
       - behavior_preservation_contract
       - risk_analysis
+      - refactoring_spec
+      - success_metrics
+      - out_of_scope
     acceptance_criteria:
       - Debt items and affected modules are explicit.
       - Behavior-preservation expectations are documented.
       - Risks and non-goals are listed.
+      - Refactoring specification has testable acceptance criteria.
     gate:
       type: approval_required
       by: coordinator
   - id: refactoring_plan
     name: Refactoring Plan
-    coordinator_goal: Design a small, reviewable, reversible refactoring plan with dependencies and migration notes.
+    coordinator_goal: Design a small, reviewable, reversible refactoring plan with dependencies and migration notes. Produce implementation plan traceable to spec.
     roles:
       - tech-lead
       - backend-engineer
@@ -56,21 +60,24 @@ stages:
       - debt_inventory
       - affected_modules
       - behavior_preservation_contract
+      - refactoring_spec
     outputs:
       - refactoring_plan
       - implementation_order
       - migration_notes
       - rollback_plan
+      - implementation_plan
     acceptance_criteria:
       - Plan is split into reviewable steps.
       - Migration and rollback implications are explicit.
       - Shared-code risks are listed.
+      - Implementation plan is explicit, ordered, and reviewable.
     gate:
       type: architecture_review
       by: coordinator
   - id: validation_release
     name: Validation & Release
-    coordinator_goal: Define test strategy, regression coverage, monitoring, and rollout guidance.
+    coordinator_goal: Define test strategy, regression coverage, monitoring, and rollout guidance. Produce verification evidence requirements; plan-only requests end here. If implementation/verification is in scope, the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) executes it carrying these refactoring artifacts.
     roles:
       - qa-engineer
       - release-manager
@@ -83,10 +90,14 @@ stages:
       - regression_scope
       - performance_baseline
       - release_plan
+      - verification_evidence_requirements
     acceptance_criteria:
       - Tests verify observable behavior rather than private implementation details.
       - Regression scope and performance risk are addressed.
       - Release and rollback plan are clear.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow.
+      - If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used.
     gate:
       type: final_review
       by: coordinator

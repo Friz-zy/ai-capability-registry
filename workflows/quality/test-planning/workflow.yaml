@@ -1,6 +1,6 @@
 id: test-planning
 name: Test Planning Workflow
-description: Workflow for planning risk-based testing, test cases, regression scope, automation scope, and acceptance criteria.
+description: Workflow for planning risk-based testing, test cases, regression scope, automation scope, and acceptance criteria. Reuses SDD specification->plan->validation pattern with QA profile.
 entry_conditions:
   - User wants a test plan, test strategy, acceptance criteria, regression scope, or QA coverage plan.
   - Requirements, risks, and coverage need QA and product alignment before validation.
@@ -22,7 +22,7 @@ conflict_resolution:
 stages:
   - id: scope_risk
     name: Scope & Risk
-    coordinator_goal: Define test scope, requirements, acceptance criteria, risks, environments, and constraints.
+    coordinator_goal: Define test scope, requirements, acceptance criteria, risks, environments, and constraints. Produce test specification with testable acceptance.
     roles:
       - qa-engineer
       - product-manager
@@ -35,15 +35,18 @@ stages:
       - acceptance_criteria
       - risk_analysis
       - environment_needs
+      - test_spec
+      - out_of_scope
     acceptance_criteria:
       - Test scope and acceptance criteria are traceable to requirements.
       - Major risk areas and environments are listed.
+      - Test specification has testable acceptance criteria for coverage, risk, and quality gates.
     gate:
       type: approval_required
       by: coordinator
   - id: strategy_cases
     name: Strategy & Cases
-    coordinator_goal: Define test strategy, positive and negative cases, regression scope, and data needs.
+    coordinator_goal: Define test strategy, positive and negative cases, regression scope, and data needs. Produce implementation plan for test artifacts.
     roles:
       - qa-engineer
       - product-manager
@@ -51,20 +54,23 @@ stages:
       - test_scope
       - acceptance_criteria
       - risk_analysis
+      - test_spec
     outputs:
       - test_strategy
       - test_cases
       - regression_scope
       - test_data_needs
+      - implementation_plan
     acceptance_criteria:
-      - Positive, negative, edge, and regression cases are covered.
+      - Positive, negative, edge, and regression cases are covered and traceable to acceptance_criteria.
       - Test data and environment needs are explicit.
+      - Implementation plan for test artifacts is explicit and reviewable.
     gate:
       type: quality_check
       by: coordinator
   - id: automation_readiness
     name: Automation Readiness
-    coordinator_goal: Identify automation candidates, CI implications, coverage gaps, and quality gates.
+    coordinator_goal: Identify automation candidates, CI implications, coverage gaps, and quality gates. Produce verification evidence requirements.
     roles:
       - qa-engineer
       - devops-platform-engineer
@@ -72,14 +78,17 @@ stages:
       - test_strategy
       - test_cases
       - regression_scope
+      - implementation_plan
     outputs:
       - automation_scope
       - ci_quality_gates
       - coverage_gaps
       - qa_handoff
+      - verification_evidence_requirements
     acceptance_criteria:
       - Automation candidates are prioritized by value and stability.
       - CI quality gates and remaining manual coverage are clear.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
     gate:
       type: final_review
       by: coordinator

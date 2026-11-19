@@ -1,6 +1,6 @@
 id: mobile-app
 name: Mobile App Workflow
-description: Workflow for building native or cross-platform mobile applications.
+description: Workflow for building native or cross-platform mobile applications with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
 entry_conditions:
   - User wants to create an iOS, Android, Flutter, React Native, native, cross-platform, or mobile-first application.
   - Platform, app store, device capability, or mobile UX constraints are central to the request.
@@ -31,7 +31,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Define the mobile product goal, platform scope, users, constraints, and success metrics.
+    coordinator_goal: Define the mobile product goal, platform scope, users, constraints, and success metrics with explicit platform/device/offline/storage/sync/permissions/upgrade constraints.
     roles:
       - product-manager
       - business-analyst
@@ -47,17 +47,23 @@ stages:
       - device_capabilities
       - success_metrics
       - out_of_scope
+      - offline_sync_storage_constraints
+      - permissions_upgrade_constraints
+      - platform_device_coverage_requirements
+      - signing_store_beta_constraints
     acceptance_criteria:
       - Target platforms are explicit.
       - Required platform capabilities are listed.
       - Offline, notification, permission, and data needs are addressed.
       - Success metrics and non-goals are clear.
+      - Platform/device coverage requirements are defined.
+      - Signing, store, beta distribution, and limited rollback constraints are documented.
     gate:
       type: approval_required
       by: coordinator
   - id: ux_ui_design
     name: UX/UI Design
-    coordinator_goal: Design mobile-native flows that respect platform conventions and device constraints.
+    coordinator_goal: Design mobile-native flows that respect platform conventions and device constraints with explicit offline, permission, and upgrade states.
     roles:
       - ux-researcher
       - ux-ui-designer
@@ -65,23 +71,27 @@ stages:
     inputs:
       - prd
       - platform_scope
+      - offline_sync_storage_constraints
+      - permissions_upgrade_constraints
     outputs:
       - mobile_user_flows
       - gesture_notes
       - wireframe_description
       - ui_states
       - platform_guideline_notes
+      - offline_permission_upgrade_states
     acceptance_criteria:
       - Navigation matches mobile patterns.
       - Key gestures and permissions are covered.
       - Empty, loading, error, success, and offline states are included.
       - Apple and Google platform guidance is considered.
+      - Permission and upgrade states are explicit.
     gate:
       type: quality_check
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Plan mobile architecture, synchronization, API contracts, and backend constraints.
+    coordinator_goal: Plan mobile architecture, synchronization, API contracts, and backend constraints. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced.
     roles:
       - solution-architect
       - tech-lead
@@ -92,6 +102,9 @@ stages:
       - prd
       - mobile_user_flows
       - platform_scope
+      - offline_sync_storage_constraints
+      - permissions_upgrade_constraints
+      - signing_store_beta_constraints
     outputs:
       - architecture_plan
       - api_contract_notes
@@ -99,17 +112,21 @@ stages:
       - push_notification_plan
       - infrastructure_plan
       - implementation_risks
+      - implementation_plan
+      - app_update_data_migration_risks
     acceptance_criteria:
       - Mobile data synchronization is described.
       - API contracts account for mobile latency and payload constraints.
       - Push notifications, permissions, and local storage are considered when relevant.
       - App update and data migration risks are listed.
+      - Implementation plan is explicit, ordered, and reviewable.
+      - UX artifacts (mobile_user_flows, platform_guideline_notes) are used when produced.
     gate:
       type: architecture_review
       by: coordinator
   - id: development_planning
     name: Development Planning
-    coordinator_goal: Break mobile, backend, and platform work into coordinated implementation tasks.
+    coordinator_goal: Break mobile, backend, and platform work into coordinated implementation tasks with explicit change contracts and build pipeline requirements. Consumes UX artifacts when produced.
     roles:
       - tech-lead
       - mobile-engineer
@@ -119,21 +136,24 @@ stages:
       - architecture_plan
       - mobile_user_flows
       - platform_guideline_notes
+      - implementation_plan
     outputs:
       - task_breakdown
       - implementation_order
       - api_dependency_plan
       - build_pipeline_plan
+      - signing_build_beta_distribution_requirements
     acceptance_criteria:
       - Mobile and backend tasks are separated but contract-linked.
       - App signing, build, and beta distribution needs are listed.
       - Platform-specific dependencies are explicit.
+      - UX artifacts (mobile_user_flows, platform_guideline_notes) are used when produced.
     gate:
       type: quality_check
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define mobile QA coverage for devices, platforms, permissions, network states, and store readiness.
+    coordinator_goal: Define mobile QA coverage for devices, platforms, permissions, network states, and store readiness. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
     roles:
       - qa-engineer
       - mobile-engineer
@@ -141,23 +161,81 @@ stages:
       - prd
       - task_breakdown
       - architecture_plan
+      - implementation_plan
+      - platform_device_coverage_requirements
     outputs:
       - mobile_test_plan
       - device_matrix
       - automation_plan
       - regression_scope
       - qa_risks
+      - verification_evidence_requirements
+      - store_rejection_risks
     acceptance_criteria:
-      - Device and OS coverage is explicit.
+      - Device and OS coverage is explicit per platform_device_coverage_requirements.
       - Offline, permission, upgrade, and network failure cases are covered.
       - Store rejection risks are listed.
       - Automation candidates are identified.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: implementation
+    name: Implementation
+    coordinator_goal: Implement the approved tasks, producing traceable code changes against the implementation plan and PRD. Only runs when agreed scope includes implementation; plan-only scope does not reach this stage.
+    roles:
+      - mobile-engineer
+      - backend-engineer
+      - devops-platform-engineer
+      - tech-lead
+    inputs:
+      - implementation_plan
+      - task_breakdown
+      - prd
+      - mobile_user_flows
+      - platform_guideline_notes
+    outputs:
+      - implementation_changes
+    acceptance_criteria:
+      - Changes are traceable to tasks and PRD.
+      - Implementation follows architecture_plan and platform_guideline_notes.
+      - No unauthorized scope additions.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: verification
+    name: Verification
+    coordinator_goal: Execute mobile QA against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    roles:
+      - qa-engineer
+      - mobile-engineer
+      - devops-platform-engineer
+      - release-manager
+    inputs:
+      - implementation_changes
+      - mobile_test_plan
+      - device_matrix
+      - automation_plan
+      - regression_scope
+      - qa_risks
+      - verification_evidence_requirements
+      - prd
+    outputs:
+      - test_results
+      - regression_results
+      - verification_evidence
+    acceptance_criteria:
+      - Test results cover device/OS matrix, offline, permission, upgrade, and network failure cases traceable to PRD.
+      - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
+      - Failures return to implementation for remediation and affected re-verification.
+      - Unavailable environment checks are reported honestly, not marked as passed.
     gate:
       type: quality_check
       by: coordinator
   - id: release_deployment
     name: Release & Deployment
-    coordinator_goal: Prepare beta, store submission, staged rollout, monitoring, and rollback-compatible mitigation.
+    coordinator_goal: Prepare beta, store submission, staged rollout, monitoring, and rollback-compatible mitigation. Only runs when agreed scope includes release and distribution channel requires it. When release is out of scope, workflow terminates after Verification with no release artifacts required.
     roles:
       - release-manager
       - devops-platform-engineer
@@ -168,6 +246,11 @@ stages:
       - build_pipeline_plan
       - mobile_test_plan
       - qa_risks
+      - verification_evidence_requirements
+      - verification_evidence
+      - test_results
+      - regression_results
+      - signing_build_beta_distribution_requirements
     outputs:
       - mobile_release_plan
       - store_submission_plan
@@ -175,17 +258,18 @@ stages:
       - rollback_constraints
       - release_notes
       - support_plan
+      - feedback_collection_plan
     acceptance_criteria:
-      - Store review, signing, and distribution requirements are clear.
-      - Feature flags or remote configuration are considered.
-      - Rollback limitations are explicit.
-      - Monitoring and support communication are included.
+      - When release is in agreed scope and distribution channel requires it: store review, signing, and distribution requirements are clear; feature flags or remote configuration are considered; rollback limitations are explicit; monitoring and support communication are included; feedback collection plan assigns owners.
+      - When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision.
+      - Scope decision is explicit and recorded.
+      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
     gate:
       type: final_review
       by: coordinator
   - id: support_iteration
     name: Support, Analytics & Iteration
-    coordinator_goal: Track mobile release health and feed store, support, and analytics signals into the next iteration.
+    coordinator_goal: Track mobile release health and feed store, support, and analytics signals into the next iteration. Only runs when release was executed; otherwise this stage is skipped and follow-up routes through existing support/feedback workflow.
     roles:
       - product-manager
       - business-analyst
@@ -193,6 +277,8 @@ stages:
     inputs:
       - mobile_release_plan
       - success_metrics
+      - support_plan
+      - feedback_collection_plan
     outputs:
       - analytics_plan
       - store_feedback_plan
@@ -201,6 +287,8 @@ stages:
     acceptance_criteria:
       - App health, store feedback, crash signals, and product metrics are covered.
       - Next iteration inputs are traceable to observed user or release signals.
+      - Iteration is explicitly scoped, not automatic continuation.
+      - Post-release only: this stage is skipped unless release was executed.
     gate:
       type: quality_check
       by: coordinator

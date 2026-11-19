@@ -1,6 +1,6 @@
 id: api-design
 name: API Design Workflow
-description: Workflow for designing API contracts, auth, errors, pagination, filtering, versioning, and client guidance.
+description: Workflow for designing API contracts, auth, errors, pagination, filtering, versioning, and client guidance. Produces plans and verification evidence requirements; plan-only requests end at Validation & Documentation stage. Actual implementation/verification, if requested, is performed in the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app as product context warrants), carrying the API design artifacts produced here.
 entry_conditions:
   - User wants to design or review an API contract before implementation.
   - Consumers, authentication, errors, pagination, versioning, or SDK notes need alignment.
@@ -23,7 +23,7 @@ conflict_resolution:
 stages:
   - id: requirements_contract_scope
     name: Requirements & Contract Scope
-    coordinator_goal: Define consumers, use cases, resources, operations, constraints, and compatibility needs.
+    coordinator_goal: Define consumers, use cases, resources, operations, constraints, and compatibility needs. Produce API specification with testable acceptance.
     roles:
       - product-manager
       - business-analyst
@@ -36,15 +36,19 @@ stages:
       - consumer_profiles
       - resource_model
       - compatibility_constraints
+      - api_spec
+      - acceptance_criteria
+      - out_of_scope
     acceptance_criteria:
       - Consumer use cases and resource boundaries are clear.
       - Compatibility and non-goals are explicit.
+      - API specification has testable acceptance criteria for contract, auth, errors, pagination, filtering, versioning.
     gate:
       type: approval_required
       by: coordinator
   - id: contract_design
     name: Contract Design
-    coordinator_goal: Define endpoints, schemas, auth model, error model, pagination, filtering, and versioning.
+    coordinator_goal: Define endpoints, schemas, auth model, error model, pagination, filtering, and versioning. Produce implementation plan traceable to spec.
     roles:
       - solution-architect
       - backend-engineer
@@ -55,22 +59,25 @@ stages:
       - api_requirements
       - resource_model
       - compatibility_constraints
+      - api_spec
     outputs:
       - openapi_spec
       - auth_model
       - error_model
       - pagination_filtering_rules
       - versioning_strategy
+      - implementation_plan
     acceptance_criteria:
       - API contract supports defined use cases.
       - Auth, errors, pagination, filtering, and versioning are explicit.
       - Security and consumer impacts are reviewed.
+      - Implementation plan is explicit, ordered, and reviewable.
     gate:
       type: architecture_review
       by: coordinator
   - id: validation_documentation
     name: Validation & Documentation
-    coordinator_goal: Validate contract usability, testability, and documentation readiness.
+    coordinator_goal: Validate contract usability, testability, and documentation readiness. Produce verification evidence requirements; plan-only requests end here. If implementation/verification is in scope, the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) executes it carrying these API design artifacts.
     roles:
       - qa-engineer
       - technical-writer
@@ -84,10 +91,14 @@ stages:
       - sdk_client_notes
       - api_docs_outline
       - implementation_handoff
+      - verification_evidence_requirements
     acceptance_criteria:
-      - Contract tests and negative cases are identified.
+      - Contract tests and negative cases are identified and traceable to acceptance_criteria.
       - Documentation and client notes are sufficient for implementation.
       - Open questions are tracked.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow.
+      - If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used.
     gate:
       type: final_review
       by: coordinator

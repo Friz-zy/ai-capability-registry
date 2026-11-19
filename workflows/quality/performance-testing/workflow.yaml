@@ -1,6 +1,6 @@
 id: performance-testing
 name: Performance Testing Workflow
-description: Workflow for load profile definition, performance scenarios, bottleneck analysis, capacity estimate, and optimization plan.
+description: Workflow for load profile definition, performance scenarios, bottleneck analysis, capacity estimate, and optimization plan. Supports both plan-only (hypotheses) and explicit execution routes with measured results. Does not imply production load authorization.
 entry_conditions:
   - User wants load testing, performance testing, capacity planning, bottleneck analysis, or optimization planning.
   - Performance goals, scenarios, infrastructure, data, or measurement validity need review.
@@ -8,6 +8,7 @@ clarification_questions:
   - What workload, user journey, service, or system should be tested?
   - What latency, throughput, concurrency, capacity, or reliability goals exist?
   - What production-like data, environment, and observability are available?
+  - What is the agreed scope: plan-only (scenarios/hypotheses), execution with measured results, or optimization plan from existing data?
 delegation_mode:
   type: staged_parallel
   rules:
@@ -23,7 +24,7 @@ conflict_resolution:
 stages:
   - id: load_profile
     name: Load Profile
-    coordinator_goal: Define workloads, SLO-like goals, test environment, data assumptions, and measurement plan.
+    coordinator_goal: Define workloads, SLO-like goals, test environment, data assumptions, and measurement plan. Produce performance specification with testable acceptance.
     roles:
       - qa-engineer
       - sre
@@ -36,15 +37,21 @@ stages:
       - performance_goals
       - measurement_plan
       - environment_assumptions
+      - performance_spec
+      - acceptance_criteria
+      - out_of_scope
+      - scope_agreement
     acceptance_criteria:
       - Load profile and goals are realistic and measurable.
       - Environment and data limitations are explicit.
+      - Performance specification has testable acceptance criteria for latency, throughput, concurrency, capacity, reliability.
+      - Scope agreement records whether execution is in scope or plan-only.
     gate:
       type: approval_required
       by: coordinator
   - id: scenarios_bottlenecks
-    name: Scenarios & Bottlenecks
-    coordinator_goal: Define test scenarios, likely bottlenecks, observability needs, and capacity assumptions.
+    name: Scenarios & Bottleneck Hypotheses
+    coordinator_goal: Define test scenarios, plausible bottleneck hypotheses, observability needs, and capacity assumptions. Distinguish plans/hypotheses from measured results.
     roles:
       - qa-engineer
       - backend-engineer
@@ -54,6 +61,8 @@ stages:
       - load_profile
       - performance_goals
       - measurement_plan
+      - performance_spec
+      - scope_agreement
     outputs:
       - test_scenarios
       - bottleneck_hypotheses
@@ -61,13 +70,72 @@ stages:
       - capacity_estimate
     acceptance_criteria:
       - Scenarios cover critical workload patterns.
-      - Bottleneck hypotheses span application, database, and infrastructure layers.
+      - Bottleneck hypotheses span application, database, and infrastructure layers and are explicitly labeled as hypotheses, not measured results.
+      - Observability needs are defined for measuring actual results.
+      - Capacity estimate is labeled as assumption pending measurement.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: environment_readiness_check
+    name: Environment Readiness Check
+    coordinator_goal: Validate environment readiness, data availability, observability, and authorization before any execution. Only runs when scope_agreement includes explicit execution. Produces a scope/readiness record (go/no-go for execution); this is a workflow coordinator checkpoint, not the security/rules runtime preflight.
+    roles:
+      - qa-engineer
+      - sre
+      - devops-platform-engineer
+    inputs:
+      - load_profile
+      - performance_goals
+      - measurement_plan
+      - environment_assumptions
+      - test_scenarios
+      - observability_needs
+      - scope_agreement
+    outputs:
+      - readiness_report
+      - scope_readiness
+      - runtime_assumptions
+    acceptance_criteria:
+      - Environment matches assumptions from load_profile.
+      - Data and observability infrastructure are confirmed ready.
+      - User-requested execution scope and exact target are explicit; permitted environment and data constraints are recorded; the coordinator readiness gate is explicitly NOT a HUMAN policy gate, NOT runtime isolation evidence, and does NOT authorize production load.
+      - Go/no-go decision is recorded with rationale in scope_readiness.
+      - Before each actual load run, the primary must independently complete the action-time security router/universal/focused assessment and runtime preflight immediately before execution; if the boundary is unavailable, do not run. Coordinator scope approval is separate from HUMAN approval. Workflow approval does not establish isolation.
+    gate:
+      type: approval_required
+      by: coordinator
+  - id: execution
+    name: Execution & Measurement
+    coordinator_goal: Execute agreed scenarios, capture measured results, and compare against hypotheses and goals. Only runs when scope_agreement includes execution and environment_readiness_check gate passed. Measured results appear only when this stage ran; plan-only routes stop without them.
+    roles:
+      - qa-engineer
+      - sre
+      - backend-engineer
+      - data-engineer
+    inputs:
+      - test_scenarios
+      - measurement_plan
+      - observability_needs
+      - readiness_report
+      - scope_readiness
+      - scope_agreement
+    outputs:
+      - measured_results
+      - hypothesis_validation
+      - capacity_measured
+      - bottleneck_evidence
+    acceptance_criteria:
+      - Measured results are recorded for each scenario with environment, data, and duration context.
+      - Hypotheses are validated or invalidated with evidence.
+      - Capacity measurements are labeled as measured (not assumed).
+      - Bottleneck evidence references actual observations.
+      - Non-production/explicit-target limits maintained; no production load authorization by default.
     gate:
       type: quality_check
       by: coordinator
   - id: optimization_plan
     name: Optimization Plan
-    coordinator_goal: Produce bottleneck report, optimization plan, validation strategy, and rollout safeguards.
+    coordinator_goal: Produce optimization plan from measured results (when the Execution stage ran) or from hypotheses and capacity estimates (plan-only route), with validation strategy and rollout safeguards. Execution only when explicitly in scope and within applicable runtime preflight.
     roles:
       - qa-engineer
       - tech-lead
@@ -76,14 +144,22 @@ stages:
       - test_scenarios
       - bottleneck_hypotheses
       - capacity_estimate
+      - measured_results
+      - hypothesis_validation
+      - capacity_measured
+      - bottleneck_evidence
+      - scope_agreement
     outputs:
       - bottleneck_report
       - optimization_plan
       - validation_strategy
       - rollout_safeguards
     acceptance_criteria:
-      - Optimization plan is prioritized by measured or plausible bottlenecks.
+      - Optimization plan is prioritized by measured bottlenecks (when Execution stage ran) or plausible hypotheses (plan-only), with clear labeling of evidence source.
       - Validation and rollout safeguards are clear.
+      - Execution is conditional on explicit scope agreement and runtime preflight; does not imply production load authorization. Keep load/stress as independent route.
+      - Plan-only route: this stage consumes only test_scenarios, bottleneck_hypotheses, capacity_estimate, and scope_agreement; execution-only artifacts (measured_results, hypothesis_validation, capacity_measured, bottleneck_evidence) are absent and not required.
+      - Execution route: this stage consumes all inputs; measured artifacts take precedence over hypotheses for prioritization.
     gate:
       type: final_review
       by: coordinator

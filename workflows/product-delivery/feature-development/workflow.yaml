@@ -1,6 +1,6 @@
 id: feature-development
 name: Feature Development Workflow
-description: Workflow for adding or changing functionality in an existing product.
+description: Workflow for adding or changing functionality in an existing product with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
 entry_conditions:
   - User wants to add, change, or improve functionality in an existing product.
   - Existing product, users, codebase, business rules, or delivery constraints already exist.
@@ -11,6 +11,7 @@ clarification_questions:
   - What should be explicitly out of scope?
   - Are there existing designs, APIs, codebase constraints, analytics, or business rules?
   - What output should this run produce: feature spec, technical plan, tasks, implementation, review, or full workflow result?
+  - What is the agreed scope: specification only, plan only, implementation+verification, or full delivery with release?
 delegation_mode:
   type: staged_parallel
   rules:
@@ -30,7 +31,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Understand business value, target users, constraints, existing behavior, and success metrics.
+    coordinator_goal: Understand business value, target users, constraints, existing behavior, and success metrics. Produce a testable feature specification.
     roles:
       - product-manager
       - business-analyst
@@ -44,40 +45,49 @@ stages:
       - success_metrics
       - out_of_scope
       - existing_constraints
+      - existing_behavior_baseline
+      - compatibility_migration_risks
+      - permissions_and_regression_risks
     acceptance_criteria:
       - Business goal is clear.
       - Target users are defined.
-      - Main user stories are written.
-      - Out-of-scope items and existing constraints are listed.
+      - Main user stories are written with testable acceptance criteria.
+      - Out-of-scope items, existing constraints, and current behavior baseline are listed.
+      - Compatibility, migration, and shared-code risks are identified.
+      - Permissions and regression risk areas are explicit.
     gate:
       type: approval_required
       by: coordinator
   - id: ux_ui_design
     name: UX/UI Design
-    coordinator_goal: Fit the feature into existing user flows, product patterns, and UI states.
+    coordinator_goal: Fit the feature into existing user flows, product patterns, and UI states with explicit edge cases and permission states. When feature_spec documents no UX impact, this stage records the disposition and produces no UX artifacts; downstream stages consume feature_spec directly.
     roles:
       - ux-ui-designer
     inputs:
       - feature_spec
       - user_stories
       - existing_design_system
+      - existing_behavior_baseline
     outputs:
       - user_flows
       - wireframe_description
       - ui_states
       - edge_cases
       - design_system_fit
+      - permission_states
+      - rollout_flag_considerations
     acceptance_criteria:
-      - Main user flow is described.
-      - Empty, loading, error, success, and permission states are covered.
+      - Main user flow is described or no-UX-impact is documented in feature_spec.
+      - Empty, loading, error, success, and permission states are covered when applicable.
       - Design fits existing product patterns.
       - Edge cases are explicit.
+      - Feature flag and staged rollout considerations are documented.
     gate:
       type: quality_check
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Decide how the feature fits existing architecture without creating avoidable regression risk.
+    coordinator_goal: Decide how the feature fits existing architecture without creating avoidable regression risk. Produce implementation plan traceable to spec. Consumes UX artifacts when produced; otherwise uses feature_spec directly.
     roles:
       - solution-architect
       - tech-lead
@@ -86,6 +96,7 @@ stages:
       - feature_spec
       - user_flows
       - known_technical_constraints
+      - compatibility_migration_risks
     outputs:
       - architecture_plan
       - api_changes
@@ -93,17 +104,20 @@ stages:
       - infrastructure_changes
       - backward_compatibility_notes
       - implementation_risks
+      - implementation_plan
     acceptance_criteria:
-      - Technical approach is clear.
+      - Technical approach is clear and traceable to feature_spec.
       - Risks and migrations are identified.
       - API and data model changes are described.
       - Backward compatibility and regression risk are considered.
+      - Implementation plan is explicit, ordered, and reviewable.
+      - UX artifacts (user_flows, design_system_fit) are used when produced; feature_spec serves as the UX disposition when no UX artifacts were produced.
     gate:
       type: architecture_review
       by: coordinator
   - id: development_planning
     name: Development Planning
-    coordinator_goal: Convert the approved feature and architecture plan into small, reviewable implementation tasks.
+    coordinator_goal: Convert the approved architecture and implementation plan into small, reviewable implementation tasks with explicit change contracts. Consumes UX artifacts when produced; otherwise uses feature_spec directly.
     roles:
       - frontend-engineer
       - backend-engineer
@@ -113,6 +127,7 @@ stages:
       - architecture_plan
       - feature_spec
       - design_system_fit
+      - implementation_plan
     outputs:
       - task_breakdown
       - implementation_order
@@ -124,34 +139,85 @@ stages:
       - Dependencies are explicit.
       - Frontend, backend, and infrastructure work are separated.
       - Shared-code and migration risks are listed.
+      - UX artifacts (design_system_fit) are used when produced; feature_spec serves as the UX disposition when no UX artifacts were produced.
     gate:
       type: quality_check
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define coverage for the new feature and regression scope for affected existing behavior.
+    coordinator_goal: Define coverage for the new feature and regression scope for affected existing behavior. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
     roles:
       - qa-engineer
     inputs:
       - feature_spec
       - task_breakdown
       - architecture_plan
+      - implementation_plan
     outputs:
       - test_plan
       - regression_scope
       - automation_plan
       - qa_risks
+      - verification_evidence_requirements
     acceptance_criteria:
-      - Positive and negative cases are covered.
-      - Regression scope is defined.
+      - Positive and negative cases are covered and traceable to feature_spec acceptance criteria.
+      - Regression scope is defined for affected existing behavior.
       - Automation candidates are listed.
-      - Test cases can be traced to requirements.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: implementation
+    name: Implementation
+    coordinator_goal: Implement the approved tasks, producing traceable code changes against the implementation plan and feature spec. Only runs when agreed scope includes implementation; plan-only scope does not reach this stage.
+    roles:
+      - frontend-engineer
+      - backend-engineer
+      - devops-platform-engineer
+      - tech-lead
+    inputs:
+      - implementation_plan
+      - task_breakdown
+      - feature_spec
+      - design_system_fit
+    outputs:
+      - implementation_changes
+    acceptance_criteria:
+      - Changes are traceable to tasks and feature_spec.
+      - Implementation follows architecture_plan and design_system_fit (or feature_spec UX disposition when no UX artifacts produced).
+      - No unauthorized scope additions.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: verification
+    name: Verification
+    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    roles:
+      - qa-engineer
+      - devops-platform-engineer
+      - release-manager
+    inputs:
+      - implementation_changes
+      - test_plan
+      - regression_scope
+      - verification_evidence_requirements
+      - feature_spec
+    outputs:
+      - test_results
+      - regression_results
+      - verification_evidence
+    acceptance_criteria:
+      - Test results cover positive, negative, and regression cases traceable to feature_spec.
+      - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
+      - Failures return to implementation for remediation and affected re-verification.
+      - Unavailable environment checks are reported honestly, not marked as passed.
     gate:
       type: quality_check
       by: coordinator
   - id: release_deployment
     name: Release & Deployment
-    coordinator_goal: Plan a safe rollout using feature flags, staged exposure, monitoring, and rollback guidance.
+    coordinator_goal: Plan a safe rollout using feature flags, staged exposure, monitoring, and rollback guidance. Only runs when agreed scope includes release and Verification succeeded. When release is out of scope, workflow terminates after Verification with no release artifacts produced.
     roles:
       - release-manager
       - devops-platform-engineer
@@ -161,23 +227,30 @@ stages:
       - implementation_plan
       - test_plan
       - qa_risks
+      - verification_evidence_requirements
+      - verification_evidence
+      - test_results
+      - regression_results
     outputs:
       - release_plan
       - rollout_strategy
       - rollback_plan
       - release_notes
       - support_notes
+      - feedback_collection_plan
     acceptance_criteria:
-      - Rollout strategy is safe.
+      - Rollout strategy is safe with feature flags or staged rollout.
       - Rollback path is clear.
-      - Feature flags or staged rollout are considered.
       - Support and release communications are included.
+      - Feedback collection plan assigns owners for support, analytics, and user signals.
+      - Scope decision is explicit and recorded.
+      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
     gate:
       type: final_review
       by: coordinator
   - id: support_iteration
     name: Support, Analytics & Iteration
-    coordinator_goal: Monitor feature impact and convert support, analytics, and user feedback into follow-up work.
+    coordinator_goal: Monitor feature impact and convert support, analytics, and user feedback into follow-up work. Only runs when release was executed and follow-up is separately in scope. When not in scope (plan-only, no-release, or no follow-up), no outputs are required and follow-up routes through existing support/feedback workflow; this stage is not required.
     roles:
       - product-manager
       - business-analyst
@@ -185,6 +258,7 @@ stages:
     inputs:
       - release_plan
       - success_metrics
+      - feedback_collection_plan
     outputs:
       - analytics_plan
       - feedback_summary_plan
@@ -194,6 +268,8 @@ stages:
       - Feature success metrics are measurable.
       - Support and analytics signals are assigned owners.
       - Follow-up work is separated from original scope.
+      - Iteration is explicitly scoped, not automatic continuation.
+      - Post-release only: this stage is skipped unless release was executed and follow-up is separately agreed in scope.
     gate:
       type: quality_check
       by: coordinator

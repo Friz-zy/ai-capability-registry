@@ -1,6 +1,6 @@
 id: technical-documentation
 name: Technical Documentation Workflow
-description: Workflow for creating technical documentation such as README, API docs, architecture docs, deployment guide, and troubleshooting guide.
+description: Workflow for creating technical documentation such as README, API docs, architecture docs, deployment guide, and troubleshooting guide. Only agreed in-scope document artifacts are required/reviewed; exclusions are not silently passed.
 entry_conditions:
   - User wants technical documentation for developers, operators, maintainers, or integrators.
   - README, API docs, architecture docs, deployment guide, troubleshooting guide, or technical reference is needed.
@@ -23,7 +23,7 @@ conflict_resolution:
 stages:
   - id: doc_scope
     name: Documentation Scope
-    coordinator_goal: Define audience, use cases, source material, documentation type, and completeness criteria.
+    coordinator_goal: Define audience, use cases, source material, documentation type, and completeness criteria. Explicitly list in-scope and out-of-scope artifacts.
     roles:
       - technical-writer
       - product-manager
@@ -36,15 +36,18 @@ stages:
       - audience
       - source_materials
       - acceptance_criteria
+      - in_scope_artifacts
+      - out_of_scope_artifacts
     acceptance_criteria:
       - Audience and documentation task are clear.
       - Source materials and completeness criteria are listed.
+      - In-scope and out-of-scope artifacts are explicitly enumerated.
     gate:
       type: approval_required
       by: coordinator
   - id: content_design
     name: Content Design
-    coordinator_goal: Draft structure and content for README, API docs, architecture docs, deployment, or troubleshooting.
+    coordinator_goal: Draft structure and content for in-scope artifacts only: README, API docs, architecture docs, deployment, or troubleshooting as agreed.
     roles:
       - technical-writer
       - solution-architect
@@ -55,6 +58,7 @@ stages:
       - documentation_scope
       - audience
       - source_materials
+      - in_scope_artifacts
     outputs:
       - readme_outline
       - api_docs
@@ -64,12 +68,13 @@ stages:
     acceptance_criteria:
       - Content structure matches audience tasks.
       - Technical details are accurate and source-backed.
+      - Only in-scope artifacts are produced; exclusions are not silently passed.
     gate:
       type: quality_check
       by: coordinator
   - id: review_publication
     name: Review & Publication
-    coordinator_goal: Validate accuracy, test instructions, identify gaps, and prepare publication notes.
+    coordinator_goal: Validate accuracy, test instructions, identify gaps, and prepare publication notes for in-scope artifacts only.
     roles:
       - qa-engineer
       - technical-writer
@@ -80,6 +85,7 @@ stages:
       - architecture_docs
       - deployment_guide
       - troubleshooting_guide
+      - in_scope_artifacts
     outputs:
       - review_findings
       - documentation_updates
@@ -88,6 +94,7 @@ stages:
     acceptance_criteria:
       - Instructions are testable or reviewed against source material.
       - Publication and maintenance ownership are clear.
+      - Review covers only agreed in-scope artifacts.
     gate:
       type: final_review
       by: coordinator

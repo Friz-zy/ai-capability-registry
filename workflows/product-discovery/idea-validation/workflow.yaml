@@ -140,6 +140,8 @@ stages:
       - mvp_scope
       - success_signals
       - evidence_gaps
+      - decision_criteria
+      - assumptions
     outputs:
       - decision
       - decision_rationale
@@ -148,6 +150,7 @@ stages:
       - optional_handoff
     acceptance_criteria:
       - GO, CLARIFY, or KILL is traceable to evidence and assumptions.
+      - decision_criteria and assumptions from CAPTURE are direct inputs to this decision.
       - A GO handoff, if any, is explicit and non-automatic.
       - CLARIFY and KILL decisions include actionable rationale and risks.
     gate:

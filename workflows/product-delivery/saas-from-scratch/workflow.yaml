@@ -1,6 +1,6 @@
 id: saas-from-scratch
 name: SaaS From Scratch Workflow
-description: Workflow for creating a new SaaS product, platform, marketplace, dashboard, or web service from zero.
+description: Workflow for creating a new SaaS product, platform, marketplace, dashboard, or web service from zero with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
 entry_conditions:
   - User wants to create a new web product, SaaS, platform, marketplace, dashboard, or service.
   - No stable existing product, users, codebase, or delivery process can be assumed.
@@ -30,7 +30,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Understand the product opportunity, target users, value proposition, constraints, and MVP scope.
+    coordinator_goal: Understand the product opportunity, target users, value proposition, constraints, and MVP scope. Produce a testable PRD with explicit non-goals and feasibility constraints.
     roles:
       - product-manager
       - business-analyst
@@ -48,17 +48,23 @@ stages:
       - roadmap
       - success_metrics
       - out_of_scope
+      - mvp_non_goals
+      - feasibility_stack_constraints
+      - auth_billing_infra_boundaries
+      - beta_early_user_safeguards
     acceptance_criteria:
       - Business goal and target users are clear.
       - MVP scope and non-goals are explicit.
       - Success metrics and key assumptions are listed.
-      - Technical feasibility constraints are identified.
+      - Technical feasibility constraints and stack choices are identified.
+      - Auth, billing, and infrastructure boundaries are defined where applicable.
+      - Beta and early-user safeguards are documented.
     gate:
       type: approval_required
       by: coordinator
   - id: ux_ui_design
     name: UX/UI Design
-    coordinator_goal: Define the product experience, navigation, key screens, and initial design system direction.
+    coordinator_goal: Define the product experience, navigation, key screens, and initial design system direction with usability validation.
     roles:
       - ux-researcher
       - ux-ui-designer
@@ -66,6 +72,7 @@ stages:
       - prd
       - personas
       - roadmap
+      - mvp_non_goals
     outputs:
       - customer_journey_map
       - user_flows
@@ -73,17 +80,21 @@ stages:
       - clickable_prototype_notes
       - design_system_plan
       - usability_test_plan
+      - permission_states
+      - rollout_flag_considerations
     acceptance_criteria:
       - Core user journeys are described.
       - Navigation and key screens are covered.
       - Empty, loading, error, and success states are included.
       - Design system needs are explicit.
+      - Usability test plan is defined for MVP validation.
+      - Permission states and feature flag considerations are documented.
     gate:
       type: quality_check
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Select a pragmatic technical approach and identify costly decisions before development starts.
+    coordinator_goal: Select a pragmatic technical approach and identify costly decisions before development starts. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced.
     roles:
       - solution-architect
       - tech-lead
@@ -93,6 +104,8 @@ stages:
       - prd
       - user_flows
       - known_constraints
+      - feasibility_stack_constraints
+      - auth_billing_infra_boundaries
     outputs:
       - architecture_plan
       - technology_stack
@@ -100,17 +113,20 @@ stages:
       - database_plan
       - infrastructure_plan
       - implementation_risks
+      - implementation_plan
     acceptance_criteria:
       - Architecture boundaries and data flows are clear.
       - Stack choices are justified by product constraints.
       - API, data, auth, billing, and infrastructure needs are identified.
       - Major risks and reversibility tradeoffs are documented.
+      - Implementation plan is explicit, ordered, and reviewable.
+      - UX artifacts (user_flows, design_system_plan) are used when produced.
     gate:
       type: architecture_review
       by: coordinator
   - id: development_planning
     name: Development Planning
-    coordinator_goal: Convert the approved product and architecture plan into implementable milestones and tasks.
+    coordinator_goal: Convert the approved product and architecture plan into implementable milestones and tasks with explicit change contracts. Consumes UX artifacts when produced.
     roles:
       - product-manager
       - tech-lead
@@ -121,44 +137,100 @@ stages:
       - prd
       - architecture_plan
       - design_system_plan
+      - implementation_plan
     outputs:
       - backlog
       - task_breakdown
       - implementation_order
       - dependencies
       - pull_request_plan
+      - mvp_milestone_criteria
     acceptance_criteria:
       - Work is split into small implementation tasks.
       - Dependencies and sequencing are explicit.
       - Frontend, backend, and infrastructure work are separated.
-      - MVP milestone is independently releasable.
+      - MVP milestone is independently releasable with clear criteria.
+      - UX artifacts (design_system_plan) are used when produced.
     gate:
       type: quality_check
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define the quality strategy for a first release with limited regression history.
+    coordinator_goal: Define the quality strategy for a first release with limited regression history. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
     roles:
       - qa-engineer
     inputs:
       - prd
       - task_breakdown
       - architecture_plan
+      - implementation_plan
     outputs:
       - test_plan
       - automation_plan
       - performance_test_scope
       - qa_risks
+      - verification_evidence_requirements
     acceptance_criteria:
-      - Critical user flows have positive and negative test coverage.
+      - Critical user flows have positive and negative test coverage traceable to PRD.
       - Automation candidates are listed.
       - Performance and reliability risks are identified.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: implementation
+    name: Implementation
+    coordinator_goal: Implement the approved tasks, producing traceable code changes against the implementation plan and PRD. Only runs when agreed scope includes implementation; plan-only scope does not reach this stage.
+    roles:
+      - frontend-engineer
+      - backend-engineer
+      - devops-platform-engineer
+      - tech-lead
+    inputs:
+      - implementation_plan
+      - task_breakdown
+      - prd
+      - design_system_plan
+    outputs:
+      - implementation_changes
+    acceptance_criteria:
+      - Changes are traceable to tasks and PRD.
+      - Implementation follows architecture_plan and design_system_plan.
+      - No unauthorized scope additions.
+    gate:
+      type: quality_check
+      by: coordinator
+  - id: verification
+    name: Verification
+    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    roles:
+      - qa-engineer
+      - devops-platform-engineer
+      - release-manager
+    inputs:
+      - implementation_changes
+      - test_plan
+      - automation_plan
+      - performance_test_scope
+      - qa_risks
+      - verification_evidence_requirements
+      - prd
+    outputs:
+      - test_results
+      - regression_results
+      - verification_evidence
+    acceptance_criteria:
+      - Test results cover critical user flows with positive, negative, and regression cases traceable to PRD.
+      - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
+      - Failures return to implementation for remediation and affected re-verification.
+      - Unavailable environment checks are reported honestly, not marked as passed.
     gate:
       type: quality_check
       by: coordinator
   - id: release_deployment
     name: Release & Deployment
-    coordinator_goal: Prepare a safe MVP or beta launch with rollout, monitoring, and rollback guidance.
+    coordinator_goal: Prepare a safe MVP or beta launch with rollout, monitoring, and rollback guidance. Only runs when agreed scope includes release and Verification succeeded. When release is out of scope, workflow terminates after Verification with no release artifacts required.
     roles:
       - release-manager
       - devops-platform-engineer
@@ -168,23 +240,29 @@ stages:
       - implementation_plan
       - test_plan
       - qa_risks
+      - verification_evidence_requirements
+      - verification_evidence
+      - test_results
+      - regression_results
+      - mvp_milestone_criteria
     outputs:
       - release_plan
       - rollout_strategy
       - rollback_plan
       - release_notes
       - support_plan
+      - feedback_collection_plan
     acceptance_criteria:
-      - Rollout strategy is safe for early users.
-      - Rollback path and monitoring are clear.
-      - Beta access, feature flags, or staged rollout are considered.
-      - Customer communication and support plan are included.
+      - When release is in agreed scope: rollout strategy is safe for early users with beta access, feature flags, or staged rollout; rollback path and monitoring are clear; customer communication and support plan are included; feedback collection plan assigns owners.
+      - When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision.
+      - Scope decision is explicit and recorded.
+      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
     gate:
       type: final_review
       by: coordinator
   - id: support_iteration
     name: Support, Analytics & Iteration
-    coordinator_goal: Close the loop after release using support signals, analytics, and next-cycle prioritization.
+    coordinator_goal: Close the loop after release using support signals, analytics, and next-cycle prioritization. Only runs when release was executed; otherwise this stage is skipped and follow-up routes through existing support/feedback workflow.
     roles:
       - product-manager
       - business-analyst
@@ -193,6 +271,7 @@ stages:
       - release_plan
       - success_metrics
       - support_plan
+      - feedback_collection_plan
     outputs:
       - analytics_plan
       - feedback_channels
@@ -202,6 +281,8 @@ stages:
       - Product metrics and feedback channels are defined.
       - Next iteration inputs are traceable to user and business signals.
       - Open assumptions are tracked for validation.
+      - Iteration is explicitly scoped, not automatic continuation.
+      - Post-release only: this stage is skipped unless release was executed.
     gate:
       type: quality_check
       by: coordinator

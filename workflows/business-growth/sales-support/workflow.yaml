@@ -1,6 +1,6 @@
 id: sales-support
 name: Sales Support Workflow
-description: Workflow for B2B sales enablement, demos, objection handling, technical FAQ, and proposal support.
+description: Workflow for B2B sales enablement materials, demos, objection handling, technical FAQs, and proposals, with claims reviewed for product, technical, security, compliance, and legal risks before use.
 entry_conditions:
   - User wants sales deck, demo script, objection handling, technical FAQ, or proposal support.
   - Sales needs cross-functional product, technical, legal, or documentation input.
@@ -65,13 +65,15 @@ stages:
       by: coordinator
   - id: risk_review
     name: Risk Review
-    coordinator_goal: Review claims, security, compliance, legal, and implementation risks before sales use.
+    coordinator_goal: Review claims, security, compliance, legal, and implementation risks before sales use. Include demo_script and objection_handling in risk review; approved_materials lists only reviewed versions/contexts.
     roles:
       - compliance-officer
       - security-engineer
       - product-manager
     inputs:
       - sales_deck_outline
+      - demo_script
+      - objection_handling
       - technical_faq
       - proposal_template
     outputs:
@@ -82,6 +84,8 @@ stages:
     acceptance_criteria:
       - Unsupported claims are identified.
       - Risky legal, compliance, or security statements are flagged.
+      - demo_script and objection_handling are explicitly reviewed for risk.
+      - approved_materials lists only reviewed versions and contexts of demo_script, objection_handling, and other artifacts.
       - Materials are ready for controlled sales use or revision needs are listed.
     gate:
       type: final_review

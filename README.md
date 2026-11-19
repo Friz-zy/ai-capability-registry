@@ -25,9 +25,9 @@ A compact snapshot of what is currently enabled in this registry. See the detail
 - Docker MCP Registry: 59 enabled / 251 discovered
 - Manually curated (`mcp-catalog.d/manual.yml`): 85 enabled / 85 total
 
-**Available workflows** (34):
+**Available workflows** (35):
 
-`saas-from-scratch`, `mobile-app`, `feature-development`, `idea-validation`, `product-strategy`, `pricing-and-monetization`, `go-to-market`, `bugfix`, `technical-debt-refactoring`, `api-design`, `integration-development`, `architecture-review`, `adr-decision`, `infrastructure-provisioning`, `platform-engineering`, `security-review`, `threat-modeling`, `legal-compliance`, `test-planning`, `automated-testing`, `performance-testing`, `incident-response`, `postmortem`, `customer-support`, `customer-feedback-analysis`, `analytics-and-growth`, `sales-support`, `technical-documentation`, `user-documentation`, `knowledge-base-maintenance`, `finops-cost-optimization`, `vendor-selection`, `hiring`, `team-process-improvement`.
+`saas-from-scratch`, `mobile-app`, `feature-development`, `idea-validation`, `product-strategy`, `pricing-and-monetization`, `go-to-market`, `bugfix`, `technical-debt-refactoring`, `api-design`, `integration-development`, `architecture-review`, `adr-decision`, `infrastructure-provisioning`, `platform-engineering`, `security-review`, `threat-modeling`, `legal-compliance`, `secure-sdd`, `test-planning`, `automated-testing`, `performance-testing`, `incident-response`, `postmortem`, `customer-support`, `customer-feedback-analysis`, `analytics-and-growth`, `sales-support`, `technical-documentation`, `user-documentation`, `knowledge-base-maintenance`, `finops-cost-optimization`, `vendor-selection`, `hiring`, `team-process-improvement`.
 
 **Available subagent roles** (40, level shorthand: `j` = junior, `m` = middle, `s` = senior, `l` = lead):
 

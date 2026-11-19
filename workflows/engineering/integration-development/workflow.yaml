@@ -1,6 +1,6 @@
 id: integration-development
 name: Integration Development Workflow
-description: Workflow for requirements, data mapping, API contract, auth, failure handling, testing, and operations for an external integration.
+description: Workflow for requirements, data mapping, API contract, auth, failure handling, testing, and operations for an external integration. Produces plans and verification evidence requirements; plan-only requests end at Testing, Release & Operations stage. Actual implementation/verification, if requested, is performed in the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app as product context warrants), carrying the integration artifacts produced here.
 entry_conditions:
   - User wants to integrate with an external API, SaaS, partner system, data source, or service.
   - Data mapping, auth, retries, idempotency, failures, or external contract risks are central.
@@ -23,7 +23,7 @@ conflict_resolution:
 stages:
   - id: integration_discovery
     name: Integration Discovery
-    coordinator_goal: Define integration goals, external constraints, process fit, data flows, and provider risks.
+    coordinator_goal: Define integration goals, external constraints, process fit, data flows, and provider risks. Produce integration specification with testable acceptance.
     roles:
       - business-analyst
       - product-manager
@@ -36,15 +36,19 @@ stages:
       - process_map
       - data_mapping
       - provider_constraints
+      - integration_spec
+      - acceptance_criteria
+      - out_of_scope
     acceptance_criteria:
       - Business process and integration goal are clear.
       - Data mapping and provider constraints are documented.
+      - Integration specification has testable acceptance criteria for auth, retries, idempotency, failure modes.
     gate:
       type: approval_required
       by: coordinator
   - id: contract_failure_design
     name: Contract & Failure Design
-    coordinator_goal: Define API contract, auth, secrets, retries, idempotency, rate limits, and failure handling.
+    coordinator_goal: Define API contract, auth, secrets, retries, idempotency, rate limits, and failure handling. Produce implementation plan traceable to spec.
     roles:
       - solution-architect
       - backend-engineer
@@ -54,21 +58,24 @@ stages:
       - integration_requirements
       - data_mapping
       - provider_constraints
+      - integration_spec
     outputs:
       - api_contract
       - auth_secrets_model
       - failure_handling
       - retry_idempotency_rules
       - observability_plan
+      - implementation_plan
     acceptance_criteria:
       - Auth, secrets, retries, idempotency, and failure modes are explicit.
       - Provider rate limits and operational risks are addressed.
+      - Implementation plan is explicit, ordered, and reviewable.
     gate:
       type: architecture_review
       by: coordinator
   - id: testing_release_operations
     name: Testing, Release & Operations
-    coordinator_goal: Plan sandbox tests, contract tests, rollout, monitoring, support, and fallback.
+    coordinator_goal: Plan sandbox tests, contract tests, rollout, monitoring, support, and fallback. Produce verification evidence requirements; plan-only requests end here. If implementation/verification is in scope, the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) executes it carrying these integration artifacts.
     roles:
       - qa-engineer
       - release-manager
@@ -83,9 +90,13 @@ stages:
       - rollout_plan
       - support_runbook
       - fallback_plan
+      - verification_evidence_requirements
     acceptance_criteria:
-      - Positive, negative, and provider-failure paths are covered.
+      - Positive, negative, and provider-failure paths are covered and traceable to acceptance_criteria.
       - Rollout, monitoring, support, and fallback are clear.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow.
+      - If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used.
     gate:
       type: final_review
       by: coordinator

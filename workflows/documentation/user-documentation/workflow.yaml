@@ -1,6 +1,6 @@
 id: user-documentation
 name: User Documentation Workflow
-description: Workflow for user-facing help center articles, onboarding guides, FAQ, how-to guides, and release notes.
+description: Workflow for user-facing help center articles, onboarding guides, FAQ, how-to guides, and release notes. Only agreed in-scope document artifacts are required/reviewed; exclusions are not silently passed.
 entry_conditions:
   - User wants user-facing documentation, onboarding content, FAQ, how-to guides, help center content, or release notes.
   - Documentation needs product, UX, support, and writing review.
@@ -22,7 +22,7 @@ conflict_resolution:
 stages:
   - id: user_context
     name: User Context
-    coordinator_goal: Define audience, user task, product scope, support context, and success criteria.
+    coordinator_goal: Define audience, user task, product scope, support context, and success criteria. Explicitly list in-scope and out-of-scope artifacts.
     roles:
       - technical-writer
       - product-manager
@@ -36,15 +36,18 @@ stages:
       - user_scenarios
       - content_scope
       - support_context
+      - in_scope_artifacts
+      - out_of_scope_artifacts
     acceptance_criteria:
       - Audience and user scenarios are clear.
       - Product scope and support context are explicit.
+      - In-scope and out-of-scope artifacts are explicitly enumerated.
     gate:
       type: approval_required
       by: coordinator
   - id: content_creation
     name: Content Creation
-    coordinator_goal: Draft help center article, onboarding guide, FAQ, how-to guides, and release notes as needed.
+    coordinator_goal: Draft in-scope artifacts only: help center article, onboarding guide, FAQ, how-to guides, and release notes as agreed.
     roles:
       - technical-writer
       - ux-ui-designer
@@ -53,6 +56,7 @@ stages:
       - audience
       - user_scenarios
       - content_scope
+      - in_scope_artifacts
     outputs:
       - help_center_article
       - onboarding_guide
@@ -62,12 +66,13 @@ stages:
     acceptance_criteria:
       - Content is task-oriented and understandable for the target audience.
       - User-facing claims match product behavior.
+      - Only in-scope artifacts are produced; exclusions are not silently passed.
     gate:
       type: quality_check
       by: coordinator
   - id: support_publication
     name: Support & Publication
-    coordinator_goal: Review support readiness, publication notes, feedback channels, and maintenance needs.
+    coordinator_goal: Review support readiness, publication notes, feedback channels, and maintenance needs for in-scope artifacts only.
     roles:
       - customer-success-support
       - technical-writer
@@ -78,6 +83,7 @@ stages:
       - faq
       - how_to_guides
       - release_notes
+      - in_scope_artifacts
     outputs:
       - support_review_notes
       - publication_notes
@@ -86,6 +92,7 @@ stages:
     acceptance_criteria:
       - Support can use and maintain the content.
       - Publication and feedback channels are clear.
+      - Review covers only agreed in-scope artifacts.
     gate:
       type: final_review
       by: coordinator

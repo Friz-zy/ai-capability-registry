@@ -1,6 +1,6 @@
 id: automated-testing
 name: Automated Testing Workflow
-description: Workflow for creating automated test strategy, unit and integration plans, e2e coverage, CI pipeline, and flaky-test policy.
+description: Workflow for creating automated test strategy, unit and integration plans, e2e coverage, CI pipeline, and flaky-test policy. Produces plans and verification evidence requirements; plan-only requests end at CI & Reliability stage. Actual implementation/verification, if requested, is performed in the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app as product context warrants), carrying the automation artifacts produced here.
 entry_conditions:
   - User wants to add, improve, or plan automated tests.
   - Unit, integration, e2e, CI, reliability, or flaky-test policy needs engineering and QA alignment.
@@ -23,7 +23,7 @@ conflict_resolution:
 stages:
   - id: automation_scope
     name: Automation Scope
-    coordinator_goal: Define target coverage, current gaps, maintainability constraints, and quality goals.
+    coordinator_goal: Define target coverage, current gaps, maintainability constraints, and quality goals. Produce automation specification with testable acceptance.
     roles:
       - qa-engineer
       - tech-lead
@@ -35,15 +35,19 @@ stages:
       - coverage_gaps
       - testability_constraints
       - quality_goals
+      - automation_spec
+      - acceptance_criteria
+      - out_of_scope
     acceptance_criteria:
       - Automation scope is tied to risk and value.
       - Current gaps and constraints are explicit.
+      - Automation specification has testable acceptance criteria for unit, integration, e2e, CI, and flaky-test policy.
     gate:
       type: approval_required
       by: coordinator
   - id: test_design
     name: Test Design
-    coordinator_goal: Define unit, integration, API, frontend, and e2e test plans with ownership boundaries.
+    coordinator_goal: Define unit, integration, API, frontend, and e2e test plans with ownership boundaries. Produce implementation plan traceable to spec.
     roles:
       - qa-engineer
       - backend-engineer
@@ -52,21 +56,24 @@ stages:
       - automation_goals
       - coverage_gaps
       - testability_constraints
+      - automation_spec
     outputs:
       - unit_test_plan
       - integration_test_plan
       - e2e_test_plan
       - test_data_strategy
+      - implementation_plan
     acceptance_criteria:
       - Test levels have clear purpose and ownership.
       - E2E tests are limited to high-value flows.
       - Test data strategy is explicit.
+      - Implementation plan is explicit, ordered, and reviewable.
     gate:
       type: quality_check
       by: coordinator
   - id: ci_reliability
     name: CI & Reliability
-    coordinator_goal: Plan CI execution, reporting, flaky-test policy, maintenance, and rollout.
+    coordinator_goal: Plan CI execution, reporting, flaky-test policy, maintenance, and rollout. Produce verification evidence requirements; plan-only requests end here. If implementation/verification is in scope, the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) executes it carrying these automation artifacts.
     roles:
       - qa-engineer
       - devops-platform-engineer
@@ -74,14 +81,19 @@ stages:
       - unit_test_plan
       - integration_test_plan
       - e2e_test_plan
+      - test_data_strategy
     outputs:
       - ci_test_pipeline
       - flaky_tests_policy
       - reporting_plan
       - maintenance_plan
+      - verification_evidence_requirements
     acceptance_criteria:
       - CI pipeline balances speed, confidence, and reliability.
       - Flaky-test handling and ownership are clear.
+      - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
+      - Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow.
+      - If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used.
     gate:
       type: final_review
       by: coordinator
