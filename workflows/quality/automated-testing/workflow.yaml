@@ -92,8 +92,8 @@ stages:
       - CI pipeline balances speed, confidence, and reliability.
       - Flaky-test handling and ownership are clear.
       - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
-      - Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow.
-      - If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used.
+      - "Plan-only scope: this stage is the terminal gate; no implementation or verification is performed in this workflow."
+      - "If implementation/verification is requested: the selected delivery workflow (feature-development, saas-from-scratch, or mobile-app) carries these artifacts forward; no alias or profile resolver is used."
     gate:
       type: final_review
       by: coordinator

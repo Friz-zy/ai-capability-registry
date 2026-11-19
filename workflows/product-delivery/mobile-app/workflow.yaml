@@ -1,15 +1,15 @@
 id: mobile-app
 name: Mobile App Workflow
-description: Workflow for building native or cross-platform mobile applications with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
+description: "Workflow for building native or cross-platform mobile applications with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up."
 entry_conditions:
   - User wants to create an iOS, Android, Flutter, React Native, native, cross-platform, or mobile-first application.
   - Platform, app store, device capability, or mobile UX constraints are central to the request.
 clarification_questions:
-  - Which platforms are required: iOS, Android, or both?
+  - "Which platforms are required: iOS, Android, or both?"
   - Should the app be native or cross-platform?
   - Does the app need offline mode, push notifications, camera, geolocation, biometrics, or local storage?
   - What backend or API already exists, if any?
-  - What output should this run produce: PRD, technical plan, task breakdown, implementation, or full workflow result?
+  - "What output should this run produce: PRD, technical plan, task breakdown, implementation, or full workflow result?"
 delegation_mode:
   type: staged_parallel
   rules:
@@ -31,7 +31,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Define the mobile product goal, platform scope, users, constraints, and success metrics with explicit platform/device/offline/storage/sync/permissions/upgrade constraints.
+    coordinator_goal: Define the mobile product goal, platform scope, users, constraints, and success metrics with explicit platform/device/offline/storage/sync/permissions/upgrade constraints. When producer workflows were selected first, their handoff artifacts bind here with provenance and no-overwrite semantics; api-design's implementation_handoff carries the source acceptance criteria/IDs and compatibility/versioning constraints, and integration-development, technical-debt-refactoring, test-planning, or automated-testing artifacts bind only when those workflows were selected. The PRD references carried content instead of rewriting it, and unselected producers contribute no inputs.
     roles:
       - product-manager
       - business-analyst
@@ -58,6 +58,7 @@ stages:
       - Success metrics and non-goals are clear.
       - Platform/device coverage requirements are defined.
       - Signing, store, beta distribution, and limited rollback constraints are documented.
+      - When api-design was selected first, the PRD records the carried implementation_handoff, source acceptance criteria/IDs, and compatibility/versioning constraints as provenance without rewriting them; unselected producers contribute no mandatory inputs.
     gate:
       type: approval_required
       by: coordinator
@@ -91,7 +92,7 @@ stages:
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Plan mobile architecture, synchronization, API contracts, and backend constraints. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced.
+    coordinator_goal: Plan mobile architecture, synchronization, API contracts, and backend constraints. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced. Carried api-design compatibility/versioning constraints, and integration, refactoring, test-planning, or automated-testing constraints when those workflows were selected, bound api_contract_notes and the implementation plan; producer constraints and plans are consumed as carried provenance and are not overwritten by delivery-authored content.
     roles:
       - solution-architect
       - tech-lead
@@ -121,6 +122,7 @@ stages:
       - App update and data migration risks are listed.
       - Implementation plan is explicit, ordered, and reviewable.
       - UX artifacts (mobile_user_flows, platform_guideline_notes) are used when produced.
+      - Carried producer constraints and plans (api-design when selected; integration-development, technical-debt-refactoring, test-planning, or automated-testing only when selected) are preserved and traced instead of overwritten.
     gate:
       type: architecture_review
       by: coordinator
@@ -153,7 +155,7 @@ stages:
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define mobile QA coverage for devices, platforms, permissions, network states, and store readiness. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
+    coordinator_goal: Define mobile QA coverage for devices, platforms, permissions, network states, and store readiness. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here. When api-design or integration-development was selected, the carried contract_test_plan with its negative cases binds into the mobile test plan, and carried verification_evidence_requirements merge without overwriting producer-specified evidence.
     roles:
       - qa-engineer
       - mobile-engineer
@@ -177,7 +179,8 @@ stages:
       - Store rejection risks are listed.
       - Automation candidates are identified.
       - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
-      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+      - "Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced."
+      - Carried contract/negative test plans and verification_evidence_requirements from selected producers are included and traceable to their source acceptance criteria/IDs; no producer artifacts are invented when none were selected.
     gate:
       type: quality_check
       by: coordinator
@@ -206,7 +209,7 @@ stages:
       by: coordinator
   - id: verification
     name: Verification
-    coordinator_goal: Execute mobile QA against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    coordinator_goal: Execute mobile QA against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage. When producers were selected, verification executes their carried contract/negative test plan and reports evidence against the carried verification_evidence_requirements and source acceptance criteria/IDs; missing producer evidence is reported as missing, never as passed.
     roles:
       - qa-engineer
       - mobile-engineer
@@ -230,6 +233,7 @@ stages:
       - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
       - Failures return to implementation for remediation and affected re-verification.
       - Unavailable environment checks are reported honestly, not marked as passed.
+      - Evidence for carried producer acceptance criteria/IDs is measured against the carried verification_evidence_requirements; absent or unrun producer evidence is not marked as passed.
     gate:
       type: quality_check
       by: coordinator
@@ -260,10 +264,10 @@ stages:
       - support_plan
       - feedback_collection_plan
     acceptance_criteria:
-      - When release is in agreed scope and distribution channel requires it: store review, signing, and distribution requirements are clear; feature flags or remote configuration are considered; rollback limitations are explicit; monitoring and support communication are included; feedback collection plan assigns owners.
-      - When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision.
+      - "When release is in agreed scope and distribution channel requires it: store review, signing, and distribution requirements are clear; feature flags or remote configuration are considered; rollback limitations are explicit; monitoring and support communication are included; feedback collection plan assigns owners."
+      - "When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision."
       - Scope decision is explicit and recorded.
-      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
+      - "Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts."
     gate:
       type: final_review
       by: coordinator
@@ -288,7 +292,7 @@ stages:
       - App health, store feedback, crash signals, and product metrics are covered.
       - Next iteration inputs are traceable to observed user or release signals.
       - Iteration is explicitly scoped, not automatic continuation.
-      - Post-release only: this stage is skipped unless release was executed.
+      - "Post-release only: this stage is skipped unless release was executed."
     gate:
       type: quality_check
       by: coordinator

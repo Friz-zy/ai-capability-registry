@@ -7,7 +7,7 @@ entry_conditions:
 clarification_questions:
   - Which teams, services, and developer journeys should the platform support?
   - What pain points, standards, and operational requirements already exist?
-  - What should be delivered first: templates, pipelines, portal, docs, or observability defaults?
+  - "What should be delivered first: templates, pipelines, portal, docs, or observability defaults?"
 delegation_mode:
   type: staged_parallel
   rules:

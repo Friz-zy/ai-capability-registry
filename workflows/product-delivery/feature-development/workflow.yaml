@@ -1,6 +1,6 @@
 id: feature-development
 name: Feature Development Workflow
-description: Workflow for adding or changing functionality in an existing product with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
+description: "Workflow for adding or changing functionality in an existing product with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up."
 entry_conditions:
   - User wants to add, change, or improve functionality in an existing product.
   - Existing product, users, codebase, business rules, or delivery constraints already exist.
@@ -10,8 +10,8 @@ clarification_questions:
   - Who is the target user?
   - What should be explicitly out of scope?
   - Are there existing designs, APIs, codebase constraints, analytics, or business rules?
-  - What output should this run produce: feature spec, technical plan, tasks, implementation, review, or full workflow result?
-  - What is the agreed scope: specification only, plan only, implementation+verification, or full delivery with release?
+  - "What output should this run produce: feature spec, technical plan, tasks, implementation, review, or full workflow result?"
+  - "What is the agreed scope: specification only, plan only, implementation+verification, or full delivery with release?"
 delegation_mode:
   type: staged_parallel
   rules:
@@ -31,7 +31,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Understand business value, target users, constraints, existing behavior, and success metrics. Produce a testable feature specification.
+    coordinator_goal: Understand business value, target users, constraints, existing behavior, and success metrics. Produce a testable feature specification. When producer workflows were selected first, their handoff artifacts bind here with provenance and no-overwrite semantics; api-design's implementation_handoff carries the source acceptance criteria/IDs and compatibility/versioning constraints, and integration-development, technical-debt-refactoring, test-planning, or automated-testing artifacts bind only when those workflows were selected. feature_spec references carried content instead of rewriting it, and unselected producers contribute no inputs.
     roles:
       - product-manager
       - business-analyst
@@ -55,6 +55,7 @@ stages:
       - Out-of-scope items, existing constraints, and current behavior baseline are listed.
       - Compatibility, migration, and shared-code risks are identified.
       - Permissions and regression risk areas are explicit.
+      - When api-design was selected first, feature_spec records the carried implementation_handoff, source acceptance criteria/IDs, and compatibility/versioning constraints as provenance without rewriting them; unselected producers contribute no mandatory inputs.
     gate:
       type: approval_required
       by: coordinator
@@ -87,7 +88,7 @@ stages:
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Decide how the feature fits existing architecture without creating avoidable regression risk. Produce implementation plan traceable to spec. Consumes UX artifacts when produced; otherwise uses feature_spec directly.
+    coordinator_goal: Decide how the feature fits existing architecture without creating avoidable regression risk. Produce implementation plan traceable to spec. Consumes UX artifacts when produced; otherwise uses feature_spec directly. Carried api-design compatibility/versioning constraints, and integration, refactoring, test-planning, or automated-testing constraints when those workflows were selected, bound api_changes and the implementation plan; producer constraints and plans are consumed as carried provenance and are not overwritten by delivery-authored content.
     roles:
       - solution-architect
       - tech-lead
@@ -112,6 +113,7 @@ stages:
       - Backward compatibility and regression risk are considered.
       - Implementation plan is explicit, ordered, and reviewable.
       - UX artifacts (user_flows, design_system_fit) are used when produced; feature_spec serves as the UX disposition when no UX artifacts were produced.
+      - Carried producer constraints and plans (api-design when selected; integration-development, technical-debt-refactoring, test-planning, or automated-testing only when selected) are preserved and traced instead of overwritten.
     gate:
       type: architecture_review
       by: coordinator
@@ -145,7 +147,7 @@ stages:
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define coverage for the new feature and regression scope for affected existing behavior. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
+    coordinator_goal: Define coverage for the new feature and regression scope for affected existing behavior. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here. When api-design or integration-development was selected, the carried contract_test_plan with its negative cases binds into the test plan, and carried verification_evidence_requirements merge without overwriting producer-specified evidence.
     roles:
       - qa-engineer
     inputs:
@@ -164,7 +166,8 @@ stages:
       - Regression scope is defined for affected existing behavior.
       - Automation candidates are listed.
       - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
-      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+      - "Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced."
+      - Carried contract/negative test plans and verification_evidence_requirements from selected producers are included and traceable to their source acceptance criteria/IDs; no producer artifacts are invented when none were selected.
     gate:
       type: quality_check
       by: coordinator
@@ -192,7 +195,7 @@ stages:
       by: coordinator
   - id: verification
     name: Verification
-    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage. When producers were selected, verification executes their carried contract/negative test plan and reports evidence against the carried verification_evidence_requirements and source acceptance criteria/IDs; missing producer evidence is reported as missing, never as passed.
     roles:
       - qa-engineer
       - devops-platform-engineer
@@ -212,6 +215,7 @@ stages:
       - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
       - Failures return to implementation for remediation and affected re-verification.
       - Unavailable environment checks are reported honestly, not marked as passed.
+      - Evidence for carried producer acceptance criteria/IDs is measured against the carried verification_evidence_requirements; absent or unrun producer evidence is not marked as passed.
     gate:
       type: quality_check
       by: coordinator
@@ -244,7 +248,7 @@ stages:
       - Support and release communications are included.
       - Feedback collection plan assigns owners for support, analytics, and user signals.
       - Scope decision is explicit and recorded.
-      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
+      - "Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts."
     gate:
       type: final_review
       by: coordinator
@@ -269,7 +273,7 @@ stages:
       - Support and analytics signals are assigned owners.
       - Follow-up work is separated from original scope.
       - Iteration is explicitly scoped, not automatic continuation.
-      - Post-release only: this stage is skipped unless release was executed and follow-up is separately agreed in scope.
+      - "Post-release only: this stage is skipped unless release was executed and follow-up is separately agreed in scope."
     gate:
       type: quality_check
       by: coordinator

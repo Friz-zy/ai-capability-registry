@@ -16,6 +16,20 @@ REQUIRED_AGENT_FIELDS = {"id", "name", "supports"}
 REQUIRED_PROFILE_FIELDS = {"id", "name", "include"}
 REQUIRED_TASK_FIELDS = {"id", "name", "description", "categories", "keywords"}
 REQUIRED_WORKFLOW_FIELDS = {"id", "name", "description"}
+# Shared structural contract for every registry-referenced workflow manifest.
+# The workflow schema (workflows/templates/schemas/workflow.schema.yaml)
+# requires id, name, entry_conditions, clarification_questions, and stages;
+# the repository additionally requires description metadata, so this root
+# set is intentionally stronger than the schema's required list.
+REQUIRED_MANIFEST_ROOT_FIELDS = {"id", "name", "description", "stages", "entry_conditions", "clarification_questions"}
+REQUIRED_STAGE_FIELDS = {
+    "id", "name", "coordinator_goal", "roles", "inputs", "outputs",
+    "acceptance_criteria", "gate",
+}
+MANIFEST_ROOT_STRING_FIELDS = ("id", "name", "description")
+MANIFEST_ROOT_STRING_LIST_FIELDS = ("entry_conditions", "clarification_questions")
+MANIFEST_STAGE_STRING_FIELDS = ("id", "name", "coordinator_goal")
+MANIFEST_STAGE_LIST_FIELDS = ("roles", "inputs", "outputs", "acceptance_criteria")
 ALLOWED_SOURCE_TYPES = {"git", "docker", "hosted_https", "hosted_https_oauth", "hosted_or_docker"}
 # Normalized reasoning effort scale shared by per-model `level`, inline preset levels,
 # reasoning_tier_map, and the provider reasoning tables.
@@ -857,6 +871,130 @@ def validate_route_manifest(manifest: dict, workflow_id: str, errors: list[str])
         require(isinstance(handoff, dict) and handoff.get("automatic") is False, "idea-validation: GO handoff must be non-automatic", errors)
 
 
+def validate_workflow_manifest(
+    manifest: dict,
+    workflow_id: str,
+    manifest_path: str,
+    errors: list[str],
+) -> None:
+    """Validate the shared structural contract of one workflow manifest.
+
+    Args:
+        manifest: Parsed workflow manifest.
+        workflow_id: Registry workflow identifier owning the manifest.
+        manifest_path: Repository-relative manifest path for error messages.
+        errors: List accumulating validation error messages.
+    """
+    prefix = f"workflow {workflow_id} ({manifest_path})"
+    missing_root_fields = REQUIRED_MANIFEST_ROOT_FIELDS - set(manifest)
+    require(not missing_root_fields, f"{prefix}: missing root fields {sorted(missing_root_fields)}", errors)
+    for field_name in MANIFEST_ROOT_STRING_FIELDS:
+        field_value = manifest.get(field_name)
+        require(
+            isinstance(field_value, str) and bool(field_value.strip()),
+            f"{prefix}: root {field_name} must be a non-empty string",
+            errors,
+        )
+    require(
+        manifest.get("id") == workflow_id,
+        f"{prefix}: root id must match the registry workflow id",
+        errors,
+    )
+    for field_name in MANIFEST_ROOT_STRING_LIST_FIELDS:
+        if field_name not in manifest:
+            # Absence is reported once through the missing-root-fields check.
+            continue
+        field_value = manifest[field_name]
+        # The workflow schema declares each of these fields as an array, so a
+        # scalar or bare-key null value is a container-shape error.
+        require(
+            isinstance(field_value, list),
+            f"{prefix}: root {field_name} must be a list",
+            errors,
+        )
+        if isinstance(field_value, list):
+            for item in field_value:
+                require(
+                    isinstance(item, str) and bool(item.strip()),
+                    f"{prefix}: root {field_name} must contain only strings",
+                    errors,
+                )
+    stages = manifest.get("stages")
+    if not isinstance(stages, list) or not stages:
+        errors.append(f"{prefix}: stages must be a non-empty list")
+        return
+    for stage_position, stage in enumerate(stages):
+        if not isinstance(stage, dict):
+            errors.append(f"{prefix}: stage {stage_position} must be a mapping")
+            continue
+        raw_stage_id = stage.get("id")
+        stage_id = raw_stage_id if isinstance(raw_stage_id, str) and raw_stage_id else f"position {stage_position}"
+        missing_stage_fields = REQUIRED_STAGE_FIELDS - set(stage)
+        require(
+            not missing_stage_fields,
+            f"{prefix}: stage {stage_id} is missing fields {sorted(missing_stage_fields)}",
+            errors,
+        )
+        for field_name in MANIFEST_STAGE_STRING_FIELDS:
+            field_value = stage.get(field_name)
+            require(
+                isinstance(field_value, str) and bool(field_value.strip()),
+                f"{prefix}: stage {stage_id} {field_name} must be a non-empty string",
+                errors,
+            )
+        for field_name in MANIFEST_STAGE_LIST_FIELDS:
+            field_value = stage.get(field_name)
+            require(
+                isinstance(field_value, list),
+                f"{prefix}: stage {stage_id} {field_name} must be a list",
+                errors,
+            )
+            # Schema-declared string arrays: every item must be a string so a
+            # standard YAML parser cannot diverge into mapping-valued entries.
+            # Intentional mapping-valued sequence fields outside this tuple
+            # (gate mappings, bugfix stage entry_conditions objects, escalation
+            # and policy/workflow metadata) are deliberately not checked.
+            if isinstance(field_value, list):
+                for item in field_value:
+                    require(
+                        isinstance(item, str) and bool(item.strip()),
+                        f"{prefix}: stage {stage_id} {field_name} must contain only strings",
+                        errors,
+                    )
+        require(isinstance(stage.get("gate"), dict), f"{prefix}: stage {stage_id} gate must be a mapping", errors)
+
+
+def validate_workflow_manifests(workflows: list[dict], errors: list[str]) -> None:
+    """Strictly load and structurally validate every referenced manifest.
+
+    Args:
+        workflows: Registry workflow entries carrying manifest references.
+        errors: List accumulating validation error messages.
+    """
+    for workflow in workflows:
+        workflow_id = workflow.get("id", "<unknown>")
+        manifest_path = workflow.get("manifest")
+        if not isinstance(manifest_path, str) or not manifest_path.strip():
+            errors.append(f"workflow {workflow_id}: manifest path is required")
+            continue
+        manifest_file = ROOT / manifest_path
+        if not manifest_file.is_file():
+            errors.append(f"workflow {workflow_id}: manifest file is missing: {manifest_path}")
+            continue
+        try:
+            # Strict plain-scalar mode is scoped to workflow manifests so the
+            # description/goal colon-space errors and ambiguous plain items in
+            # schema-declared string arrays cannot regress.
+            manifest = registry_lib.load_yaml(manifest_file, reject_unquoted_colon_space=True)
+        except RegistryError as exc:
+            errors.append(f"workflow {workflow_id}: unable to load workflow manifest: {exc}")
+            continue
+        if not isinstance(manifest, dict):
+            errors.append(f"workflow {workflow_id} ({manifest_path}): manifest must be a mapping")
+            continue
+        validate_workflow_manifest(manifest, workflow_id, manifest_path, errors)
+
+
 def validate_model_tiers(errors: list[str]) -> None:
     """Validate registry/model-tiers.yaml additively.
 
@@ -970,6 +1108,7 @@ def main() -> int:
     validate_skills(registry["skills"], trust_levels, agent_ids, errors)
     validate_mcp(registry["mcp_servers"], trust_levels, agent_ids, policies, allowed_keywords, errors)
     validate_model_tiers(errors)
+    validate_workflow_manifests(registry["workflows"], errors)
 
     workflow_ids = {workflow.get("id") for workflow in registry["workflows"]}
     task_ids = {task.get("id") for task in registry["tasks"]}

@@ -25,6 +25,23 @@ SKILLS_DIR = ROOT / "skills"
 RISK_ORDER = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
 ENFORCEMENT_ORDER = ["prompt_guidance", "static_validation", "runtime_preflight", "human_gate"]
 SEMANTIC_CONDITION_ID_PATTERN = re.compile(r"^[a-z][a-z0-9_]*$")
+# String-array keys declared by workflows/templates/schemas/workflow.schema.yaml
+# (top-level entry_conditions and clarification_questions; stage roles, inputs,
+# outputs, and acceptance_criteria). In strict workflow-manifest mode a plain
+# sequence item containing ': ' under one of these keys is rejected because a
+# standard YAML parser would read it as a single-key mapping instead of a
+# string. Mapping-valued sequence items under other keys (for example bugfix
+# stage entry_conditions objects) keep their existing semantics.
+WORKFLOW_SCHEMA_STRING_LIST_KEYS = frozenset(
+    {
+        "entry_conditions",
+        "clarification_questions",
+        "roles",
+        "inputs",
+        "outputs",
+        "acceptance_criteria",
+    }
+)
 PROJECTED_POLICY_RENDER_FIELDS = frozenset(
     {
         "access_gate",
@@ -85,6 +102,20 @@ def _strip_comment(line: str) -> str:
     return line
 
 
+def _is_quoted_scalar(value: str) -> bool:
+    """Return whether a scalar is explicitly quoted.
+
+    Args:
+        value: Raw scalar text from the YAML subset.
+
+    Returns:
+        True for single- or double-quoted scalars.
+    """
+    return (value.startswith('"') and value.endswith('"')) or (
+        value.startswith("'") and value.endswith("'")
+    )
+
+
 def _scalar(value: str) -> Any:
     value = value.strip()
     if value in {"", "null", "Null", "NULL", "~"}:
@@ -133,10 +164,43 @@ def _prepare_lines(path: Path) -> list[tuple[int, str, int]]:
     return prepared
 
 
-def load_yaml(path: Path) -> Any:
+def load_yaml(path: Path, reject_unquoted_colon_space: bool = False) -> Any:
+    """Parse a file using the conservative YAML subset documented above.
+
+    Args:
+        path: File to parse.
+        reject_unquoted_colon_space: Opt-in strict mode for workflow manifests.
+            When true, a plain (unquoted) scalar in a key/value position -- a
+            mapping value or a list-item mapping value -- is rejected if it
+            contains ``": "`` because an external YAML parser would treat the
+            document as malformed or as a nested mapping. The same rejection
+            applies to plain list items under the schema-declared string-array
+            keys in WORKFLOW_SCHEMA_STRING_LIST_KEYS, which an external parser
+            would read as single-key mappings instead of strings. Quoted
+            scalars stay valid, and sequence items under other keys (for
+            example intentional mapping-valued metadata) keep their existing
+            semantics. The default (False) preserves existing security policy
+            and registry parsing semantics.
+
+    Returns:
+        Parsed YAML value.
+
+    Raises:
+        RegistryError: If the restricted YAML syntax, indentation, or (in strict
+            mode) an unquoted colon-space plain scalar is invalid.
+    """
     lines = _prepare_lines(path)
 
-    def parse_block(index: int, indent: int) -> tuple[Any, int]:
+    def reject_plain_colon_space(value: str, line_no: int, subject: str) -> None:
+        """Reject strict-mode plain scalars that contain a colon-space."""
+        if not reject_unquoted_colon_space or _is_quoted_scalar(value):
+            return
+        if ": " in value:
+            raise RegistryError(
+                f"{path}:{line_no}: unquoted ': ' in {subject}; quote or fold the value"
+            )
+
+    def parse_block(index: int, indent: int, parent_key: str | None = None) -> tuple[Any, int]:
         if index >= len(lines):
             return {}, index
         current_indent, text, _ = lines[index]
@@ -161,6 +225,8 @@ def load_yaml(path: Path) -> Any:
                     continue
                 if re.match(r"^[A-Za-z0-9_.-]+:(?:\s+|$)", rest):
                     key, value = _split_key_value(rest)
+                    if value is not None:
+                        reject_plain_colon_space(value, line_no, "plain scalar")
                     item: dict[str, Any] = {key: _scalar(value) if value is not None else None}
                     if value is None:
                         if index < len(lines) and lines[index][0] == indent + 4:
@@ -189,12 +255,17 @@ def load_yaml(path: Path) -> Any:
                             )
                     items.append(item)
                 else:
+                    # A plain string-array item containing ': ' would be read
+                    # as a single-key mapping by a standard YAML parser,
+                    # silently diverging from the schema's declared item type.
+                    if parent_key in WORKFLOW_SCHEMA_STRING_LIST_KEYS:
+                        reject_plain_colon_space(rest, line_no, f"plain {parent_key} item")
                     items.append(_scalar(rest))
             return items, index
 
         mapping: dict[str, Any] = {}
         while index < len(lines):
-            line_indent, line_text, _ = lines[index]
+            line_indent, line_text, line_no = lines[index]
             if line_indent < indent:
                 break
             if line_indent != indent:
@@ -207,10 +278,11 @@ def load_yaml(path: Path) -> Any:
             index += 1
             if value is None:
                 if index < len(lines) and lines[index][0] > indent:
-                    mapping[key], index = parse_block(index, lines[index][0])
+                    mapping[key], index = parse_block(index, lines[index][0], key)
                 else:
                     mapping[key] = None
             else:
+                reject_plain_colon_space(value, line_no, "plain scalar")
                 mapping[key] = _scalar(value)
         return mapping, index
 

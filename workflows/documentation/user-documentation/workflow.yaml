@@ -47,7 +47,7 @@ stages:
       by: coordinator
   - id: content_creation
     name: Content Creation
-    coordinator_goal: Draft in-scope artifacts only: help center article, onboarding guide, FAQ, how-to guides, and release notes as agreed.
+    coordinator_goal: "Draft in-scope artifacts only: help center article, onboarding guide, FAQ, how-to guides, and release notes as agreed."
     roles:
       - technical-writer
       - ux-ui-designer

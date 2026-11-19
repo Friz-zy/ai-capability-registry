@@ -7,7 +7,7 @@ entry_conditions:
 clarification_questions:
   - What problem, audience, and context should be evaluated?
   - What evidence or constraints already exist?
-  - What decision is needed: go, no-go, pivot, research more, or MVP scope?
+  - "What decision is needed: go, no-go, pivot, research more, or MVP scope?"
   - What timeline, budget, or market constraints should shape the recommendation?
 delegation_mode:
   type: staged_parallel

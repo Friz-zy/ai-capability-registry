@@ -47,7 +47,7 @@ stages:
       by: coordinator
   - id: content_design
     name: Content Design
-    coordinator_goal: Draft structure and content for in-scope artifacts only: README, API docs, architecture docs, deployment, or troubleshooting as agreed.
+    coordinator_goal: "Draft structure and content for in-scope artifacts only: README, API docs, architecture docs, deployment, or troubleshooting as agreed."
     roles:
       - technical-writer
       - solution-architect

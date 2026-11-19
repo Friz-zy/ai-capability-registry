@@ -7,7 +7,7 @@ entry_conditions:
 clarification_questions:
   - What jurisdictions, regulations, users, and data categories are in scope?
   - What product, policy, vendor, or processing activity should be reviewed?
-  - What decision or artifact is needed: checklist, policy notes, data map, or risk report?
+  - "What decision or artifact is needed: checklist, policy notes, data map, or risk report?"
 delegation_mode:
   type: staged_parallel
   rules:

@@ -8,7 +8,7 @@ clarification_questions:
   - What workload, user journey, service, or system should be tested?
   - What latency, throughput, concurrency, capacity, or reliability goals exist?
   - What production-like data, environment, and observability are available?
-  - What is the agreed scope: plan-only (scenarios/hypotheses), execution with measured results, or optimization plan from existing data?
+  - "What is the agreed scope: plan-only (scenarios/hypotheses), execution with measured results, or optimization plan from existing data?"
 delegation_mode:
   type: staged_parallel
   rules:
@@ -158,8 +158,8 @@ stages:
       - Optimization plan is prioritized by measured bottlenecks (when Execution stage ran) or plausible hypotheses (plan-only), with clear labeling of evidence source.
       - Validation and rollout safeguards are clear.
       - Execution is conditional on explicit scope agreement and runtime preflight; does not imply production load authorization. Keep load/stress as independent route.
-      - Plan-only route: this stage consumes only test_scenarios, bottleneck_hypotheses, capacity_estimate, and scope_agreement; execution-only artifacts (measured_results, hypothesis_validation, capacity_measured, bottleneck_evidence) are absent and not required.
-      - Execution route: this stage consumes all inputs; measured artifacts take precedence over hypotheses for prioritization.
+      - "Plan-only route: this stage consumes only test_scenarios, bottleneck_hypotheses, capacity_estimate, and scope_agreement; execution-only artifacts (measured_results, hypothesis_validation, capacity_measured, bottleneck_evidence) are absent and not required."
+      - "Execution route: this stage consumes all inputs; measured artifacts take precedence over hypotheses for prioritization."
     gate:
       type: final_review
       by: coordinator

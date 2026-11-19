@@ -1,15 +1,15 @@
 id: saas-from-scratch
 name: SaaS From Scratch Workflow
-description: Workflow for creating a new SaaS product, platform, marketplace, dashboard, or web service from zero with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up.
+description: "Workflow for creating a new SaaS product, platform, marketplace, dashboard, or web service from zero with specification-driven delivery: specification + testable acceptance -> plan -> explicit implementation -> evidence-based verification -> release when scope includes it; post-release support/iteration is scoped follow-up."
 entry_conditions:
   - User wants to create a new web product, SaaS, platform, marketplace, dashboard, or service.
   - No stable existing product, users, codebase, or delivery process can be assumed.
 clarification_questions:
   - What problem should the product solve and for whom?
-  - What is the desired first release scope: prototype, MVP, beta, or production launch?
-  - What business constraints exist: timeline, budget, market, compliance, integrations, or team size?
+  - "What is the desired first release scope: prototype, MVP, beta, or production launch?"
+  - "What business constraints exist: timeline, budget, market, compliance, integrations, or team size?"
   - Are there known competitors, reference products, or customer research inputs?
-  - What output should this run produce: PRD, technical plan, task breakdown, implementation, or full workflow result?
+  - "What output should this run produce: PRD, technical plan, task breakdown, implementation, or full workflow result?"
 delegation_mode:
   type: staged_parallel
   rules:
@@ -30,7 +30,7 @@ conflict_resolution:
 stages:
   - id: discovery
     name: Discovery & Requirements
-    coordinator_goal: Understand the product opportunity, target users, value proposition, constraints, and MVP scope. Produce a testable PRD with explicit non-goals and feasibility constraints.
+    coordinator_goal: Understand the product opportunity, target users, value proposition, constraints, and MVP scope. Produce a testable PRD with explicit non-goals and feasibility constraints. When producer workflows were selected first, their handoff artifacts bind here with provenance and no-overwrite semantics; api-design's implementation_handoff carries the source acceptance criteria/IDs and compatibility/versioning constraints, and integration-development, technical-debt-refactoring, test-planning, or automated-testing artifacts bind only when those workflows were selected. The PRD references carried content instead of rewriting it, and unselected producers contribute no inputs.
     roles:
       - product-manager
       - business-analyst
@@ -59,6 +59,7 @@ stages:
       - Technical feasibility constraints and stack choices are identified.
       - Auth, billing, and infrastructure boundaries are defined where applicable.
       - Beta and early-user safeguards are documented.
+      - When api-design was selected first, the PRD records the carried implementation_handoff, source acceptance criteria/IDs, and compatibility/versioning constraints as provenance without rewriting them; unselected producers contribute no mandatory inputs.
     gate:
       type: approval_required
       by: coordinator
@@ -94,7 +95,7 @@ stages:
       by: coordinator
   - id: architecture_planning
     name: Architecture & Planning
-    coordinator_goal: Select a pragmatic technical approach and identify costly decisions before development starts. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced.
+    coordinator_goal: Select a pragmatic technical approach and identify costly decisions before development starts. Produce implementation plan traceable to PRD. Consumes UX artifacts when produced. Carried api-design compatibility/versioning constraints, and integration, refactoring, test-planning, or automated-testing constraints when those workflows were selected, bound api_contract_notes and the implementation plan; producer constraints and plans are consumed as carried provenance and are not overwritten by delivery-authored content.
     roles:
       - solution-architect
       - tech-lead
@@ -121,6 +122,7 @@ stages:
       - Major risks and reversibility tradeoffs are documented.
       - Implementation plan is explicit, ordered, and reviewable.
       - UX artifacts (user_flows, design_system_plan) are used when produced.
+      - Carried producer constraints and plans (api-design when selected; integration-development, technical-debt-refactoring, test-planning, or automated-testing only when selected) are preserved and traced instead of overwritten.
     gate:
       type: architecture_review
       by: coordinator
@@ -156,7 +158,7 @@ stages:
       by: coordinator
   - id: qa_testing
     name: QA & Testing
-    coordinator_goal: Define the quality strategy for a first release with limited regression history. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here.
+    coordinator_goal: Define the quality strategy for a first release with limited regression history. Produce test plan and verification evidence requirements. This stage is the Plan phase exit; plan-only scope terminates here. When api-design or integration-development was selected, the carried contract_test_plan with its negative cases binds into the test plan, and carried verification_evidence_requirements merge without overwriting producer-specified evidence.
     roles:
       - qa-engineer
     inputs:
@@ -175,7 +177,8 @@ stages:
       - Automation candidates are listed.
       - Performance and reliability risks are identified.
       - Verification evidence requirements specify reproducible commands, inputs, environment assumptions, and expected results.
-      - Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced.
+      - "Plan-only scope: this stage is the terminal gate; no implementation_changes, test_results, or release artifacts are produced."
+      - Carried contract/negative test plans and verification_evidence_requirements from selected producers are included and traceable to their source acceptance criteria/IDs; no producer artifacts are invented when none were selected.
     gate:
       type: quality_check
       by: coordinator
@@ -203,7 +206,7 @@ stages:
       by: coordinator
   - id: verification
     name: Verification
-    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage.
+    coordinator_goal: Execute tests against the implementation candidate, producing deterministic verification evidence with reproducible results. Only runs when agreed scope includes implementation and verification; plan-only and implementation-only scopes do not reach this stage. When producers were selected, verification executes their carried contract/negative test plan and reports evidence against the carried verification_evidence_requirements and source acceptance criteria/IDs; missing producer evidence is reported as missing, never as passed.
     roles:
       - qa-engineer
       - devops-platform-engineer
@@ -225,6 +228,7 @@ stages:
       - Verification evidence records reproducible commands, inputs, environment assumptions, expected results, and actual results.
       - Failures return to implementation for remediation and affected re-verification.
       - Unavailable environment checks are reported honestly, not marked as passed.
+      - Evidence for carried producer acceptance criteria/IDs is measured against the carried verification_evidence_requirements; absent or unrun producer evidence is not marked as passed.
     gate:
       type: quality_check
       by: coordinator
@@ -253,10 +257,10 @@ stages:
       - support_plan
       - feedback_collection_plan
     acceptance_criteria:
-      - When release is in agreed scope: rollout strategy is safe for early users with beta access, feature flags, or staged rollout; rollback path and monitoring are clear; customer communication and support plan are included; feedback collection plan assigns owners.
-      - When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision.
+      - "When release is in agreed scope: rollout strategy is safe for early users with beta access, feature flags, or staged rollout; rollback path and monitoring are clear; customer communication and support plan are included; feedback collection plan assigns owners."
+      - "When release is not in agreed scope: no release artifacts are required; workflow terminates after Verification with documented scope decision."
       - Scope decision is explicit and recorded.
-      - Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts.
+      - "Release-in-scope only: this stage runs after Verification gate passes; otherwise workflow terminates after Verification with no release artifacts."
     gate:
       type: final_review
       by: coordinator
@@ -282,7 +286,7 @@ stages:
       - Next iteration inputs are traceable to user and business signals.
       - Open assumptions are tracked for validation.
       - Iteration is explicitly scoped, not automatic continuation.
-      - Post-release only: this stage is skipped unless release was executed.
+      - "Post-release only: this stage is skipped unless release was executed."
     gate:
       type: quality_check
       by: coordinator
