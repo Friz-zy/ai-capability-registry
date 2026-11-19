@@ -89,9 +89,25 @@ class SecureSddValidationTests(unittest.TestCase):
         reviewer_requirements = " ".join(security_manifest["process_metadata"]["independent_reviewers"]["requirements"])
         self.assertIn("review snapshot gates only the dependent decision", reviewer_requirements)
         self.assertIn(
-            "Uncertainty about a material required condition blocks the dependent action",
+            "Uncertainty about a material required condition blocks only the dependent action",
             security_manifest["process_metadata"]["mandatory_independent_risk_gates"]["uncertainty_handling"]["requirement"],
         )
+        risk_gate = security_manifest["process_metadata"]["mandatory_independent_risk_gates"]
+        self.assertIn("not applicable", risk_gate["applicability"]["requirement"])
+        self.assertIn("do not create acceptance criteria", risk_gate["applicability"]["requirement"])
+        non_triggers = " ".join(risk_gate["applicability"]["non_triggers"])
+        self.assertIn("Missing optional historical provenance", non_triggers)
+        self.assertIn("concrete mismatch or integrity/tampering signal", non_triggers)
+        self.assertIn("no explicitly required task/project identity unresolved", non_triggers)
+        self.assertIn("does not block PLAN", " ".join(
+            next(stage for stage in security_manifest["stages"] if stage["id"] == "independent_spec_review")["acceptance_criteria"]
+        ))
+        security_review = next(stage for stage in security_manifest["stages"] if stage["id"] == "security_review")
+        self.assertIn("does not alone activate this review", security_review["required_when"])
+        self.assertIn("concrete integrity/tampering signal", security_review["required_when"])
+        self.assertIn("another HIGH/CRITICAL risk trigger", security_review["required_when"])
+        portable_guidance = (ROOT / "AGENTS.md.sdd").read_text(encoding="utf-8")
+        self.assertIn("missing or incomparable runtime metadata is unresolved, not a", portable_guidance)
 
     def test_rejects_missing_analyze_risk_evidence(self):
         """ANALYZE must retain every independent risk-topic output."""

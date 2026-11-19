@@ -62,8 +62,12 @@ process_metadata:
       - sandbox_privilege_assessment
       - risk_classification
       - unresolved_risk_findings
+    applicability:
+      requirement: Assess each topic against the actual changed scope and proposed action; record when a topic is not applicable instead of requiring universal proof or creating an extra gate. Risk topics do not create acceptance criteria or test gates unless an authoritative project or user requirement, or an applicable control, defines them.
+      non_triggers:
+        - Missing optional historical provenance for a user-authorized test-only local image, without a concrete mismatch or integrity/tampering signal, with required isolation verified, and with no explicitly required task/project identity unresolved, does not by itself trigger additional review.
     uncertainty_handling:
-      requirement: Uncertainty about a material required condition blocks the dependent action, not independent remediation, analysis, or implementation. Recheck applicability and seek current equivalent evidence; never invent historical provenance or claim uncertainty is a pass.
+      requirement: Uncertainty about a material required condition blocks only the dependent action, not independent remediation, analysis, or implementation. Missing optional historical provenance for a user-authorized local test image is not such a condition when its execution boundary is verified; record the unknown and treat the image as untrusted code. Recheck applicability and seek current equivalent evidence where a concrete mismatch or applicable project requirement exists; never invent historical provenance or claim uncertainty is a pass.
       escalation_workflows:
         - threat-modeling
         - security-review
@@ -200,8 +204,8 @@ stages:
     acceptance_criteria:
       - Review is performed by fresh, read-only reviewers.
       - Material findings are resolved, accepted through human escalation, or block progress.
-      - Fresh, read-only reviewers independently assess untrusted content and prompt injection, dependency provenance, quarantine, and integrity, and sandbox or privilege boundaries before PLAN.
-      - Uncertainty about a mandatory risk topic is escalated to threat-modeling or security-review and blocks PLAN until disposition.
+      - Fresh, read-only reviewers determine which untrusted-content, dependency provenance, quarantine, integrity, sandbox, and privilege risks apply to the proposed scope before PLAN; non-applicable topics are recorded without demanding unrelated evidence.
+      - Uncertainty about a material required condition is escalated to threat-modeling or security-review and blocks only its dependent action. Missing optional historical provenance for an isolated, user-authorized local test image does not block PLAN.
     gate:
       type: independent_review
       by: coordinator
@@ -246,7 +250,7 @@ stages:
     acceptance_criteria:
       - The stage emits only architecture_review_result with status reviewed, escalated, or not_applicable before CHECKLIST begins.
       - architecture_review_result contains every status-specific field declared by conditional_stage_results.
-      - A reviewed result assesses architecture, infrastructure, sandbox and privilege boundaries, and dependency provenance, quarantine, and integrity; uncertainty is escalated.
+      - A reviewed result assesses applicable architecture, infrastructure, sandbox and privilege boundaries, and dependency provenance, quarantine, and integrity; non-applicable topics are recorded as such. Uncertainty is escalated only when a material required condition depends on it.
     gate:
       type: conditional_architecture_review
       by: coordinator
@@ -349,8 +353,8 @@ stages:
       - Fresh, read-only ANALYZE reviewers are disjoint from IMPLEMENT roles and do not modify the change under review.
       - Affected scope and implementation risks are evidence-based.
       - Material analysis findings update the checklist before implementation.
-      - The independent review records assessments for prompt injection, dependency provenance, quarantine, and integrity, and sandbox and privilege boundaries, plus a risk classification and unresolved findings.
-      - Uncertainty about a mandatory risk topic is escalated to threat-modeling or security-review and blocks IMPLEMENT until disposition.
+      - The independent review records whether prompt injection, dependency provenance, quarantine, integrity, and sandbox or privilege topics apply, plus a risk classification and material unresolved findings.
+      - Uncertainty about a material required condition is escalated to threat-modeling or security-review and blocks only the dependent action. Missing optional historical provenance for an isolated, user-authorized local test image does not block IMPLEMENT.
     gate:
       type: independent_risk_review
       by: coordinator
@@ -425,7 +429,7 @@ stages:
   - id: security_review
     name: SECURITY REVIEW
     conditional: true
-    required_when: Risk assessment or verification findings identify security-sensitive implementation, release, dependency, authentication, authorization, secret, or infrastructure risk.
+    required_when: Risk assessment or verification identifies a material security-sensitive implementation, release, dependency-origin or integrity change, concrete integrity/tampering signal, authentication, authorization, secret, or infrastructure risk, or another HIGH/CRITICAL risk trigger or applicable control. Missing optional provenance for routine test-only use of a locally present image does not alone activate this review.
     coordinator_goal: Perform or explicitly escalate a risk-based security review after deterministic verification.
     roles:
       - security-engineer

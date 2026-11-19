@@ -548,6 +548,7 @@ class SecurityRuleGenerationTests(unittest.TestCase):
         self.assertIn("A practical Docker/Podman baseline", preflight_requirements)
         self.assertIn("do not inventory unrelated configuration", preflight_requirements)
         self.assertIn("Do not require package ownership", preflight_requirements)
+        self.assertIn("check the interpreter path/version used for this execution", preflight_requirements)
         self.assertIn("do not install or reconfigure a runtime or ask approval just to use it", preflight_requirements)
         self.assertIn("Name disposable test containers", preflight_requirements)
         self.assertIn("Docker/Podman `--rm`", preflight_requirements)
@@ -558,6 +559,38 @@ class SecurityRuleGenerationTests(unittest.TestCase):
         )
         self.assertIn("lxc", container_policy["ecosystems"])
         self.assertIn("lxd", container_policy["ecosystems"])
+
+    def test_local_test_images_do_not_require_historical_provenance(self):
+        """An isolated, user-authorized local test can proceed without OCI history."""
+        secure_policy = self.policies["secure_sdd_policy"]
+        sandbox_policy = secure_policy["contracts"]["sandbox"]
+        preflight_requirements = " ".join(sandbox_policy["preflight_must_verify"])
+        failure_behavior = " ".join(sandbox_policy["failure_behavior"])
+        container_policy = next(
+            tool
+            for tool in secure_policy["ecosystem_security_defaults"]["tools"]
+            if tool["id"] == "SDD-TOOL-CONTAINER-001"
+        )
+        container_requirements = " ".join(container_policy["requirements"])
+        risk_rules = " ".join(secure_policy["risk_model"]["rules"])
+
+        self.assertIn("Missing original OCI archives", preflight_requirements)
+        self.assertIn("does not alone block that local test", preflight_requirements)
+        self.assertIn("treat the image as untrusted code", preflight_requirements)
+        self.assertIn("stop if the expected identity cannot be verified or differs", preflight_requirements)
+        self.assertIn("launch by that immutable local ID", preflight_requirements)
+        self.assertIn("not an equivalent manifest digest", preflight_requirements)
+        self.assertIn("Missing or incomparable metadata is unresolved, not a match", preflight_requirements)
+        self.assertIn(
+            "Stop if artifact scope, client authority, integrity, or no-execution controls cannot be verified for data-only acquisition",
+            failure_behavior,
+        )
+        self.assertIn("unknown historical provenance alone is not a failure", failure_behavior)
+        self.assertIn("Missing original OCI archives", container_requirements)
+        self.assertIn("not a gate or reason to pull another image", container_requirements)
+        self.assertIn("not by itself a material risk trigger", risk_rules)
+        self.assertIn("All other risk-model triggers and applicable controls remain in force", risk_rules)
+        self.assertIn("do not invent checklist IDs", risk_rules)
 
     def test_noncritical_resource_gaps_do_not_require_approval(self):
         """Resource-control gaps cannot create a HUMAN gate or waive isolation."""

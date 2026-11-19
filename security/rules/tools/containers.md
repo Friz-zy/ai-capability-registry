@@ -6,7 +6,7 @@ Load `../universal.md` first. It remains in force and is referenced rather than 
 
 ## `SDD-TOOL-CONTAINER-001`
 
-**ID:** `SDD-TOOL-CONTAINER-001` | **Title:** none | **Group:** containers | **Risk:** `MEDIUM` | **Enforcement:** `static_validation` | **Ecosystems:** docker, podman, buildah, compose, oci, lxc, lxd | **Digest:** `0976b63682af91d56d83b59e3bb12d61623b4dca20e948e0adfc2f14a9f0d1e5`
+**ID:** `SDD-TOOL-CONTAINER-001` | **Title:** none | **Group:** containers | **Risk:** `MEDIUM` | **Enforcement:** `static_validation` | **Ecosystems:** docker, podman, buildah, compose, oci, lxc, lxd | **Digest:** `0dd290d88441dad5d20f94ce11028f8394a95e0c139217609c9b6c8aa721b2da`
 
 ### Applicability
 
@@ -31,6 +31,9 @@ Load `../universal.md` first. It remains in force and is referenced rather than 
   - Prefer non-root runtime, read-only filesystems, bounded resources, and ephemeral secret mounts.
   - Review downloads, package repositories, setuid files, services, and COPY scope.
   - Scan images and retain SBOM or provenance when required by project policy.
+  - A locally present image may be used for an explicitly user-authorized test-only run when its runtime-reported candidate identity has no concrete mismatch, no explicitly required task/project identity remains unverified, and the sandbox preflight passes. Missing original OCI archives, layer attestations, optional provenance, or registry access alone are not a gate or reason to pull another image; do not request credentials solely for optional provenance, report it as unknown, and do not represent the image as trusted.
+  - Resolve mutable tags to an immutable local image ID for launch; do not re-resolve a tag or pull remotely after preflight. Compare expected registry manifest digests only with like-for-like manifest metadata, not a local config/image ID.
+  - A task- or project-specified expected source or digest that is unverified or mismatched, a concrete integrity/tampering signal, production/release use, or expanded execution authority retains its applicable verification and review gates.
   - A Dockerfile or container runtime match alone does not establish HIGH risk or require host-wide firewall/cgroup proof. Escalate actual privileged mounts, host runtime sockets, exposed credentials, expanded authority, or unverified isolation for the affected operation.
   - For routine local checks, use available runtime defaults and a few explicit least-privilege settings; custom host policy is unnecessary when the workload already has the required isolation.
 

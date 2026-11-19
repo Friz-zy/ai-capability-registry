@@ -269,18 +269,43 @@ unchanged boundary; non-critical resource-limit gaps alone do not invalidate it.
 A changed privileged mount, exposed secret, or required network restriction still
 needs fresh action-specific verification.
 
-For an existing local helper, review its source, path, interpreter, and arguments.
-A normal binary path and version are enough for an already installed runtime unless
-there is a concrete sign of replacement, integrity failure, or untrusted origin.
-Do not require RPM ownership, package-integrity, or historical provenance checks
-for every helper or interpreter invocation. A helper's digest can confirm which
-file was reviewed, but does not prove its publisher.
+For an existing local tool or helper, check its normal path, version, and effective
+arguments. For scripts or wrappers, also check the interpreter path and version
+used for this execution. Inspect source when it is available, or when a concrete
+mismatch or suspicious behavior warrants it. A normal binary path and version are
+enough for an already installed runtime unless there is a concrete sign of
+replacement or integrity failure. Do not require source access, package ownership,
+package-integrity, or historical provenance checks for every helper or interpreter
+invocation. A helper's digest can identify bytes, but does not prove its publisher.
+
+For an explicitly user-authorized test-only run, a locally present Docker or
+Podman image may be selected using its runtime-reported name or tag, image ID or
+digest, and config or version when available. These identify the candidate; they
+do not prove publisher authenticity or full layer provenance. Missing original
+OCI archives, layer attestations, optional signatures or SBOMs, remote registry
+access do not alone block the test or require another pull. Do not request
+registry credentials solely to obtain optional provenance. Record provenance as
+unknown, treat the image as untrusted code, and verify the ordinary low-privilege
+runtime boundary. A concrete mismatch against a task- or project-specified source
+or digest, an integrity/tampering signal, or inability to verify required
+isolation still blocks that execution. Resolve mutable tags to an
+immutable local image ID during preflight and launch by that ID or an equivalent
+pinned local reference; do not re-resolve the tag or pull remotely after
+inspection. Match an expected registry manifest digest to like-for-like manifest
+metadata, not a local config/image ID. If the task or project requires an exact
+source or digest, missing or incomparable runtime metadata is unresolved, not a
+match, and the image must not be launched until that expectation is verified.
+User authorization is limited to the named image and test scope, not production,
+privileged execution, host secrets or sockets, or broader network access. Other
+applicable risk-based review gates remain in force; the missing optional
+provenance alone does not activate them.
 
 If a check is unavailable, use an equivalent check or another already available
 runtime. Missing optional host inspection or historical provenance is not by
-itself a reason to stop. Pause only the execution whose required property remains
-unclear, state that property and the simplest next check, and continue independent
-implementation, static analysis, or offline verification.
+itself a reason to stop or to require independent Security or Architecture review.
+Pause only the execution whose required property remains unclear, state that
+property and the simplest next check, and continue independent implementation,
+static analysis, or offline verification.
 
 Sandbox execution should use least privilege, no host credentials or agent tokens,
 no unnecessary sockets or capabilities, resource limits, disabled network unless
@@ -323,6 +348,9 @@ Assess the actual change to authority, exposure, reversibility, and execution
 scope. Domain labels such as dependencies, parsers, network, infrastructure, or
 cryptography identify review topics, not automatic gate activation. A path match
 or tool presence is not evidence that its trust boundary changed.
+Review topics are assessment inputs, not new acceptance criteria or test gates.
+Require a test or gate only when an authoritative user or project requirement, or
+an applicable control, defines it; do not invent checklist IDs or evidence requirements.
 
 Risk classification controls assurance depth. HIGH-risk work requires an
 independent security review. CRITICAL or trust-boundary work requires an
