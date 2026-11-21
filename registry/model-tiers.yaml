@@ -1140,6 +1140,12 @@ recommended_defaults:
     codex-critical:
       model: gpt-6-luna
       level: low
+    kilo-codex:
+      model: kilo-auto/free
+      level: max
+    kilo-codex-critical:
+      model: kilo-auto/free
+      level: max
     zai-codex:
       model: glm-5.3-flash
       level: low
@@ -1201,6 +1207,12 @@ recommended_defaults:
     codex-critical:
       model: gpt-6-luna
       level: high
+    kilo-codex:
+      model: kilo-auto/free
+      level: max
+    kilo-codex-critical:
+      model: kilo-auto/free
+      level: max
     zai-codex:
       model: zai-coding-plan/glm-5.3-flash
       level: high
@@ -1262,6 +1274,12 @@ recommended_defaults:
     codex-critical:
       model: gpt-6.2-sol
       level: low
+    kilo-codex:
+      model: gpt-6-luna
+      level: max
+    kilo-codex-critical:
+      model: gpt-6.2-sol
+      level: low
     zai-codex:
       model: zai-coding-plan/glm-5.3
       level: max
@@ -1321,6 +1339,12 @@ recommended_defaults:
       model: gpt-6.2-sol
       level: low
     codex-critical:
+      model: gpt-6.2-sol
+      level: medium
+    kilo-codex:
+      model: gpt-6.2-sol
+      level: low
+    kilo-codex-critical:
       model: gpt-6.2-sol
       level: medium
     zai-codex:
