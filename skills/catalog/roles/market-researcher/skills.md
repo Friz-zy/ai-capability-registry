@@ -18,7 +18,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **lead-generation**: 1 skills
 - **link**: 1 skills
 - **marketing**: 17 skills
-- **metrics**: 3 skills
+- **metrics**: 2 skills
 - **outreach**: 1 skills
 - **pipeline**: 4 skills
 - **planning**: 19 skills

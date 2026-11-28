@@ -4,6 +4,44 @@
 # `exists=false` means the skill was previously cataloged but is absent from current external sources.
 source: "friz-zy-security-skills"
 skills:
+  - id: "external/friz-zy-security-skills/sandbox-security"
+    exists: true
+    enabled: true
+    name: "sandbox-security"
+    description: "Select and use secure execution environments for code execution, package installation, builds, testing, and untrusted workloads. Covers Docker, Podman, Linux, macOS, Windows, WSL2, and Kubernetes."
+    source: "friz-zy-security-skills"
+    path: "external/friz-zy-security-skills/sandbox-security"
+    skill_file: "external/friz-zy-security-skills/sandbox-security/SKILL.md"
+    keywords:
+      - "container"
+      - "docker"
+      - "kubernetes"
+      - "security"
+  - id: "external/friz-zy-security-skills/security-core"
+    exists: true
+    enabled: true
+    name: "security-core"
+    description: "Apply practical security rules to agent tasks, tool usage, code execution, data handling, and software dependencies without unnecessary restrictions or repeated checks."
+    source: "friz-zy-security-skills"
+    path: "external/friz-zy-security-skills/security-core"
+    skill_file: "external/friz-zy-security-skills/security-core/SKILL.md"
+    keywords:
+      - "access"
+      - "risk"
+      - "safety"
+      - "security"
+  - id: "external/friz-zy-security-skills/security-shared"
+    exists: true
+    enabled: true
+    name: "security-shared"
+    description: "Security profile for public, customer-facing, organizational, and multi-user agents operating with runtime-enforced access controls."
+    source: "friz-zy-security-skills"
+    path: "external/friz-zy-security-skills/security-shared"
+    skill_file: "external/friz-zy-security-skills/security-shared/SKILL.md"
+    keywords:
+      - "authentication"
+      - "security"
+      - "trust"
   - id: "external/friz-zy-security-skills/skill-inspector"
     exists: true
     enabled: true
@@ -13,28 +51,10 @@ skills:
     path: "external/friz-zy-security-skills/skill-inspector"
     skill_file: "external/friz-zy-security-skills/skill-inspector/SKILL.md"
     keywords:
-      - "agent-skills"
-      - "chain"
-      - "code"
+      - "audit"
       - "code-review"
-      - "docker"
-      - "gate"
-      - "injection"
-      - "install"
-      - "install-gate"
       - "mcp"
-      - "plugin-vetting"
-      - "podman"
-      - "prompt"
-      - "prompt-injection"
-      - "review"
-      - "scanner"
       - "security"
-      - "skill-scanner"
-      - "skillspector"
-      - "supply"
-      - "supply-chain"
-      - "vetting"
   - id: "external/friz-zy-security-skills/supply-chain-security-check"
     exists: true
     enabled: true
@@ -44,15 +64,8 @@ skills:
     path: "external/friz-zy-security-skills/supply-chain-security-check"
     skill_file: "external/friz-zy-security-skills/supply-chain-security-check/SKILL.md"
     keywords:
-      - "auditing"
+      - "audit"
       - "container"
-      - "dependency"
-      - "linux"
-      - "lockfiles"
-      - "malicious"
-      - "packages"
-      - "sbom"
+      - "docker"
       - "security"
       - "supply-chain"
-      - "updates"
-      - "vulnerabilities"

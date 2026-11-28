@@ -158,6 +158,11 @@ Reverse engineers binaries using Ghidra's headless analyzer. Use when decompilin
 
 File: `external/trailofbits-skills-curated/plugins/ghidra-headless/skills/ghidra-headless/SKILL.md`
 
+### gitops-delivery
+Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
+
+File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
+
 ### graph-evolution
 Compares Trailmark code graphs at two source code snapshots (git commits, tags, or directories) to surface security-relevant structural changes. Detects new attack paths, complexity shifts, blast radius growth, taint propagation changes, and privilege boundary modifications that text diffs miss. Use when comparing code between commits or tags, analyzing structural evolution, detecting attack surface growth, reviewing what changed between audit snapshots, or finding security-relevant changes that text diffs miss.
 
@@ -178,10 +183,20 @@ Detects fail-open insecure defaults (hardcoded secrets, weak auth, permissive se
 
 File: `external/trailofbits-skills/plugins/insecure-defaults/skills/insecure-defaults/SKILL.md`
 
+### kubernetes-operators
+Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliation controllers using Kubebuilder/controller-runtime or equivalent. Use for API schemas, defaulting/validation webhooks, conditions/status, finalizers, owner references, RBAC, watch predicates, leader election, retries and envtest/kind integration tests.
+
+File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
+
 ### kubernetes-security
 Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
 
 File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
+
+### kubernetes-workloads
+Create, refactor, review, and validate deployable Kubernetes workload YAML, Helm charts, and Kustomize overlays. Use for choosing Deployment/StatefulSet/DaemonSet/Job/CronJob, Services and traffic entry, startup/readiness/liveness probes, resource sizing, config and volumes, topology placement, rollout strategies, Helm values, and pre-deploy validation.
+
+File: `external/friz-zy-devops-skills/kubernetes-workloads/SKILL.md`
 
 ### last30days
 Researches a topic from the last 30 days on Reddit, X, and the web. Surfaces real community discussions with engagement metrics and synthesizes findings into actionable insights. Use when the user wants to know what people are saying about a topic right now.
@@ -192,6 +207,11 @@ File: `external/trailofbits-skills-curated/plugins/last30days/skills/last30days/
 LibAFL is a modular fuzzing library for building custom fuzzers. Use for advanced fuzzing needs, custom mutators, or non-standard fuzzing targets.
 
 File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/libafl/SKILL.md`
+
+### linux-systemd-services
+Write, review, harden, test and troubleshoot systemd service, socket, timer and mount units on Linux. Use for unit dependencies, service identities, credentials, filesystem sandboxing, resource limits, restart policies, journald, service activation, upgrade and rollback. Use ansible-automation to distribute units across hosts.
+
+File: `external/friz-zy-devops-skills/linux-systemd-services/SKILL.md`
 
 ### mermaid-to-proverif
 Translates Mermaid sequenceDiagrams describing cryptographic protocols into ProVerif formal verification models (.pv files). Use when generating a ProVerif model, formally verifying a protocol, converting a Mermaid diagram to ProVerif, verifying protocol security properties (secrecy, authentication, forward secrecy), checking for replay attacks, or producing a .pv file from a sequence diagram.
@@ -233,6 +253,11 @@ Ruzzy is a coverage-guided Ruby fuzzer by Trail of Bits. Use for fuzzing pure Ru
 
 File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/ruzzy/SKILL.md`
 
+### sandbox-security
+Select and use secure execution environments for code execution, package installation, builds, testing, and untrusted workloads. Covers Docker, Podman, Linux, macOS, Windows, WSL2, and Kubernetes.
+
+File: `external/friz-zy-security-skills/sandbox-security/SKILL.md`
+
 ### sarif-parsing
 Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep, or other scanners. Triggers on "parse sarif", "read scan results", "aggregate findings", "deduplicate alerts", or "process sarif output". Handles filtering, deduplication, format conversion, and CI/CD integration of SARIF data. Does NOT run scans — use the Semgrep or CodeQL skills for that.
 
@@ -258,10 +283,20 @@ Perform language and framework specific security best-practice reviews and sugge
 
 File: `external/openai-skills/skills/.curated/security-best-practices/SKILL.md`
 
+### security-core
+Apply practical security rules to agent tasks, tool usage, code execution, data handling, and software dependencies without unnecessary restrictions or repeated checks.
+
+File: `external/friz-zy-security-skills/security-core/SKILL.md`
+
 ### security-ownership-map
 Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-oriented ownership or bus-factor analysis grounded in git history (for example: orphaned sensitive code, security maintainers, CODEOWNERS reality checks for risk, sensitive hotspots, or ownership clusters). Do not trigger for general maintainer lists or non-security ownership questions.
 
 File: `external/openai-skills/skills/.curated/security-ownership-map/SKILL.md`
+
+### security-shared
+Security profile for public, customer-facing, organizational, and multi-user agents operating with runtime-enforced access controls.
+
+File: `external/friz-zy-security-skills/security-shared/SKILL.md`
 
 ### security-threat-model
 Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.
@@ -317,6 +352,11 @@ File: `external/trailofbits-skills/plugins/supply-chain-risk-auditor/skills/supp
 Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
 
 File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
+
+### terraform-iac
+Design, review, refactor, test and safely change infrastructure with Terraform or OpenTofu. Use for HCL modules, provider constraints, remote state, imports/moves, plans, resource lifecycle, policy checks and infrastructure CI.
+
+File: `external/friz-zy-devops-skills/terraform-iac/SKILL.md`
 
 ### testing-handbook-generator
 Meta-skill that analyzes the Trail of Bits Testing Handbook (appsec.guide) and generates Claude Code skills for security testing tools and techniques. Use when creating new skills based on handbook content.

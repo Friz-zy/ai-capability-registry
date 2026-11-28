@@ -13,6 +13,6 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **analytics**: 12 skills
 - **dashboard**: 1 skills
-- **data**: 18 skills
+- **data**: 17 skills
 - **dbt**: 2 skills
-- **sql**: 5 skills
+- **sql**: 4 skills

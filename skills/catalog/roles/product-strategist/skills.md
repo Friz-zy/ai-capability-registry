@@ -20,10 +20,10 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **lead-generation**: 1 skills
 - **link**: 1 skills
 - **marketing**: 17 skills
-- **metrics**: 3 skills
+- **metrics**: 2 skills
 - **planning**: 19 skills
 - **product**: 8 skills
-- **reconciliation**: 3 skills
+- **reconciliation**: 1 skills
 - **research**: 15 skills
 - **roadmap**: 1 skills
 - **sales**: 10 skills

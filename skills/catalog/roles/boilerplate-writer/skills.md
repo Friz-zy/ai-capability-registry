@@ -23,10 +23,9 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **docx**: 2 skills
 - **engineering**: 12 skills
 - **error-analysis**: 1 skills
-- **filesystem**: 1 skills
-- **incident**: 2 skills
+- **incident**: 3 skills
 - **integration**: 11 skills
-- **management**: 12 skills
+- **management**: 11 skills
 - **migration**: 3 skills
 - **optimization**: 5 skills
 - **organization**: 1 skills
@@ -34,11 +33,11 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **planning**: 19 skills
 - **pptx**: 2 skills
 - **python**: 6 skills
-- **refactor**: 10 skills
+- **refactor**: 4 skills
 - **refactoring**: 2 skills
 - **reporting**: 10 skills
 - **requirements**: 4 skills
-- **review**: 29 skills
+- **review**: 18 skills
 - **runbook**: 3 skills
 - **rust**: 4 skills
 - **semgrep**: 3 skills

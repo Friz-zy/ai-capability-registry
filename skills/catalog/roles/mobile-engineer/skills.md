@@ -3,24 +3,23 @@
 ## Keywords
 Select only directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
-- **actions**: 2 skills
+- **actions**: 1 skills
 - **afl**: 1 skills
 - **android**: 2 skills
 - **angular**: 10 skills
 - **claude-api**: 1 skills
 - **cli**: 1 skills
-- **code**: 4 skills
+- **code**: 2 skills
 - **code-review**: 11 skills
 - **command**: 2 skills
 - **dbt**: 2 skills
 - **devcontainer**: 3 skills
 - **development**: 59 skills
-- **execute**: 4 skills
+- **execute**: 3 skills
 - **frontend**: 22 skills
 - **fuzzing**: 14 skills
-- **git**: 12 skills
-- **github**: 6 skills
-- **gitlab**: 1 skills
+- **git**: 11 skills
+- **github**: 5 skills
 - **ios**: 1 skills
 - **jupyter**: 2 skills
 - **linux**: 2 skills
@@ -35,7 +34,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **react-native**: 1 skills
 - **rest-api**: 5 skills
 - **sentry**: 2 skills
-- **testing**: 29 skills
+- **testing**: 32 skills
 - **testing-strategy**: 1 skills
 - **ui**: 9 skills
 - **validation**: 14 skills

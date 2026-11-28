@@ -15,5 +15,5 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **sarif**: 1 skills
 - **semgrep**: 3 skills
 - **static-analysis**: 6 skills
-- **supply-chain**: 3 skills
+- **supply-chain**: 4 skills
 - **threat-model**: 2 skills

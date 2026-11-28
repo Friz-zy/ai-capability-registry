@@ -19,7 +19,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **integration**: 11 skills
 - **knowledge**: 4 skills
 - **link**: 1 skills
-- **management**: 12 skills
+- **management**: 11 skills
 - **meeting**: 2 skills
 - **memory**: 2 skills
 - **migration**: 3 skills
@@ -31,7 +31,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **reporting**: 10 skills
 - **requirements**: 4 skills
 - **research**: 15 skills
-- **review**: 29 skills
+- **review**: 18 skills
 - **summarization**: 6 skills
 - **user-research**: 3 skills
 - **validation**: 14 skills

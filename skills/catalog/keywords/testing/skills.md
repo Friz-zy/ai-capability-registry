@@ -8,15 +8,15 @@ Write unit and integration tests for Angular v20+ applications using Vitest or J
 
 File: `external/kilo-marketplace-skills/skills/angular-testing/SKILL.md`
 
-### ansible-automation
-Write, review, refactor, and validate Ansible playbooks, roles, inventories, handlers, templates, variables, and automation pipelines. Use for repeatable server configuration, package/service management, rolling updates, privilege escalation, Ansible Vault, collection dependencies, ansible-lint, check mode and idempotency testing.
-
-File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
-
 ### audit-support
 Support SOX 404 compliance with control testing methodology, sample selection, and documentation standards. Use when generating testing workpapers, selecting audit samples, classifying control deficiencies, or preparing for internal or external audits.
 
 File: `external/anthropic-knowledge-work-plugins/finance/skills/audit-support/SKILL.md`
+
+### ci-cd-pipelines
+Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
+
+File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
 
 ### code-review
 Review code changes for security, performance, and correctness. Trigger with a PR URL or diff, "review this before I merge", "is this code safe?", or when checking a change for N+1 queries, injection risks, missing edge cases, or error handling gaps.
@@ -33,6 +33,11 @@ Coverage analysis measures code exercised during fuzzing. Use when assessing har
 
 File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md`
 
+### database-migrations
+Design, review, test and execute safe database schema/data migrations for relational applications. Use for zero-downtime expand/contract, SQL DDL locks, index creation, backfills, migration tools, multi-version application compatibility and recovery.
+
+File: `external/friz-zy-devops-skills/database-migrations/SKILL.md`
+
 ### finishing-a-development-branch
 Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
 
@@ -47,6 +52,16 @@ File: `external/kilo-marketplace-skills/skills/grill-me/SKILL.md`
 Design and implement deterministic integration, contract, end-to-end, performance and resilience tests for applications and distributed systems. Use for Testcontainers, real dependencies, retries/timeouts, failover, idempotency, concurrency, fault injection, load thresholds and release gates.
 
 File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
+
+### kubernetes-app-design
+Design, write, or refactor application code to run reliably as a Kubernetes workload. Use for health endpoints, startup and SIGTERM shutdown, config and secrets interfaces, statelessness, idempotency, safe concurrency, retries, background workers, migrations, telemetry, and runtime compatibility.
+
+File: `external/friz-zy-devops-skills/kubernetes-app-design/SKILL.md`
+
+### kubernetes-operators
+Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliation controllers using Kubebuilder/controller-runtime or equivalent. Use for API schemas, defaulting/validation webhooks, conditions/status, finalizers, owner references, RBAC, watch predicates, leader election, retries and envtest/kind integration tests.
+
+File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
 
 ### mutation-testing
 Configures mewt or muton mutation testing campaigns — scopes targets, tunes timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton, mutation testing, or wants to configure or optimize a mutation testing campaign.

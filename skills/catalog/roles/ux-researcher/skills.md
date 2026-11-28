@@ -9,12 +9,12 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **brand**: 7 skills
 - **competitive-intelligence**: 4 skills
 - **creative-media**: 10 skills
-- **design**: 31 skills
+- **design**: 21 skills
 - **design-system**: 1 skills
 - **documentation**: 13 skills
 - **knowledge**: 4 skills
 - **link**: 1 skills
-- **metrics**: 3 skills
+- **metrics**: 2 skills
 - **planning**: 19 skills
 - **product**: 8 skills
 - **research**: 15 skills

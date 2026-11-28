@@ -521,6 +521,15 @@ def registry_source_enabled_by_id(registry: dict[str, Any]) -> dict[str, bool]:
 
 
 def sync_skill_catalog(skills: list[SkillRecord], registry: dict[str, Any]) -> dict[str, bool]:
+    """Sync discovered skills while preserving curated catalog settings.
+
+    Args:
+        skills: Discovered skill records.
+        registry: Loaded registry sources and trust settings.
+
+    Returns:
+        A mapping from skill IDs to their enabled state.
+    """
     previous_entries, had_catalog = load_skill_catalog_entries()
     skills_by_id = {skill.skill_id: skill for skill in skills}
     source_enabled = registry_source_enabled_by_id(registry)
@@ -533,10 +542,10 @@ def sync_skill_catalog(skills: list[SkillRecord], registry: dict[str, Any]) -> d
     for skill_id, skill in skills_by_id.items():
         previous = previous_entries.get(skill_id, {})
         has_previous_keywords = "keywords" in previous and isinstance(previous.get("keywords"), list)
-        keywords = sorted(
-            set(previous["keywords"] if has_previous_keywords else skill.keywords)
-            .union(skill.declared_keywords)
-        )
+        if has_previous_keywords:
+            keywords = sorted(set(previous["keywords"]))
+        else:
+            keywords = sorted(set(skill.keywords).union(skill.declared_keywords))
         enabled = bool(previous.get("enabled", default_enabled))
         entry = {
             "id": skill.skill_id,

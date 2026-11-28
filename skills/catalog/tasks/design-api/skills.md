@@ -14,5 +14,4 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **documentation**: 13 skills
 - **rest-api**: 5 skills
-- **schema**: 2 skills
-- **testing**: 29 skills
+- **testing**: 32 skills

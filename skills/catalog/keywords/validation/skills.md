@@ -23,15 +23,15 @@ Design, review, refactor, test, and release Helm charts for Kubernetes. Use for 
 
 File: `external/friz-zy-devops-skills/helm-charts/SKILL.md`
 
-### kubernetes-operators
-Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliation controllers using Kubebuilder/controller-runtime or equivalent. Use for API schemas, defaulting/validation webhooks, conditions/status, finalizers, owner references, RBAC, watch predicates, leader election, retries and envtest/kind integration tests.
-
-File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
-
 ### kubernetes-workloads
 Create, refactor, review, and validate deployable Kubernetes workload YAML, Helm charts, and Kustomize overlays. Use for choosing Deployment/StatefulSet/DaemonSet/Job/CronJob, Services and traffic entry, startup/readiness/liveness probes, resource sizing, config and volumes, topology placement, rollout strategies, Helm values, and pre-deploy validation.
 
 File: `external/friz-zy-devops-skills/kubernetes-workloads/SKILL.md`
+
+### kustomize-manifests
+Build, refactor, review, and validate Kubernetes manifests using Kustomize bases, overlays, components, patches, image digests, ConfigMap generators, and replacements. Use for kustomization.yaml, environment overlays, kubectl kustomize, GitOps-ready YAML and drift-safe declarative changes.
+
+File: `external/friz-zy-devops-skills/kustomize-manifests/SKILL.md`
 
 ### receiving-code-review
 Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation

@@ -13,8 +13,8 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **audit**: 15 skills
 - **compliance**: 10 skills
-- **contract**: 6 skills
+- **contract**: 4 skills
 - **finance**: 8 skills
 - **nda**: 1 skills
-- **policy**: 2 skills
-- **risk**: 5 skills
+- **policy**: 1 skills
+- **risk**: 6 skills

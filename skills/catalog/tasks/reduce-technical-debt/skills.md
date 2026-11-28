@@ -16,4 +16,4 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **optimization**: 5 skills
 - **refactoring**: 2 skills
 - **tech-debt**: 2 skills
-- **testing**: 29 skills
+- **testing**: 32 skills

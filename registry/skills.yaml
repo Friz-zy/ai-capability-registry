@@ -482,7 +482,7 @@ skills:
       scripts: scripts/
     version:
       tag: null
-      commit: 287e15d6f7f5a626d100244857c2af4cf08b78fe
+      commit: 03684ddb3cf35830d37595136a8499d88bd7c4be
       pinned: true
     security_score:
       signed_releases: unknown

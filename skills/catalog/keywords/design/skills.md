@@ -33,25 +33,10 @@ Create beautiful visual art in .png and .pdf documents using design philosophy. 
 
 File: `external/kilo-marketplace-skills/skills/canvas-design/SKILL.md`
 
-### ci-cd-pipelines
-Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
-
-File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
-
-### cloud-iam-security
-Design, review and test least-privilege cloud IAM policies and workload identities, primarily AWS IAM/STS, EKS Pod Identity/IRSA and CI OIDC, with equivalent Azure/GCP controls. Use for trust policies, role assumption, permissions boundaries, ABAC, cross-account access, access analyzer, credential lifecycle and negative authorization tests.
-
-File: `external/friz-zy-devops-skills/cloud-iam-security/SKILL.md`
-
 ### create-an-asset
 Generate tailored sales assets (landing pages, decks, one-pagers, workflow demos) from your deal context. Describe your prospect, audience, and goal — get a polished, branded asset ready to share with customers.
 
 File: `external/anthropic-knowledge-work-plugins/sales/skills/create-an-asset/SKILL.md`
-
-### database-migrations
-Design, review, test and execute safe database schema/data migrations for relational applications. Use for zero-downtime expand/contract, SQL DDL locks, index creation, backfills, migration tools, multi-version application compatibility and recovery.
-
-File: `external/friz-zy-devops-skills/database-migrations/SKILL.md`
 
 ### design-critique
 Get structured design feedback on usability, hierarchy, and consistency. Trigger with "review this design", "critique this mockup", "what do you think of this screen?", or when sharing a Figma link or screenshot for feedback at any stage from exploration to final polish.
@@ -78,40 +63,10 @@ Create distinctive, production-grade frontend interfaces with high design qualit
 
 File: `external/kilo-marketplace-skills/skills/frontend-design/SKILL.md`
 
-### gitops-delivery
-Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
-
-File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
-
-### helm-charts
-Design, review, refactor, test, and release Helm charts for Kubernetes. Use for Chart.yaml, values.yaml, JSON Schema, Go templates, helper templates, dependencies, CRDs, hooks, chart packaging, release upgrades, and Helm-specific CI validation.
-
-File: `external/friz-zy-devops-skills/helm-charts/SKILL.md`
-
 ### imagegen
 Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas.
 
 File: `external/openai-skills/skills/.system/imagegen/SKILL.md`
-
-### integration-reliability-testing
-Design and implement deterministic integration, contract, end-to-end, performance and resilience tests for applications and distributed systems. Use for Testcontainers, real dependencies, retries/timeouts, failover, idempotency, concurrency, fault injection, load thresholds and release gates.
-
-File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
-
-### kubernetes-app-design
-Design, write, or refactor application code to run reliably as a Kubernetes workload. Use for health endpoints, startup and SIGTERM shutdown, config and secrets interfaces, statelessness, idempotency, safe concurrency, retries, background workers, migrations, telemetry, and runtime compatibility.
-
-File: `external/friz-zy-devops-skills/kubernetes-app-design/SKILL.md`
-
-### kubernetes-operators
-Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliation controllers using Kubebuilder/controller-runtime or equivalent. Use for API schemas, defaulting/validation webhooks, conditions/status, finalizers, owner references, RBAC, watch predicates, leader election, retries and envtest/kind integration tests.
-
-File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
-
-### kubernetes-security
-Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
-
-File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
 
 ### research-synthesis
 Synthesize user research into themes, insights, and recommendations. Use when you have interview transcripts, survey results, usability test notes, support tickets, or NPS responses that need to be distilled into patterns, user segments, and prioritized next steps.
@@ -122,11 +77,6 @@ File: `external/anthropic-knowledge-work-plugins/design/skills/research-synthesi
 Design systems, services, and architectures. Trigger with "design a system for", "how should we architect", "system design for", "what's the right architecture for", or when the user needs help with API design, data modeling, or service boundaries.
 
 File: `external/anthropic-knowledge-work-plugins/engineering/skills/system-design/SKILL.md`
-
-### terraform-iac
-Design, review, refactor, test and safely change infrastructure with Terraform or OpenTofu. Use for HCL modules, provider constraints, remote state, imports/moves, plans, resource lifecycle, policy checks and infrastructure CI.
-
-File: `external/friz-zy-devops-skills/terraform-iac/SKILL.md`
 
 ### theme-factory
 Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.

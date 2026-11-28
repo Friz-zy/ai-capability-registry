@@ -17,12 +17,11 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **documentation**: 13 skills
 - **documents**: 9 skills
 - **docx**: 2 skills
-- **filesystem**: 1 skills
 - **knowledge**: 4 skills
 - **lead-generation**: 1 skills
 - **link**: 1 skills
 - **marketing**: 17 skills
-- **metrics**: 3 skills
+- **metrics**: 2 skills
 - **outreach**: 1 skills
 - **pdf**: 5 skills
 - **pipeline**: 4 skills

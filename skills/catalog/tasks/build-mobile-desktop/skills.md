@@ -15,5 +15,5 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **android**: 2 skills
 - **ios**: 1 skills
 - **react-native**: 1 skills
-- **testing**: 29 skills
+- **testing**: 32 skills
 - **windows**: 3 skills

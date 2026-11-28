@@ -18,11 +18,10 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **documentation**: 13 skills
 - **documents**: 9 skills
 - **docx**: 2 skills
-- **filesystem**: 1 skills
 - **integration**: 11 skills
 - **knowledge**: 4 skills
 - **link**: 1 skills
-- **management**: 12 skills
+- **management**: 11 skills
 - **migration**: 3 skills
 - **optimization**: 5 skills
 - **organization**: 1 skills
@@ -32,7 +31,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **reporting**: 10 skills
 - **requirements**: 4 skills
 - **research**: 15 skills
-- **review**: 29 skills
+- **review**: 18 skills
 - **signature-request**: 1 skills
 - **summarization**: 6 skills
 - **user-research**: 3 skills

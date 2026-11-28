@@ -11,6 +11,6 @@ Design test strategy, generate tests, validate data, and measure coverage.
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
 - **fuzzing**: 14 skills
-- **testing**: 29 skills
+- **testing**: 32 skills
 - **testing-strategy**: 1 skills
 - **validation**: 14 skills

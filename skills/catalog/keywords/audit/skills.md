@@ -38,16 +38,6 @@ Track compliance requirements and audit readiness. Trigger with "compliance", "a
 
 File: `external/anthropic-knowledge-work-plugins/operations/skills/compliance-tracking/SKILL.md`
 
-### gitops-delivery
-Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
-
-File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
-
-### kubernetes-security
-Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
-
-File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
-
 ### reconciliation
 Reconcile accounts by comparing GL balances to subledgers, bank statements, or third-party data. Use when performing bank reconciliations, GL-to-subledger recs, intercompany reconciliations, or identifying and categorizing reconciling items.
 
@@ -63,6 +53,11 @@ Run a comprehensive SEO audit — keyword research, on-page analysis, content ga
 
 File: `external/anthropic-knowledge-work-plugins/marketing/skills/seo-audit/SKILL.md`
 
+### skill-inspector
+Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
+
+File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
+
 ### sox-testing
 Generate SOX sample selections, testing workpapers, and control assessments. Use when planning quarterly or annual SOX 404 testing, pulling a sample for a control (revenue, P2P, ITGC, close), building a testing workpaper template, or evaluating and classifying a control deficiency.
 
@@ -72,6 +67,11 @@ File: `external/anthropic-knowledge-work-plugins/finance/skills/sox-testing/SKIL
 Identifies dependencies at heightened risk of exploitation or takeover. Use when assessing supply chain attack surface, evaluating dependency health, or scoping security engagements.
 
 File: `external/trailofbits-skills/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md`
+
+### supply-chain-security-check
+Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
+
+File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
 
 ### web-design-guidelines
 Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".

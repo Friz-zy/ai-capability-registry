@@ -23,11 +23,6 @@ Create effective data visualizations with Python (matplotlib, seaborn, plotly). 
 
 File: `external/anthropic-knowledge-work-plugins/data/skills/data-visualization/SKILL.md`
 
-### database-migrations
-Design, review, test and execute safe database schema/data migrations for relational applications. Use for zero-downtime expand/contract, SQL DDL locks, index creation, backfills, migration tools, multi-version application compatibility and recovery.
-
-File: `external/friz-zy-devops-skills/database-migrations/SKILL.md`
-
 ### dbt
 Skills for analytics engineering with dbt - building models, writing tests, querying the semantic layer, troubleshooting jobs, and more. Use when doing any dbt analytics engineering work.
 

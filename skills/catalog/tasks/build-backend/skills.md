@@ -14,4 +14,3 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 - **aspnet**: 1 skills
 - **dotnet**: 1 skills
 - **rest-api**: 5 skills
-- **webhooks**: 1 skills

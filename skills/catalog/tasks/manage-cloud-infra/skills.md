@@ -11,10 +11,10 @@ Operate cloud platforms, deployment targets, containers, observability, and infr
 ## Keywords
 Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `skills/catalog/keywords/<keyword>/skills.md` for each match before acting.
 
-- **ci**: 2 skills
+- **ci**: 4 skills
 - **cloudflare**: 1 skills
-- **deployment**: 11 skills
-- **incident**: 2 skills
+- **deployment**: 17 skills
+- **incident**: 3 skills
 - **netlify**: 1 skills
 - **render**: 1 skills
 - **vercel**: 9 skills

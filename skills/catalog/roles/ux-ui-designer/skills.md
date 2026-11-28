@@ -9,7 +9,7 @@ Select only directly matching keywords. Prefer exact stack/tool keywords; read `
 - **bio-research**: 6 skills
 - **brand**: 7 skills
 - **creative-media**: 10 skills
-- **design**: 31 skills
+- **design**: 21 skills
 - **design-system**: 1 skills
 - **documentation**: 13 skills
 - **frontend**: 22 skills

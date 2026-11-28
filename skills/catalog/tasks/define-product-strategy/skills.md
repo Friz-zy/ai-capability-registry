@@ -13,7 +13,7 @@ Select 1-3 directly matching keywords. Prefer exact stack/tool keywords; read `s
 
 - **competitive-intelligence**: 4 skills
 - **finance**: 8 skills
-- **metrics**: 3 skills
+- **metrics**: 2 skills
 - **planning**: 19 skills
 - **product**: 8 skills
 - **roadmap**: 1 skills

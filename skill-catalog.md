@@ -2,8 +2,8 @@
 
 This is a generated human-readable view. Edit `enabled` and `keywords` in `skill-catalog.d/*.yaml`.
 
-Total: 431 skills across 34 categories
-Enabled: 326; Disabled: 105
+Total: 434 skills across 34 categories
+Enabled: 329; Disabled: 105
 
 ## Ai
 
@@ -227,6 +227,16 @@ Guide for creating effective skills. This skill should be used when users want t
 
 File: `external/openai-skills/skills/.system/skill-creator/SKILL.md`
 
+### skill-inspector
+Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/skill-inspector`
+**Keywords:** `audit`, `code-review`, `mcp`, `security`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
+
 ### slack-gif-creator
 Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack."
 
@@ -364,7 +374,7 @@ Write, review, refactor, and validate Ansible playbooks, roles, inventories, han
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/automation-ansible`
-**Keywords:** `ansible`, `ansible-automation`, `ansible-lint`, `automation`, `automation-ansible`, `collection`, `configuration`, `dependencies`, `escalation`, `handlers`
+**Keywords:** `automation`, `configuration`, `deployment`, `linux`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/automation-ansible/SKILL.md`
@@ -589,16 +599,6 @@ Choose the right Zoom architecture for a use case. Use when deciding between RES
 
 File: `external/anthropic-knowledge-work-plugins/partner-built/zoom-plugin/skills/choose-zoom-approach/SKILL.md`
 
-### ci-cd-pipelines
-Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/ci-cd-pipelines`
-**Keywords:** `actions`, `artifacts`, `build`, `caching`, `ci-cd-pipelines`, `conditional`, `container`, `controlled`, `deployment`, `design`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
-
 ### claude-in-chrome-troubleshooting
 Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when mcp__claude-in-chrome__* tools fail, return "Browser extension is not connected", or behave erratically.
 
@@ -628,16 +628,6 @@ Manage the month-end close process with task sequencing, dependencies, and statu
 **Source:** anthropic-knowledge-work-plugins
 
 File: `external/anthropic-knowledge-work-plugins/finance/skills/close-management/SKILL.md`
-
-### cloud-iam-security
-Design, review and test least-privilege cloud IAM policies and workload identities, primarily AWS IAM/STS, EKS Pod Identity/IRSA and CI OIDC, with equivalent Azure/GCP controls. Use for trust policies, role assumption, permissions boundaries, ABAC, cross-account access, access analyzer, credential lifecycle and negative authorization tests.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/cloud-iam-security`
-**Keywords:** `abac`, `access`, `account`, `analyzer`, `assumption`, `authorization`, `aws`, `azure`, `boundaries`, `cloud`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/cloud-iam-security/SKILL.md`
 
 ### code-maturity-assessor
 Systematic code maturity assessment using Trail of Bits' 9-category framework. Analyzes codebase for arithmetic safety, auditing practices, access controls, complexity, decentralization, documentation, MEV risks, low-level code, and testing. Produces professional scorecard with evidence-based ratings and actionable recommendations.
@@ -784,7 +774,7 @@ Design, review, test and execute safe database schema/data migrations for relati
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/database-migrations`
-**Keywords:** `application`, `applications`, `backfills`, `compatibility`, `contract`, `creation`, `data`, `database`, `database-migrations`, `ddl`
+**Keywords:** `database`, `migration`, `testing`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/database-migrations/SKILL.md`
@@ -918,16 +908,6 @@ Guide users through a structured workflow for co-authoring documentation. Use wh
 **Source:** anthropic-skills
 
 File: `external/anthropic-skills/skills/doc-coauthoring/SKILL.md`
-
-### dockerfile
-Create, review, fix, and optimize Dockerfiles/Containerfiles and .dockerignore files. Use for base images, deterministic dependencies, multi-stage builds, BuildKit caching and secrets, image size, non-root users, file ownership, entrypoints, and Dockerfile security.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/dockerfile`
-**Keywords:** `base`, `buildkit`, `builds`, `caching`, `containerfiles`, `create`, `dependencies`, `deterministic`, `dockerfile`, `dockerfiles`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/dockerfile/SKILL.md`
 
 ### documentation
 Write and maintain technical documentation. Trigger with "write docs for", "document this", "create a README", "write a runbook", "onboarding guide", or when the user needs help with any form of technical writing — API docs, architecture docs, or operational runbooks.
@@ -1164,7 +1144,7 @@ Design, review, refactor, test, and release Helm charts for Kubernetes. Use for 
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/helm-charts`
-**Keywords:** `chart`, `charts`, `crds`, `dependencies`, `design`, `helm`, `helm-charts`, `helper`, `hooks`, `kubernetes`
+**Keywords:** `deployment`, `kubernetes`, `validation`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/helm-charts/SKILL.md`
@@ -1184,7 +1164,7 @@ Design and implement deterministic integration, contract, end-to-end, performanc
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/integration-reliability-testing`
-**Keywords:** `applications`, `concurrency`, `contract`, `dependencies`, `design`, `deterministic`, `distributed`, `end`, `end-to-end`, `failover`
+**Keywords:** `integration`, `observability`, `testing`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/integration-reliability-testing/SKILL.md`
@@ -1244,7 +1224,7 @@ Design, implement, test and upgrade Kubernetes operators, CRDs and reconciliatio
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/kubernetes-operators`
-**Keywords:** `api`, `conditions`, `controller`, `controller-runtime`, `controllers`, `crds`, `defaulting`, `design`, `election`, `envtest`
+**Keywords:** `integration`, `kubernetes`, `security`, `testing`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/kubernetes-operators/SKILL.md`
@@ -1254,7 +1234,7 @@ Create, refactor, review, and validate deployable Kubernetes workload YAML, Helm
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/kubernetes-workloads`
-**Keywords:** `charts`, `choosing`, `config`, `create`, `cronjob`, `daemonset`, `deploy`, `deployable`, `deployment`, `entry`
+**Keywords:** `container`, `deployment`, `kubernetes`, `security`, `validation`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/kubernetes-workloads/SKILL.md`
@@ -1264,7 +1244,7 @@ Build, refactor, review, and validate Kubernetes manifests using Kustomize bases
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/kustomize-manifests`
-**Keywords:** `bases`, `build`, `changes`, `components`, `configmap`, `declarative`, `digests`, `drift`, `drift-safe`, `environment`
+**Keywords:** `deployment`, `kubernetes`, `validation`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/kustomize-manifests/SKILL.md`
@@ -1314,7 +1294,7 @@ Write, review, harden, test and troubleshoot systemd service, socket, timer and 
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/linux-systemd-services`
-**Keywords:** `activation`, `ansible`, `ansible-automation`, `automation`, `credentials`, `dependencies`, `distribute`, `filesystem`, `harden`, `hosts`
+**Keywords:** `automation`, `linux`, `security`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/linux-systemd-services/SKILL.md`
@@ -1759,6 +1739,16 @@ Guides through Trail of Bits' 5-step secure development workflow. Runs Slither s
 
 File: `external/trailofbits-skills/plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md`
 
+### security-core
+Apply practical security rules to agent tasks, tool usage, code execution, data handling, and software dependencies without unnecessary restrictions or repeated checks.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/security-core`
+**Keywords:** `access`, `risk`, `safety`, `security`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/security-core/SKILL.md`
+
 ### security-ownership-map
 Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-oriented ownership or bus-factor analysis grounded in git history (for example: orphaned sensitive code, security maintainers, CODEOWNERS reality checks for risk, sensitive hotspots, or ownership clusters). Do not trigger for general maintainer lists or non-security ownership questions.
 
@@ -1898,16 +1888,6 @@ Iteratively reviews and fixes Claude Code skill quality issues until they meet s
 **Source:** trailofbits-skills
 
 File: `external/trailofbits-skills/plugins/skill-improver/skills/skill-improver/SKILL.md`
-
-### skill-inspector
-Review AI agent skills, plugins and MCP servers before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill, plugin, downloaded skill folder or MCP server is safe, trustworthy, installable, over-permissioned, or malicious.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-security-skills/skill-inspector`
-**Keywords:** `agent-skills`, `chain`, `code`, `code-review`, `docker`, `gate`, `injection`, `install`, `install-gate`, `mcp`
-**Source:** friz-zy-security-skills
-
-File: `external/friz-zy-security-skills/skill-inspector/SKILL.md`
 
 ### skill-installer
 Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).
@@ -2088,16 +2068,6 @@ Simple task management using a shared TASKS.md file. Reference this when the use
 **Source:** anthropic-knowledge-work-plugins
 
 File: `external/anthropic-knowledge-work-plugins/productivity/skills/task-management/SKILL.md`
-
-### terraform-iac
-Design, review, refactor, test and safely change infrastructure with Terraform or OpenTofu. Use for HCL modules, provider constraints, remote state, imports/moves, plans, resource lifecycle, policy checks and infrastructure CI.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/terraform-iac`
-**Keywords:** `change`, `checks`, `constraints`, `design`, `hcl`, `iac`, `imports`, `infrastructure`, `lifecycle`, `modules`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/terraform-iac/SKILL.md`
 
 ### test-driven-development
 Use when implementing any feature or bugfix, before writing implementation code
@@ -2559,16 +2529,6 @@ Generates minimal macOS Seatbelt sandbox configurations. Use when sandboxing, is
 
 File: `external/trailofbits-skills/plugins/seatbelt-sandboxer/skills/seatbelt-sandboxer/SKILL.md`
 
-### supply-chain-security-check
-Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-security-skills/supply-chain-security-check`
-**Keywords:** `auditing`, `container`, `dependency`, `linux`, `lockfiles`, `malicious`, `packages`, `sbom`, `security`, `supply-chain`
-**Source:** friz-zy-security-skills
-
-File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
-
 ## Developer Tools
 
 ### adding-dbt-unit-test
@@ -2841,16 +2801,6 @@ Create distinctive, production-grade frontend interfaces with high design qualit
 
 File: `external/kilo-marketplace-skills/skills/frontend-design/SKILL.md`
 
-### gitops-delivery
-Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/gitops-delivery`
-**Keywords:** `application`, `applicationset`, `appproject`, `argo`, `audit`, `boundaries`, `decryption`, `delivery`, `dependency`, `design`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
-
 ### jupyter-notebook
 Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook.
 
@@ -2860,16 +2810,6 @@ Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`)
 **Source:** openai-skills
 
 File: `external/openai-skills/skills/.curated/jupyter-notebook/SKILL.md`
-
-### kubernetes-app-design
-Design, write, or refactor application code to run reliably as a Kubernetes workload. Use for health endpoints, startup and SIGTERM shutdown, config and secrets interfaces, statelessness, idempotency, safe concurrency, retries, background workers, migrations, telemetry, and runtime compatibility.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/kubernetes-app-design`
-**Keywords:** `app`, `application`, `background`, `code`, `compatibility`, `concurrency`, `config`, `design`, `endpoints`, `health`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/kubernetes-app-design/SKILL.md`
 
 ### meeting-sdk/linux
 Zoom Meeting SDK for Linux - C++ headless meeting bots with raw audio/video access, transcription, recording, and AI integration for server-side automation
@@ -3303,16 +3243,6 @@ Deploy applications and infrastructure to Cloudflare using Workers, Pages, and r
 
 File: `external/openai-skills/skills/.curated/cloudflare-deploy/SKILL.md`
 
-### kubernetes-operations
-Plan, monitor, troubleshoot, scale, release, and recover production Kubernetes applications. Use for SLOs/alerts, logs/metrics/traces, autoscaling, rollouts, rollbacks, PodDisruptionBudgets, capacity/HA, incidents, upgrades, backups, restores, and stateful recovery.
-
-**Enabled:** `true`
-**ID:** `external/friz-zy-devops-skills/kubernetes-operations`
-**Keywords:** `alerts`, `applications`, `autoscaling`, `backups`, `capacity`, `incidents`, `kubernetes`, `kubernetes-operations`, `logs`, `metrics`
-**Source:** friz-zy-devops-skills
-
-File: `external/friz-zy-devops-skills/kubernetes-operations/SKILL.md`
-
 ### netlify-deploy
 Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on Netlify, including preview and production deploys.
 
@@ -3456,6 +3386,16 @@ Run an incident response workflow — triage, communicate, and write postmortem.
 **Source:** anthropic-knowledge-work-plugins
 
 File: `external/anthropic-knowledge-work-plugins/engineering/skills/incident-response/SKILL.md`
+
+### kubernetes-operations
+Plan, monitor, troubleshoot, scale, release, and recover production Kubernetes applications. Use for SLOs/alerts, logs/metrics/traces, autoscaling, rollouts, rollbacks, PodDisruptionBudgets, capacity/HA, incidents, upgrades, backups, restores, and stateful recovery.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/kubernetes-operations`
+**Keywords:** `deployment`, `incident`, `kubernetes`, `monitoring`, `observability`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/kubernetes-operations/SKILL.md`
 
 ### libafl
 LibAFL is a modular fuzzing library for building custom fuzzers. Use for advanced fuzzing needs, custom mutators, or non-standard fuzzing targets.
@@ -3763,6 +3703,16 @@ Support SOX 404 compliance with control testing methodology, sample selection, a
 
 File: `external/anthropic-knowledge-work-plugins/finance/skills/audit-support/SKILL.md`
 
+### ci-cd-pipelines
+Design, implement, review, or fix secure and efficient CI/CD pipelines in GitHub Actions, GitLab CI, or other runners. Use for test/build/release workflows, conditional jobs, caching, artifacts, container publication, security scans, SBOM, provenance, signing, and controlled deployment.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/ci-cd-pipelines`
+**Keywords:** `ci`, `container`, `deployment`, `release`, `security`, `supply-chain`, `testing`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/ci-cd-pipelines/SKILL.md`
+
 ### constant-time-testing
 Constant-time testing detects timing side channels in cryptographic code. Use when auditing crypto implementations for timing vulnerabilities.
 
@@ -3822,6 +3772,16 @@ Techniques for writing effective fuzzing harnesses across languages. Use when cr
 **Source:** trailofbits-skills
 
 File: `external/trailofbits-skills/plugins/testing-handbook-skills/skills/harness-writing/SKILL.md`
+
+### kubernetes-app-design
+Design, write, or refactor application code to run reliably as a Kubernetes workload. Use for health endpoints, startup and SIGTERM shutdown, config and secrets interfaces, statelessness, idempotency, safe concurrency, retries, background workers, migrations, telemetry, and runtime compatibility.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/kubernetes-app-design`
+**Keywords:** `kubernetes`, `observability`, `testing`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/kubernetes-app-design/SKILL.md`
 
 ### mutation-testing
 Configures mewt or muton mutation testing campaigns — scopes targets, tunes timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton, mutation testing, or wants to configure or optimize a mutation testing campaign.
@@ -4059,6 +4019,16 @@ Scans Cairo/StarkNet smart contracts for 6 critical vulnerabilities including fe
 
 File: `external/trailofbits-skills/plugins/building-secure-contracts/skills/cairo-vulnerability-scanner/SKILL.md`
 
+### cloud-iam-security
+Design, review and test least-privilege cloud IAM policies and workload identities, primarily AWS IAM/STS, EKS Pod Identity/IRSA and CI OIDC, with equivalent Azure/GCP controls. Use for trust policies, role assumption, permissions boundaries, ABAC, cross-account access, access analyzer, credential lifecycle and negative authorization tests.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/cloud-iam-security`
+**Keywords:** `aws`, `azure`, `gcp`, `iam`, `security`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/cloud-iam-security/SKILL.md`
+
 ### compliance-check
 Run a compliance check on a proposed action, product feature, or business initiative, surfacing applicable regulations, required approvals, and risk areas. Use when launching a feature that touches personal data, when marketing or product proposes something with regulatory implications, or when you need to know which approvals and jurisdictional requirements apply before proceeding.
 
@@ -4079,6 +4049,16 @@ Scans Cosmos SDK blockchain modules and CosmWasm contracts for consensus-critica
 
 File: `external/trailofbits-skills/plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/SKILL.md`
 
+### dockerfile
+Create, review, fix, and optimize Dockerfiles/Containerfiles and .dockerignore files. Use for base images, deterministic dependencies, multi-stage builds, BuildKit caching and secrets, image size, non-root users, file ownership, entrypoints, and Dockerfile security.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/dockerfile`
+**Keywords:** `container`, `docker`, `security`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/dockerfile/SKILL.md`
+
 ### ghidra-headless
 Reverse engineers binaries using Ghidra's headless analyzer. Use when decompiling executables, extracting functions, strings, symbols, or analyzing call graphs from compiled binaries without the Ghidra GUI.
 
@@ -4089,12 +4069,22 @@ Reverse engineers binaries using Ghidra's headless analyzer. Use when decompilin
 
 File: `external/trailofbits-skills-curated/plugins/ghidra-headless/skills/ghidra-headless/SKILL.md`
 
+### gitops-delivery
+Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/gitops-delivery`
+**Keywords:** `deployment`, `kubernetes`, `release`, `security`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
+
 ### kubernetes-security
 Audit, design, or enforce Kubernetes application and namespace security. Use for Pod Security Standards/Admission, securityContext, RBAC/ServiceAccounts, Secrets, NetworkPolicy, image signature/admission rules, user namespaces (hostUsers false), runtime isolation with Kata/gVisor, and volume permissions.
 
 **Enabled:** `true`
 **ID:** `external/friz-zy-devops-skills/kubernetes-security`
-**Keywords:** `admission`, `application`, `audit`, `design`, `enforce`, `false`, `gvisor`, `hostusers`, `image`, `isolation`
+**Keywords:** `container`, `iam`, `kubernetes`, `security`, `supply-chain`
 **Source:** friz-zy-devops-skills
 
 File: `external/friz-zy-devops-skills/kubernetes-security/SKILL.md`
@@ -4139,6 +4129,16 @@ Reconcile accounts by comparing GL balances to subledgers, bank statements, or t
 
 File: `external/anthropic-knowledge-work-plugins/finance/skills/reconciliation/SKILL.md`
 
+### sandbox-security
+Select and use secure execution environments for code execution, package installation, builds, testing, and untrusted workloads. Covers Docker, Podman, Linux, macOS, Windows, WSL2, and Kubernetes.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/sandbox-security`
+**Keywords:** `container`, `docker`, `kubernetes`, `security`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/sandbox-security/SKILL.md`
+
 ### scv-scan
 Audits Solidity codebases for smart contract vulnerabilities using a four-phase workflow (cheatsheet loading, codebase sweep, deep validation, reporting) covering 36 vulnerability classes. Use when auditing Solidity contracts for security issues, performing smart contract vulnerability scans, or reviewing Solidity code for common exploit patterns.
 
@@ -4148,6 +4148,16 @@ Audits Solidity codebases for smart contract vulnerabilities using a four-phase 
 **Source:** trailofbits-skills-curated
 
 File: `external/trailofbits-skills-curated/plugins/scv-scan/skills/scv-scan/SKILL.md`
+
+### security-shared
+Security profile for public, customer-facing, organizational, and multi-user agents operating with runtime-enforced access controls.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/security-shared`
+**Keywords:** `authentication`, `security`, `trust`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/security-shared/SKILL.md`
 
 ### seo-audit
 Run a comprehensive SEO audit — keyword research, on-page analysis, content gaps, technical checks, and competitor comparison. Use when assessing a site's SEO health, when finding keyword opportunities and content gaps competitors own, or when you need a prioritized action plan split into quick wins and strategic investments.
@@ -4188,6 +4198,26 @@ Identifies dependencies at heightened risk of exploitation or takeover. Use when
 **Source:** trailofbits-skills
 
 File: `external/trailofbits-skills/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md`
+
+### supply-chain-security-check
+Check open-source packages, dependency updates, lockfiles, SBOMs, and Linux/container images for known vulnerabilities, malicious releases, active exploitation, and supply-chain risks. Use before adding or upgrading dependencies, reviewing pull requests, auditing deployments, or choosing new libraries. Prefer public read-only HTTP APIs without accounts or MCP.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-security-skills/supply-chain-security-check`
+**Keywords:** `audit`, `container`, `docker`, `security`, `supply-chain`
+**Source:** friz-zy-security-skills
+
+File: `external/friz-zy-security-skills/supply-chain-security-check/SKILL.md`
+
+### terraform-iac
+Design, review, refactor, test and safely change infrastructure with Terraform or OpenTofu. Use for HCL modules, provider constraints, remote state, imports/moves, plans, resource lifecycle, policy checks and infrastructure CI.
+
+**Enabled:** `true`
+**ID:** `external/friz-zy-devops-skills/terraform-iac`
+**Keywords:** `ci`, `deployment`, `security`, `terraform`
+**Source:** friz-zy-devops-skills
+
+File: `external/friz-zy-devops-skills/terraform-iac/SKILL.md`
 
 ### token-integration-analyzer
 Token integration and implementation analyzer based on Trail of Bits' token integration checklist. Analyzes token implementations for ERC20/ERC721 conformity, checks for 20+ weird token patterns, assesses contract composition and owner privileges, performs on-chain scarcity analysis, and evaluates how protocols handle non-standard tokens. Context-aware for both token implementations and token integrations.

@@ -23,6 +23,11 @@ Identify, assess, and mitigate operational risks. Trigger with "what are the ris
 
 File: `external/anthropic-knowledge-work-plugins/operations/skills/risk-assessment/SKILL.md`
 
+### security-core
+Apply practical security rules to agent tasks, tool usage, code execution, data handling, and software dependencies without unnecessary restrictions or repeated checks.
+
+File: `external/friz-zy-security-skills/security-core/SKILL.md`
+
 ### supply-chain-risk-auditor
 Identifies dependencies at heightened risk of exploitation or takeover. Use when assessing supply chain attack surface, evaluating dependency health, or scoping security engagements.
 

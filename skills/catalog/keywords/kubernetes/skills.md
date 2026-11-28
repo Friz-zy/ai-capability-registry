@@ -3,6 +3,11 @@
 ## Skills
 Select only the most relevant skills by description; read each matching `SKILL.md` before applying it.
 
+### gitops-delivery
+Design, audit, migrate and troubleshoot GitOps delivery with Argo CD or Flux. Use for Git source boundaries, Application/AppProject/ApplicationSet, Flux Kustomization/HelmRelease, RBAC, decryption, sync, drift, pruning, dependency ordering, promotion, reconciliation and rollback.
+
+File: `external/friz-zy-devops-skills/gitops-delivery/SKILL.md`
+
 ### helm-charts
 Design, review, refactor, test, and release Helm charts for Kubernetes. Use for Chart.yaml, values.yaml, JSON Schema, Go templates, helper templates, dependencies, CRDs, hooks, chart packaging, release upgrades, and Helm-specific CI validation.
 
@@ -37,3 +42,8 @@ File: `external/friz-zy-devops-skills/kubernetes-workloads/SKILL.md`
 Build, refactor, review, and validate Kubernetes manifests using Kustomize bases, overlays, components, patches, image digests, ConfigMap generators, and replacements. Use for kustomization.yaml, environment overlays, kubectl kustomize, GitOps-ready YAML and drift-safe declarative changes.
 
 File: `external/friz-zy-devops-skills/kustomize-manifests/SKILL.md`
+
+### sandbox-security
+Select and use secure execution environments for code execution, package installation, builds, testing, and untrusted workloads. Covers Docker, Podman, Linux, macOS, Windows, WSL2, and Kubernetes.
+
+File: `external/friz-zy-security-skills/sandbox-security/SKILL.md`
